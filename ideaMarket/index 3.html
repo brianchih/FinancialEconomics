@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>財務經濟學專題實作｜13組創意提案總覽與公司理財驗證平台</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 2rem 1rem 4rem;
+  }
+  .container { max-width: 1180px; margin: 0 auto; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 2.5rem 2.25rem;
+    border-radius: 18px;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.18);
+  }
+  .header-tag {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.25);
+    border: 1px solid rgba(147, 197, 253, 0.4);
+    color: #bfdbfe;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.28rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+  header h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+  header p { color: #cbd5e1; font-size: 0.98rem; max-width: 840px; }
+
+  /* 5-Chapter Balanced Framework Panel */
+  .framework-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 10px -2px rgba(0,0,0,0.03);
+  }
+  .framework-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .framework-header h2 { font-size: 1.2rem; color: var(--primary); }
+  .framework-note {
+    font-size: 0.82rem;
+    background: var(--amber-light);
+    color: var(--amber);
+    border: 1px solid #fde68a;
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .ch-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.9rem;
+  }
+  @media (max-width: 1024px) { .ch-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .ch-grid { grid-template-columns: 1fr; } }
+
+  .ch-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .ch-box.ch4-highlight {
+    border-top-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .ch-box .ch-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .ch-box.ch4-highlight .ch-label { color: var(--accent); }
+  .ch-box h3 { font-size: 0.95rem; color: #0f172a; margin-bottom: 0.45rem; }
+  .ch-box p { font-size: 0.84rem; color: #475569; line-height: 1.55; }
+
+  /* Filter & Search Bar */
+  .toolbar {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .filter-btn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 0.4rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { background: #e2e8f0; }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .search-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.86rem;
+    width: 260px;
+    max-width: 100%;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+
+  /* Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  @media (max-width: 980px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .cards-grid { grid-template-columns: 1fr; } }
+
+  .team-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 3px 6px -1px rgba(0,0,0,0.03);
+  }
+  .team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 24px -6px rgba(15, 23, 42, 0.12);
+    border-color: #3b82f6;
+  }
+  .card-top {
+    background: #0f172a;
+    color: #fff;
+    padding: 1rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .group-badge {
+    background: #3b82f6;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+  }
+  .video-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+  .status-ready { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .status-pending { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+  .card-body { padding: 1.25rem; flex-grow: 1; }
+  .card-title { font-size: 1.12rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem; }
+  .team-card:hover .card-title { color: var(--primary); }
+  .card-desc { font-size: 0.88rem; color: #475569; margin-bottom: 0.9rem; line-height: 1.55; }
+
+  .ch-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
+  .pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 0.18rem 0.5rem;
+    border-radius: 5px;
+  }
+  .pill.pill-ch4 { background: var(--accent-light); color: var(--accent); border: 1px solid #99f6e4; }
+
+  .metric-preview {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.83rem;
+    color: #334155;
+  }
+  .metric-preview strong { color: #0f172a; }
+
+  .card-footer {
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    padding: 0.75rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .team-card:hover .card-footer {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  footer {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-tag">淡江大學財務經濟學｜Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–Ch.5</div>
+    <h1>商業創意提案總覽與專案財務驗證輔導平台</h1>
+    <p>彙整第 1 至第 13 組提案內容與簡報影片連結。點擊任一組別卡片即可進入專屬輔導主頁（<code>team1.html</code> ～ <code>team13.html</code>），檢視該組商業模式與均衡套用《公司理財原理》第 1 至 5 章的營運、績效與現金流試算建議。</p>
+  </header>
+
+  <!-- 5-Chapter Balanced Framework -->
+  <section class="framework-panel">
+    <div class="framework-header">
+      <h2>🧭 財務驗證五大核心架構（均衡應用 Brealey, Myers &amp; Marcus 第 1–5 章）</h2>
+      <span class="framework-note">已修正章節架構：Ch.4 衡量公司績效（ROA/ROE/杜邦分析）＋ Ch.5 貨幣時間價值（DCF/PV）</span>
+    </div>
+    <div class="ch-grid">
+      <div class="ch-box">
+        <div class="ch-label">Chapter 1</div>
+        <h3>公司目標與治理</h3>
+        <p>釐清股東價值最大化目標，防範買賣雙方<strong>私下跳單（代理問題）</strong>、不當使用設備的<strong>道德危險</strong>與法規合規紅線。</p>
+      </div>
+      <div class="ch-box">
+        <div class="ch-label">Chapter 2</div>
+        <h3>金融市場與機構</h3>
+        <p>權衡<strong>風險與報酬</strong>，評估自購設備（重資產／高折舊）與平台撮合（輕資產）的資金成本與定價彈性。</p>
+      </div>
+      <div class="ch-box">
+        <div class="ch-label">Chapter 3</div>
+        <h3>會計與財務報表</h3>
+        <p>嚴格區分損益表「真營收」與資產負債表<strong>「代收押金／預付貨款（流動負債）」</strong>，扣除金流手續費與團隊人力機會成本。</p>
+      </div>
+      <div class="ch-box ch4-highlight">
+        <div class="ch-label">Chapter 4（修正補齊）</div>
+        <h3>衡量公司績效</h3>
+        <p>運用 <strong>ROA、ROE 與杜邦分析</strong>拆解「淨利率 × 資產周轉率 × 權益乘數」，檢視營運資金周轉效率與經濟附加價值（EVA）。</p>
+      </div>
+      <div class="ch-box">
+        <div class="ch-label">Chapter 5</div>
+        <h3>貨幣時間價值</h3>
+        <p>運用<strong>現金流折現（DCF）與年金現值（PV）</strong>計算期初設備回本年限（NPV &gt; 0）及有限期訂閱客戶終身價值（LTV）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Search -->
+  <div class="toolbar">
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="filterTeams('all', this)">全部 13 組</button>
+      <button class="filter-btn" onclick="filterTeams('video', this)">▶ 已有影片 (10組)</button>
+      <button class="filter-btn" onclick="filterTeams('novideo', this)">⏳ 待補影片 (3組)</button>
+      <button class="filter-btn" onclick="filterTeams('campus', this)">校園生活／學習</button>
+      <button class="filter-btn" onclick="filterTeams('commerce', this)">循環經濟／專業服務</button>
+    </div>
+    <input type="text" id="searchBox" class="search-input" onkeyup="searchTeams()" placeholder="搜尋組別、主題或關鍵詞...">
+  </div>
+
+  <!-- Cards Grid -->
+  <div id="cardsGrid" class="cards-grid"></div>
+
+  <footer>
+    <p>淡江大學財務經濟學專題實作 &bull; 依據 Brealey, Myers &amp; Marcus《Fundamentals of Corporate Finance》Ch.1–Ch.5 編製</p>
+  </footer>
+</div>
+
+<script>
+const teamsData = [
+  {
+    id: 1,
+    badge: "第一組",
+    title: "學生共享家電租借平台",
+    category: "campus",
+    hasVideo: true,
+    videoLabel: "▶ YouTube 影片已上傳",
+    desc: "針對租屋學生對熨斗、氣炸鍋等低頻家電「買了浪費、搬家難帶」痛點，建立校內公共場所面交與分帳租借平台。",
+    pills: ["Ch.1 防跳單與押金治理", "Ch.2 輕資產媒合", "Ch.3 押金列流動負債", "Ch.4 資產周轉率與ROA", "Ch.5 設備NPV試算"],
+    metric: "單筆租金 150 元抽 15%（淨賺 18.5 元）；C2C 模式免除自購折舊，大幅拉高 Ch.4 總資產周轉率。"
+  },
+  {
+    id: 2,
+    badge: "第二組",
+    title: "Outfit AI－AI 智慧穿搭媒合平台",
+    category: "commerce",
+    hasVideo: false,
+    videoLabel: "⏳ 待補傳簡報影片",
+    desc: "結合 AI 衣物分析、數位衣櫃與真人造型師線上諮詢，提供穿搭推薦、造型師抽成（15%）與月費 99 元訂閱制。",
+    pills: ["Ch.1 照片隱私與跳單", "Ch.2 AI算力變動成本", "Ch.3 月收22,400元檢核", "Ch.4 營業淨利率拆解", "Ch.5 會員6個月LTV"],
+    metric: "須從月收 22,400 元扣除雲端 AI API 費用與人力機會成本；99 元會員留存 6 個月 LTV 約 574 元。"
+  },
+  {
+    id: 3,
+    badge: "第三組",
+    title: "校園語言交換平台",
+    category: "campus",
+    hasVideo: true,
+    videoLabel: "▶ YouTube 影片已上傳",
+    desc: "透過學校信箱認證進行中、日、英、韓語伴配對，採基礎免費、進階月費 50 元（目標 500 人）與定期收費交流活動。",
+    pills: ["Ch.1 外籍語伴供需失衡", "Ch.2 替代品與定價", "Ch.3 活動淨利與人力成本", "Ch.4 EVA經濟附加價值", "Ch.5 非永續年金流失率"],
+    metric: "年收 37.2 萬元須扣除活動場地費與團隊時薪機會成本檢驗 EVA；配對成功即退訂（平均留存 4 個月）。"
+  },
+  {
+    id: 4,
+    badge: "第四組",
+    title: "美髮設計師撮合平台",
+    category: "commerce",
+    hasVideo: false,
+    videoLabel: "⏳ 待補傳簡報影片",
+    desc: "解決美髮事前資訊不對稱與離峰空檔閒置，透過線上區間報價、預約訂金鎖定，並轉向設計師端 SaaS 訂閱防跳單。",
+    pills: ["Ch.1 破解高頻跳單風險", "Ch.2 冷啟動補貼投資", "Ch.3 預收訂金負債管理", "Ch.4 SaaS高淨利率結構", "Ch.5 設計師24個月LTV"],
+    metric: "設計師 SaaS 月費 699 元（留存 24 個月）LTV 達 14,849 元，遠高於期初 1,000 元補貼成本。"
+  },
+  {
+    id: 5,
+    badge: "第五組",
+    title: "高峰期校園共乘平台",
+    category: "campus",
+    hasVideo: true,
+    videoLabel: "▶ YouTube 影片已上傳",
+    desc: "針對山區／偏遠校園雨天與尖峰公車不足，初期以 LINE 社團啟動實名認證共乘，採動態市場出清定價抽成 10%–15%。",
+    pills: ["Ch.1 公路法白牌車紅線", "Ch.2 LINE社團實質選擇權", "Ch.3 寒暑假季節性拆解", "Ch.4 風險調整績效評估", "Ch.5 高折現率(15%-18%)"],
+    metric: "須嚴守「非營利油資折舊分攤」法規紅線；依晴天 135 天、雨天 45 天拆分，避免高估全年現金流。"
+  },
+  {
+    id: 6,
+    badge: "第六組",
+    title: "校園團購餐點外送湊免運社群平台",
+    category: "campus",
+    hasVideo: false,
+    videoLabel: "⏳ 待補傳簡報影片",
+    desc: "依系館或宿舍定位快速湊單達免運門檻，支援線上分帳並引入「校園外送大使」，向店家收廣告費與微量服務費。",
+    pills: ["Ch.1 外送大使履約治理", "Ch.2 薄利高頻規模經濟", "Ch.3 代收餐費列負債", "Ch.4 營運資金周轉天數", "Ch.5 180上課日損益兩平"],
+    metric: "5 人團購單（600 元）毛收 85 元，扣金流與外送大使配送費後真實淨賺 30 元／團，須日均 7.4 團回本。"
+  },
+  {
+    id: 7,
+    badge: "第七組",
+    title: "校園便利寄物站",
+    category: "campus",
+    hasVideo: true,
+    videoLabel: "▶ 雲端影片已上傳",
+    desc: "提供智慧寄物櫃與長期寄放空間（計時、計日、包月），解決學生宿舍搬遷、活動與寒暑假行李寄放需求。",
+    pills: ["Ch.1 違禁品與責任險", "Ch.2 高固定成本營運槓桿", "Ch.3 雙峰淡旺季損益表", "Ch.4 固定資產周轉率", "Ch.5 18萬硬體NPV檢驗"],
+    metric: "期初設備投資 18 萬元（耐用 4 年，r=10%），每年扣除店租後淨現金流須達 56,784 元以上 NPV 才轉正。"
+  },
+  {
+    id: 8,
+    badge: "第八組",
+    title: "樂齡智慧生活服務平台",
+    category: "commerce",
+    hasVideo: true,
+    videoLabel: "▶ YouTube 影片已上傳",
+    desc: "提供簡易介面與電話專線，整合生活代辦、手機掛號數位教學與社區據點服務，採基礎免費、月費訂閱與按次代辦收費。",
+    pills: ["Ch.1 使用者與付費者分離", "Ch.2 重人力O2O邊際成本", "Ch.3 電話客服與派單薪資", "Ch.4 服務人員人效與ROA", "Ch.5 子女訂閱18個月LTV"],
+    metric: "建議鎖定「子女為父母購買安心月費（299 元）」模式，平均留存 18 個月單一家庭 LTV 約 5,002 元。"
+  },
+  {
+    id: 9,
+    badge: "第九組",
+    title: "智慧二手精品循環平台",
+    category: "commerce",
+    hasVideo: true,
+    videoLabel: "▶ YouTube 影片已上傳",
+    desc: "運用大數據建立動態資產殘值定價模型，結合第三方鑑定保險，提供輕資產精品寄售抽成與高階包款月租訂閱服務。",
+    pills: ["Ch.1 偽劣品與預付道德危險", "Ch.2 降低營運槓桿與存貨", "Ch.3 寄售應付款與包款折舊", "Ch.4 杜邦典範：高資產周轉", "Ch.5 8萬精品包租賃NPV"],
+    metric: "輕資產寄售極大化 Ch.4 總資產周轉率；8 萬元包款出租 24 個月加殘值出售，NPV 高達 +26,164 元。"
+  },
+  {
+    id: 10,
+    badge: "第十組",
+    title: "大學生課業與生活任務外包平台",
+    category: "campus",
+    hasVideo: true,
+    videoLabel: "▶ YouTube 影片已上傳",
+    desc: "主打「花錢買時間」，媒合筆記整理、排隊代購與生活代辦，抽成 15%–20% 並設計 24 小時（+30%）、6 小時（+50%）急件加價。",
+    pills: ["Ch.1 學術倫理防代寫紅線", "Ch.2 急件低價格彈性定價", "Ch.3 代管報酬與客訴準備", "Ch.4 急件拉高營業淨利率", "Ch.5 考季3個月VIP現值"],
+    metric: "平均任務 250 元抽 20%（50 元），扣金流與退款損耗後淨賺 37 元；考季 3 個月 VIP（79 元）現值 232 元。"
+  },
+  {
+    id: 11,
+    badge: "第十一組",
+    title: "大學生二手書買賣交易平台",
+    category: "campus",
+    hasVideo: true,
+    videoLabel: "▶ YouTube 影片已上傳",
+    desc: "依書名、科系與課程分類的校園二手課本平台，支援校園面交與寄送，透過交易抽成 5%–10%、付費置頂與書局廣告獲利。",
+    pills: ["Ch.1 校內面交現場跳單風險", "Ch.2 雙邊流動性網路效應", "Ch.3 開學脈衝式現金流", "Ch.4 置頂廣告拉高淨利率", "Ch.5 3年6學期NPV試算"],
+    metric: "交易高度集中開學前後三週；若每學期淨賺 4 萬元（連做 6 學期，期初投入 9 萬），NPV 達 +113,028 元。"
+  },
+  {
+    id: 12,
+    badge: "第十二組",
+    title: "寵物臨時照顧媒合平台",
+    category: "commerce",
+    hasVideo: true,
+    videoLabel: "▶ YouTube 影片已上傳",
+    desc: "媒合到府照顧、遛狗與臨時寄宿並即時回傳影像，向訂單抽成 15% 並向保母收取每月 199 元進階會員費與優先曝光費。",
+    pills: ["Ch.1 寵物責任險防跳單護城河", "Ch.2 抽成＋保母SaaS雙引擎", "Ch.3 預收照顧費列流動負債", "Ch.4 淡旺季穩定ROE表現", "Ch.5 80位保母18個月LTV"],
+    metric: "80 位保母訂閱 199 元月費（留存 18 個月）單一 LTV 達 3,263 元，總現值 26.1 萬元支應審核營運。"
+  },
+  {
+    id: 13,
+    badge: "第十三組",
+    title: "校園惜食即期餐點媒合平台",
+    category: "campus",
+    hasVideo: true,
+    videoLabel: "▶ YouTube 影片已上傳",
+    desc: "媒合校園周邊餐飲店打烊前折扣即期餐點，學生線上預訂到店自取，平台抽取 5%–10% 服務費並提供店家首頁推薦曝光。",
+    pills: ["Ch.1 食安責任與超賣客訴", "Ch.2 打烊邊際成本雙贏定價", "Ch.3 低單價防金流費吃光毛利", "Ch.4 店家月費提升資產周轉", "Ch.5 單一校區分階段實質選擇權"],
+    metric: "低單價餐點建議改收固定抽成 8 元＋店家月費 600 元；30 家店試營運月淨現金流約 22,060 元。"
+  }
+];
+
+function renderCards(list) {
+  const grid = document.getElementById("cardsGrid");
+  grid.innerHTML = "";
+  list.forEach(t => {
+    const statusClass = t.hasVideo ? "status-ready" : "status-pending";
+    const pillsHtml = t.pills.map(p => {
+      const isCh4 = p.startsWith("Ch.4");
+      return `<span class="pill ${isCh4 ? 'pill-ch4' : ''}">${p}</span>`;
+    }).join("");
+
+    grid.innerHTML += `
+      <a href="team${t.id}.html" class="team-card">
+        <div>
+          <div class="card-top">
+            <span class="group-badge">${t.badge}</span>
+            <span class="video-status ${statusClass}">${t.videoLabel}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${t.title}</h3>
+            <p class="card-desc">${t.desc}</p>
+            <div class="ch-pills">${pillsHtml}</div>
+            <div class="metric-preview">
+              <strong>💡 財務試算摘要：</strong>${t.metric}
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span>進入 ${t.badge} 深度財務輔導主頁 (team${t.id}.html)</span>
+          <span>→</span>
+        </div>
+      </a>
+    `;
+  });
+}
+
+function filterTeams(type, btn) {
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  if (type === "all") renderCards(teamsData);
+  else if (type === "video") renderCards(teamsData.filter(t => t.hasVideo));
+  else if (type === "novideo") renderCards(teamsData.filter(t => !t.hasVideo));
+  else renderCards(teamsData.filter(t => t.category === type));
+}
+
+function searchTeams() {
+  const q = document.getElementById("searchBox").value.toLowerCase();
+  renderCards(teamsData.filter(t =>
+    (t.badge + t.title + t.desc + t.pills.join(" ") + t.metric).toLowerCase().includes(q)
+  ));
+}
+
+renderCards(teamsData);
+</script>
+</body>
+</html>
