@@ -10,6 +10,8 @@
     --primary-light: #eff6ff;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
+    --ch4-accent: #7c3aed;
+    --ch4-light: #f5f3ff;
     --bg: #f8fafc;
     --card-bg: #ffffff;
     --text: #1e293b;
@@ -22,7 +24,7 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 3.5rem;
   }
   .container { max-width: 960px; margin: 0 auto; }
   .top-bar {
@@ -30,6 +32,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .back-link {
     color: var(--primary);
@@ -101,21 +105,32 @@
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
   }
+  .chapter-card.ch4-card {
+    border-color: #ddd6fe;
+    border-left-color: var(--ch4-accent);
+    background: var(--ch4-light);
+  }
   .chapter-card:last-child { margin-bottom: 0; }
   .chapter-card h3 {
     color: #115e59;
     font-size: 1.08rem;
     margin-bottom: 0.5rem;
   }
+  .chapter-card.ch4-card h3 {
+    color: #5b21b6;
+  }
   .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
   .chapter-card p:last-child { margin-bottom: 0; }
   .action-highlight {
     background: #ffffff;
     border: 1px dashed #0f766e;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
     font-size: 0.93rem;
+  }
+  .chapter-card.ch4-card .action-highlight {
+    border-color: var(--ch4-accent);
   }
   table {
     width: 100%;
@@ -135,7 +150,7 @@
     color: var(--primary);
     font-weight: 600;
     font-size: 0.8rem;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border-radius: 5px;
     white-space: nowrap;
   }
@@ -168,14 +183,14 @@
 <div class="container">
   <div class="top-bar">
     <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
-    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–5 財務輔導專頁</span>
   </div>
 
   <header>
     <span class="badge-group">第十三組</span>
     <h1>校園惜食即期餐點媒合平台</h1>
-    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
-    <a href="https://youtu.be/dxm7LSZXw9A" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議（均衡應用第 1 至 5 章）</p>
+    <a href="https://youtu.be/dxm7LSZXw9A" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.85rem;">▶ 前往觀看 YouTube 簡報影片</a>
   </header>
 
   <section class="section-card">
@@ -183,94 +198,96 @@
     <div class="bmc-grid">
       <div class="bmc-box">
         <h3>1. 痛點觀察</h3>
-        <p>大學生希望以較低價格購買餐點控制開銷；校園周邊餐飲店、便當店及麵包店打烊前常有未售出即期餐點，缺乏即時曝光管道而造成食物浪費。</p>
+        <p>大學生經常需要控制生活開銷希望能以較低價格購買餐點；校園周邊餐飲店、便當店及麵包店打烊前常有尚未售出的即期餐點造成浪費且缺乏宣傳管道。</p>
       </div>
       <div class="bmc-box">
         <h3>2. 機制與方案發想</h3>
-        <p>與校園周邊店家合作上架當日未售出折扣餐點，學生線上預訂付款後於指定時段到店自取，同時滿足省錢與環保減碳。</p>
+        <p>建立專屬校園的惜食餐點媒合平台，合作店家上架當日尚未售出的折扣餐點，學生線上預訂付款後於指定時間到店自取。</p>
       </div>
       <div class="bmc-box">
         <h3>3. 商業模式與收入來源</h3>
-        <p>每筆成功交易抽取 5%–10% 服務費；提供店家付費曝光及首頁推薦服務；先從單一校園商圈試營運再逐步擴張。</p>
+        <p>每筆成功交易抽取 5%–10% 服務費；提供店家付費曝光及首頁推薦服務，未來擴大至更多校園周邊餐飲業者。</p>
       </div>
       <div class="bmc-box">
         <h3>4. 風險管理機制</h3>
-        <p>建立合作店家審核制度，強制標示製作時間、保存方式與取餐期限確保食安；設置退款與客訴機制，初期單點試營運降低風險。</p>
+        <p>建立合作店家審核制度，標示餐點製作時間、保存方式及有效取餐期限確保食安；設置退款與客訴處理機制；初期先從單一校園周邊試營運降低風險。</p>
       </div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
-    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+    <h2>🧭 二、 財務驗證深度指導（均衡結合 Brealey, Myers, &amp; Marcus 第 1–5 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，均衡套用《公司理財原理》第 1 至 5 章核心工具，協助你們將抽象想法轉化為具體可驗證的營運與財務數字：</p>
 
     <div class="chapter-card">
       <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
-      <p><strong>【財務理論診斷】</strong>惜食平台最大的危機是<strong>「道德危險與食安代理風險」</strong>：店家可能為了出清庫存，把「昨天沒賣完、已經變質」的食物當作「當日即期品」上架，一旦學生吃壞肚子，平台商譽將瞬間毀滅。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>雖然你們是輕資產媒合平台，但初期「人工實地訪店審核衛生環境」與「嚴格罰則（食安客訴一次即永久下架並沒收保證金）」是不可或缺的治理成本，必須編入初期營運預算。</div>
+      <p><strong>【財務理論診斷】</strong>從公司治理與法規責任（Ch.1）來看，即期餐點在夏季高溫下極易變質，若發生食物中毒將重創平台商譽；此外，店家常發生「現場客人買走最後一份便當卻忘記在平台下架」導致學生白跑一趟的<strong>超賣客訴摩擦</strong>。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>合作合約必須明確規範食安責任歸屬店家，並強制要求標示製作時間與最晚取餐期限；系統設計「一鍵售罄推播」與超賣自動全額退款加贈折價券補償機制。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
-      <p><strong>【財務理論診斷】</strong>你們提出「初期先從單一校園周邊開始試營運」，這完全符合第 2 章<strong>「分階段資本預算與風險控管」</strong>精神！先在一個校門口驗證「店家願意上架、學生願意搶購」，再複製到下一所大學，避免一次燒光所有資金。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將期初開發降到最低（先用 LINE 官方帳號圖文選單＋每日 16:30 推播即期盲盒清單），在零 App 開發費的情況下測試真實轉換率。</div>
+      <p><strong>【財務理論診斷】</strong>參考國際知名惜食平台 Too Good To Go 的定價邏輯（Ch.2）：打烊前未售出的便當與麵包，對店家而言食材與人工已成<strong>沉沒成本（不賣掉就是 0 元甚至要付廚餘處理費）</strong>，因此店家願意以 5 折至 6 折出清，消費者獲得高折扣剩餘，平台則解決資訊不對稱。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議推廣「惜食驚喜包（盲盒）」機制，讓店家無須逐一拍照上架單品，大幅降低店家操作時間成本。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
-      <p><strong>【財務理論診斷】</strong>嚴格檢視<strong>損益表上的「低客單價陷阱」</strong>！即期便當或麵包打 5–6 折後，客單價通常只有 <strong>60–80 元</strong>。若抽成 5%–10%，每筆交易平台只能賺到 <strong>3 元到 8 元</strong>！</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>注意：如果使用一般信用卡或行動支付，單筆金流手續費約 2%–2.5%（約 2 元），這代表每賣一份惜食便當，平台淨賺不到 <strong>4 元</strong>！因此財務模型中，抽成比例建議提高至 12%–15%（對店家而言原本就要丟掉的廚餘，能回收 85% 現金依然非常划算），並搭配店家月費。</div>
+      <p><strong>【財務理論診斷】</strong>檢驗貴組的交易抽成假設（Ch.3）：惜食餐點打折後客單價極低（約 50–70 元），若僅抽成 5%–10%，每筆手續費僅 <strong>3–7 元</strong>，幾乎會被第三方金流最低手續費（約 3–5 元）吃光！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將抽成調整為<strong>「每筆固定抽成 8 元」</strong>並搭配<strong>「合作店家每月固定上架與首頁曝光月費 600 元」</strong>。試算範例：若合作 30 家店（月費 600 元 = 18,000 元）＋每天成交 60 筆每筆抽 8 元（每月 22 個上課日 = 10,560 元），月毛收為 28,560 元，扣除金流與客服成本 6,500 元後，月淨現金流約 <strong>22,060 元</strong>。</div>
+    </div>
+
+    <div class="chapter-card ch4-card">
+      <h3>Chapter 4：衡量公司績效（Measuring Corporate Performance — ROA、ROE 杜邦分析與 EVA）</h3>
+      <p><strong>【財務理論診斷】</strong>運用第 4 章<strong>杜邦分析（ROE = 淨利率 × 資產周轉率 × 權益乘數）</strong>評估：因為學生採「到店自取」，平台完全不需負擔外送人力車隊與冷鏈倉儲（總資產極低），只要避開低單價抽成被金流費侵蝕的陷阱，就能維持高達 <strong>77% 的營業淨利率</strong>與優異的 ROA！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請在財務驗證表中追蹤「店家月費續約率（目標 ≥ 85%）」與「單店日均消弭剩食份數」，兼顧 ESG 社會價值與經濟附加價值（EVA）。</div>
     </div>
 
     <div class="chapter-card">
-      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
-      <p><strong>【財務理論診斷】</strong>應用第 4 章的<strong>高頻復購現金流概念</strong>：雖然單筆利潤薄（約 6–8 元），但「吃飯」是每天都會發生的剛性需求，只要學生養成每天下午 5 點打開平台搶晚餐的習慣，高頻交易累積的現金流非常可觀。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>試算規模效應：若單一校園簽約 25 家餐飲/麵包店，每家每天平均賣出 6 份即期餐（共 150 份/天），每份淨賺 7 元，一個月（22 個上課日）可產生 $150 \times 7 \times 22 = 23,100$ 元淨現金流，再加上 10 家店家首頁推薦月費（1,000 元/月），單一校區月淨現金流可達 33,100 元。</div>
+      <h3>Chapter 5：金錢的時間價值（The Time Value of Money — 現金流折現 DCF、NPV 與 LTV）</h3>
+      <p><strong>【財務理論診斷】</strong>貴組提出「初期先從單一校園周邊試營運，驗證成功後再擴大範圍」，完全符合第 5 章與資本預算中的<strong>「分階段投資與實質選擇權（Staged Investment & Real Option）」</strong>原則，能將期初最大損失鎖定在極小範圍內。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>試算範例：先投入 <strong>30,000 元</strong>開發輕量版網頁與推廣單一校區，驗證每月產生 22,060 元淨現金流（僅需 <strong>1.4 個月即完全回本</strong>）；若連續營運 12 個月（扣除寒暑假有效營運 9 個月，年淨現金流 198,540 元），在年折現率 12% 下，單一校區首年現值即高達 <strong>188,240 元（NPV = +158,240 元）</strong>，具備極佳的跨校複製價值！</div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <h2>🧮 三、 貴組專屬「金額概念與財務績效試算」參考範本</h2>
     <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
     <table>
       <thead>
         <tr>
           <th style="width: 26%;">財務驗證項目</th>
           <th>具體金額假設與計算邏輯示範</th>
-          <th style="width: 22%;">對應教材章節</th>
+          <th style="width: 24%;">對應教材章節</th>
         </tr>
       </thead>
       <tbody>
         
         <tr>
-          <td><strong>低客單價抽成調整建議</strong></td>
-          <td>即期餐客單 70 元，建議抽成 15%（10.5 元）- 金流費（2 元）= 淨賺 8.5 元</td>
-          <td><span class="badge-ch">Ch.3 避免低單價虧損</span></td>
+          <td><strong>修正低單價交易抽成結構</strong></td>
+          <td>避免 5% 抽成（僅 3 元）被金流費吃光，改採「每筆固定抽 8 元＋店家月費 600 元」</td>
+          <td><span class="badge-ch">Ch.3 交易成本與定價</span></td>
         </tr>
-        
         <tr>
-          <td><strong>單一校區日均交易規模</strong></td>
-          <td>25 家店 × 日均 6 份 = 150 份/天 × 22 個上課日 = 3,300 份/月</td>
-          <td><span class="badge-ch">Ch.4 高頻剛需流量</span></td>
+          <td><strong>單一校區月真實淨現金流</strong></td>
+          <td>30 家店月費（18,000元）＋日均 60 筆×8元×22天（10,560元）− 費用 6,500 元 ＝ 22,060 元</td>
+          <td><span class="badge-ch">Ch.3 & 4 損益與淨利率</span></td>
         </tr>
-        
         <tr>
-          <td><strong>店家付費推薦收入</strong></td>
-          <td>10 家熱門麵包/便當店 × 1,000 元/月首頁黃金版位 = 10,000 元/月</td>
-          <td><span class="badge-ch">Ch.3 提升單區獲利</span></td>
+          <td><strong>到店自取輕資產杜邦優勢</strong></td>
+          <td>免外送車隊與倉儲成本，總資產極低，營業淨利率達 77.2%，創造高 ROA</td>
+          <td><span class="badge-ch">Ch.4 杜邦分析系統</span></td>
         </tr>
-        
         <tr>
-          <td><strong>單一校區月淨現金流</strong></td>
-          <td>交易佣金淨收 28,050 元 + 廣告 10,000 元 - 訪店審核費 5,000 元 = 33,050 元</td>
-          <td><span class="badge-ch">Ch.4 單點獲利模型</span></td>
+          <td><strong>分階段試營運投資回收與 NPV</strong></td>
+          <td>期初投入 30,000 元僅 1.4 個月回本；首年 9 個有效月現值 188,240 元（NPV +158,240 元）</td>
+          <td><span class="badge-ch">Ch.5 分階段實質選擇權</span></td>
         </tr>
-        
       </tbody>
     </table>
   </section>
 
-  <div class="bottom-nav"><a href="team12.html" class="nav-btn">← 上一組（第十二組）</a><a href="index.html" class="nav-btn nav-home">🏠 返回總覽主頁</a><a href="outfit-ai.html" class="nav-btn">下一組（專案組別） →</a></div>
+  <div class="bottom-nav"><a href="team12.html" class="nav-btn">← 上一組（第十二組）</a><a href="index.html" class="nav-btn nav-home">🏠 返回總覽主頁</a><span></span></div>
 </div>
 
 </body>

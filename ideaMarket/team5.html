@@ -10,6 +10,8 @@
     --primary-light: #eff6ff;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
+    --ch4-accent: #7c3aed;
+    --ch4-light: #f5f3ff;
     --bg: #f8fafc;
     --card-bg: #ffffff;
     --text: #1e293b;
@@ -22,7 +24,7 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 3.5rem;
   }
   .container { max-width: 960px; margin: 0 auto; }
   .top-bar {
@@ -30,6 +32,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .back-link {
     color: var(--primary);
@@ -101,21 +105,32 @@
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
   }
+  .chapter-card.ch4-card {
+    border-color: #ddd6fe;
+    border-left-color: var(--ch4-accent);
+    background: var(--ch4-light);
+  }
   .chapter-card:last-child { margin-bottom: 0; }
   .chapter-card h3 {
     color: #115e59;
     font-size: 1.08rem;
     margin-bottom: 0.5rem;
   }
+  .chapter-card.ch4-card h3 {
+    color: #5b21b6;
+  }
   .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
   .chapter-card p:last-child { margin-bottom: 0; }
   .action-highlight {
     background: #ffffff;
     border: 1px dashed #0f766e;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
     font-size: 0.93rem;
+  }
+  .chapter-card.ch4-card .action-highlight {
+    border-color: var(--ch4-accent);
   }
   table {
     width: 100%;
@@ -135,7 +150,7 @@
     color: var(--primary);
     font-weight: 600;
     font-size: 0.8rem;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border-radius: 5px;
     white-space: nowrap;
   }
@@ -168,14 +183,14 @@
 <div class="container">
   <div class="top-bar">
     <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
-    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–5 財務輔導專頁</span>
   </div>
 
   <header>
     <span class="badge-group">第五組</span>
     <h1>高峰期校園共乘平台</h1>
-    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
-    <a href="https://youtu.be/n95xZjN8IAQ" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議（均衡應用第 1 至 5 章）</p>
+    <a href="https://youtu.be/n95xZjN8IAQ" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.85rem;">▶ 前往觀看 YouTube 簡報影片</a>
   </header>
 
   <section class="section-card">
@@ -183,89 +198,91 @@
     <div class="bmc-grid">
       <div class="bmc-box">
         <h3>1. 痛點觀察</h3>
-        <p>偏遠或山區校園在惡劣天候與尖峰時段，公車與計程車供不應求、排隊耗時；同時大量自行開車或騎車通勤的學生卻空車行駛，形成資源配置無效率。</p>
+        <p>偏遠或山區校園在惡劣天候與尖峰時段，公車與計程車供不應求、學生排隊耗時；同時大量自行開車或騎車通勤的學生卻空車行駛，資訊不對稱導致配置無效率。</p>
       </div>
       <div class="bmc-box">
         <h3>2. 機制與方案發想</h3>
-        <p>建立學生證實名認證的校園即時共乘平台，導入「動態市場出清定價（依天候、人潮即時調價）」與雙向評價，初期先以 LINE 社團接單啟動。</p>
+        <p>建立結合學生證實名認證的校園即時共乘平台，運用「動態市場出清定價」依即時天候與人潮調價；初期採用 LINE 社團叫車與接單快速啟動。</p>
       </div>
       <div class="bmc-box">
         <h3>3. 商業模式與收入來源</h3>
-        <p>採用 LINE 社團叫車與接單，從每筆動態車資中抽取固定比例（10%–15%）作為平台服務費。</p>
+        <p>採用 LINE 社團叫車與接單，從每筆動態車資中抽取固定比例（10%–15%）交易抽成費。</p>
       </div>
       <div class="bmc-box">
         <h3>4. 風險管理機制</h3>
-        <p>透過校務系統實名審核與同儕雙向評價機制，降低代理問題與陌生搭乘的安全疑慮。</p>
+        <p>透過校務系統實名審核與同儕雙向評價機制，降低代理問題與對陌生搭乘的安全疑慮。</p>
       </div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
-    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+    <h2>🧭 二、 財務驗證深度指導（均衡結合 Brealey, Myers, &amp; Marcus 第 1–5 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，均衡套用《公司理財原理》第 1 至 5 章核心工具，協助你們將抽象想法轉化為具體可驗證的營運與財務數字：</p>
 
     <div class="chapter-card">
       <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
-      <p><strong>【財務理論診斷】</strong>企業理財首重<strong>合規與風險管理（Risk Governance）</strong>。在台灣，私家車收取車資載客涉及《公路法》第 77 條「白牌車非法營業」罰鍰（10 萬至 2,500 萬元）與強制險不理賠風險，這是致命的代理與法規風險！</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>財務與營運模式必須調整為<strong>「油資分攤（Cost-Sharing）」或「合法多元化計程車隊校園拼車媒合」</strong>。若為學生間油資分攤，平台只能收取「資訊媒合系統使用費」，且車資上限不得超過油資與折舊成本，否則一旦被檢舉，公司將面臨破產級罰鍰。</div>
+      <p><strong>【財務理論診斷】</strong>從公司治理與法規合規角度（Ch.1），這是貴組最關鍵的生死線：在台灣，私家白牌車若以營利為目的收取車資載客，違反《公路法》第 77 條（重罰 10 萬至 2,500 萬元並吊扣牌照），且強制險與一般車險<strong>不理賠營業載客事故</strong>！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>營運規範必須嚴格限定為「非營利油資與折舊成本分攤」（每公里分攤上限不得超過法定油資折舊基準），或直接媒合合法多元化計程車隊，平台僅收取資訊媒合系統使用費。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
-      <p><strong>【財務理論診斷】</strong>你們初期決定「採用 LINE 社團叫車與接單」，這在財務上是極佳的<strong>實質選擇權（Real Options）與低資本支出策略</strong>——幾乎不需要期初 App 開發費用（第 0 期投入趨近於零），能用最低風險測試校園需求。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>在計算報酬時，請將「動態調價（下雨天車資從 50 元漲到 80 元）」納入敏感度分析，觀察價格彈性如何同時擴大平台抽成基數（從抽 5 元變成抽 12 元）。</div>
+      <p><strong>【財務理論診斷】</strong>貴組提出初期採用免開發費的「LINE 社團叫車與接單」啟動，在公司理財中屬於極佳的<strong>「實質選擇權（Real Option）」</strong>——幾乎不花期初資本支出就能測試真實需求彈性，避免軟體開發變成沉沒成本。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議設定階段性投資門檻：先以 LINE 社團驗證單學期穩定成交達 300 趟、且雨天供需出清機制運作順暢後，再投入資金開發自動化定位 App。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
-      <p><strong>【財務理論診斷】</strong>編製損益表時，必須嚴格處理<strong>「季節性與天候波動」</strong>。校園共乘的需求高度集中於開學期間的上下課尖峰與雨天，寒暑假（一年約 16 週）及週末營收幾乎為零。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong><strong>切勿用「下雨天單日營收 × 365 天」來高估年營收！</strong>請依據中央氣象署該校區過去一年的「上課日降雨天數（假設 45 天）」與「一般上課尖峰日（假設 135 天）」分別估算訂單量，得出真實的年度營業現金流。</div>
+      <p><strong>【財務理論診斷】</strong>編製損益表與現金流量表時，切勿用雨天尖峰日的營收乘以 365 天！校園交通具有極端季節性，<strong>寒暑假（約 3 個月）與週末幾乎零收入</strong>，且晴天與雨天的叫車量落差極大。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>應依氣象署該校區過去一年資料拆分：晴天上課日 135 天（日均 10 趟 × 50 元 × 抽成 10% = 50 元／天）與雨天上課日 45 天（日均 30 趟 × 80 元 × 抽成 15% = 360 元／天），單學年總手續費毛收約 <strong>22,950 元</strong>。</div>
+    </div>
+
+    <div class="chapter-card ch4-card">
+      <h3>Chapter 4：衡量公司績效（Measuring Corporate Performance — ROA、ROE 杜邦分析與 EVA）</h3>
+      <p><strong>【財務理論診斷】</strong>運用第 4 章<strong>經濟附加價值（EVA）</strong>與風險調整績效評估：雖然 LINE 社團啟動幾乎無硬體資產（資產周轉率高），但一旦發生單一交通事故賠償或法規罰鍰，將瞬間摧毀所有股東權益。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將每筆抽取手續費的 <strong>25% 提撥為「乘客意外險與緊急備用金準備」</strong>，扣除準備金與團隊派單人力機會成本後，才是真正可分配的營業淨利。</div>
     </div>
 
     <div class="chapter-card">
-      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
-      <p><strong>【財務理論診斷】</strong>根據<strong>金錢時間價值與風險折現</strong>原則，營運高度依賴天氣與法規的專案，其現金流波動度（Beta 值）極高，評估專案價值時應採用較高的折現率（如 15%–20%）。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將早期 LINE 社團賺取的微薄現金流保留為「安全保障基金（幫共乘學生投保意外險或與計程車隊簽約保證金）」，待單一學期穩定成交達 2,000 趟後，再投入資金開發自動化派單系統。</div>
+      <h3>Chapter 5：金錢的時間價值（The Time Value of Money — 現金流折現 DCF、NPV 與 LTV）</h3>
+      <p><strong>【財務理論診斷】</strong>第 5 章指出<strong>風險越高、現金流波動越大的專案，必須採用越高的折現率（r）</strong>來計算現值。共乘需求高度看天吃飯，系統性風險高於一般校園服務。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>評估未來若投入 50,000 元開發自動叫車系統時，折現率應設為 <strong>15%–18%</strong>（而非一般無風險利率），並以保守情境（雨天減少 30%）進行敏感度分析，確認 NPV 仍大於零才啟動開發。</div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <h2>🧮 三、 貴組專屬「金額概念與財務績效試算」參考範本</h2>
     <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
     <table>
       <thead>
         <tr>
           <th style="width: 26%;">財務驗證項目</th>
           <th>具體金額假設與計算邏輯示範</th>
-          <th style="width: 22%;">對應教材章節</th>
+          <th style="width: 24%;">對應教材章節</th>
         </tr>
       </thead>
       <tbody>
         
         <tr>
-          <td><strong>雨天尖峰 vs. 晴天定價</strong></td>
-          <td>晴天共乘 50 元（抽 10% = 5 元）；雨天動態價 80 元（抽 15% = 12 元）</td>
-          <td><span class="badge-ch">Ch.2 動態定價效益</span></td>
+          <td><strong>晴天上課日現金流（135天）</strong></td>
+          <td>日均 10 趟 × 分攤金 50 元 × 10% 服務費 = 50 元／天（年收 6,750 元）</td>
+          <td><span class="badge-ch">Ch.3 季節性氣候拆分</span></td>
         </tr>
-        
         <tr>
-          <td><strong>年度有效營運天數</strong></td>
-          <td>扣除寒暑假與假日，晴天上課日 135 天 + 雨天上課日 45 天</td>
-          <td><span class="badge-ch">Ch.3 消除季節性高估</span></td>
+          <td><strong>雨天上課日現金流（45天）</strong></td>
+          <td>日均 30 趟 × 動態分攤 80 元 × 15% 服務費 = 360 元／天（年收 16,200 元）</td>
+          <td><span class="badge-ch">Ch.2 動態出清彈性</span></td>
         </tr>
-        
         <tr>
-          <td><strong>期初開發資本支出</strong></td>
-          <td>初期用 LINE 社群啟動，期初投入僅 1,500 元宣傳海報費</td>
-          <td><span class="badge-ch">Ch.2 精實低風險啟動</span></td>
+          <td><strong>安全保險準備金提撥</strong></td>
+          <td>年毛收 22,950 元提撥 25%（5,738 元）支應乘客險與 LINE 系統維護</td>
+          <td><span class="badge-ch">Ch.1 & 4 風險調整淨利</span></td>
         </tr>
-        
         <tr>
-          <td><strong>法規與保險準備金</strong></td>
-          <td>每筆抽成提撥 20% 作為乘客意外險或合作車隊保證金</td>
-          <td><span class="badge-ch">Ch.1 降低尾部破產風險</span></td>
+          <td><strong>App 開發資本預算折現率</strong></td>
+          <td>高波動專案採用 r = 16% 折現率，驗證未來 3 年淨現金流 PV &gt; 開發成本</td>
+          <td><span class="badge-ch">Ch.5 風險調整折現率</span></td>
         </tr>
-        
       </tbody>
     </table>
   </section>

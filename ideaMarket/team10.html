@@ -10,6 +10,8 @@
     --primary-light: #eff6ff;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
+    --ch4-accent: #7c3aed;
+    --ch4-light: #f5f3ff;
     --bg: #f8fafc;
     --card-bg: #ffffff;
     --text: #1e293b;
@@ -22,7 +24,7 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 3.5rem;
   }
   .container { max-width: 960px; margin: 0 auto; }
   .top-bar {
@@ -30,6 +32,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .back-link {
     color: var(--primary);
@@ -101,21 +105,32 @@
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
   }
+  .chapter-card.ch4-card {
+    border-color: #ddd6fe;
+    border-left-color: var(--ch4-accent);
+    background: var(--ch4-light);
+  }
   .chapter-card:last-child { margin-bottom: 0; }
   .chapter-card h3 {
     color: #115e59;
     font-size: 1.08rem;
     margin-bottom: 0.5rem;
   }
+  .chapter-card.ch4-card h3 {
+    color: #5b21b6;
+  }
   .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
   .chapter-card p:last-child { margin-bottom: 0; }
   .action-highlight {
     background: #ffffff;
     border: 1px dashed #0f766e;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
     font-size: 0.93rem;
+  }
+  .chapter-card.ch4-card .action-highlight {
+    border-color: var(--ch4-accent);
   }
   table {
     width: 100%;
@@ -135,7 +150,7 @@
     color: var(--primary);
     font-weight: 600;
     font-size: 0.8rem;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border-radius: 5px;
     white-space: nowrap;
   }
@@ -168,14 +183,14 @@
 <div class="container">
   <div class="top-bar">
     <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
-    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–5 財務輔導專頁</span>
   </div>
 
   <header>
     <span class="badge-group">第十組</span>
     <h1>大學生課業與生活任務外包平台</h1>
-    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
-    <a href="https://youtu.be/d0gGOEGNv4A?si=egNhy0mR_F78QRb-" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議（均衡應用第 1 至 5 章）</p>
+    <a href="https://youtu.be/d0gGOEGNv4A?si=egNhy0mR_F78QRb-" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.85rem;">▶ 前往觀看 YouTube 簡報影片</a>
   </header>
 
   <section class="section-card">
@@ -183,89 +198,91 @@
     <div class="bmc-grid">
       <div class="bmc-box">
         <h3>1. 痛點觀察</h3>
-        <p>大學生需兼顧課業、打工、社團與娛樂，常因時間不足無法完成雜務；另一群學生有空閒時間與技能卻缺乏賺取外快管道，形成「花錢買時間」商機。</p>
+        <p>現代大學生需兼顧課業、打工、社團及娛樂，常因時間不足無法完成各項任務；部分學生擁有空閒時間與專業技能卻缺乏賺取額外收入管道。</p>
       </div>
       <div class="bmc-box">
         <h3>2. 機制與方案發想</h3>
-        <p>建立校園任務媒合平台，涵蓋筆記整理、簡報製作協助、資料蒐集、排隊代購與生活代辦，由接案者自由報價。</p>
+        <p>建立校園任務媒合平台，提供筆記整理、簡報製作協助、資料蒐集、排隊代購及生活代辦，使用者發布需求與期限由接案者自由報價，主打「花錢買時間」。</p>
       </div>
       <div class="bmc-box">
         <h3>3. 商業模式與收入來源</h3>
-        <p>每筆成功交易抽取 15%–20% 服務費；依緊急程度加收費用（24h 內 +30%、6h 內 +50%）；另推出 VIP 會員制享優先媒合與手續費折扣。</p>
+        <p>每筆成功交易抽取 15%–20% 服務費，依任務緊急程度加收急件費（24 小時內 +30%、6 小時內 +50%）；另推 VIP 會員制度享優先媒合與手續費優惠。</p>
       </div>
       <div class="bmc-box">
         <h3>4. 風險管理機制</h3>
-        <p>建立身分認證、雙向評價及交易價金保障制度，針對延遲交件、品質不佳或付款糾紛提供退款與申訴仲裁機制。</p>
+        <p>建立身分認證、雙向評價及交易保障制度，針對延遲交件、品質不佳或付款糾紛提供退款與申訴機制，並制定服務規範。</p>
       </div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
-    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+    <h2>🧭 二、 財務驗證深度指導（均衡結合 Brealey, Myers, &amp; Marcus 第 1–5 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，均衡套用《公司理財原理》第 1 至 5 章核心工具，協助你們將抽象想法轉化為具體可驗證的營運與財務數字：</p>
 
     <div class="chapter-card">
       <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
-      <p><strong>【財務理論診斷】</strong>在任務外包中，最難處理的代理問題是<strong>「主觀品質認定爭議」</strong>（例如買家說簡報做得太醜要求退款，接案者說已經花 3 小時做完）以及<strong>「學術倫理紅線」</strong>（代寫作業/代考）。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>平台條款必須嚴格禁止「代寫學分作業/考試」，限定於「簡報視覺排版、公開資料彙整、生活排隊代購」；並設計<strong>「分段里程碑驗收（先看 30% 草稿確認風格再付全額）」</strong>，大幅降低爭議仲裁的人力成本。</div>
+      <p><strong>【財務理論診斷】</strong>從公司治理與學術合規（Ch.1）檢視，本案最大的生存紅線在於<strong>「筆記整理、簡報協助」是否會演變成「代寫報告、代考、代點名」</strong>！一旦違反校規與學術倫理，平台將面臨學校封殺與法律責任；此外，長期合作的同學容易私下跳單。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>服務條款必須明確禁止代寫作業與代考，將主力聚焦於「合法生活代辦、排隊搶票／買餐、搬運與公開資料整理」；同時透過「平台託管報酬（驗收才撥款）」鎖住交易安全。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
-      <p><strong>【財務理論診斷】</strong>你們設計的<strong>「急件差別定價（24h 內 +30%、6h 內 +50%）」</strong>在經濟與財務上非常聰明！大學生有極強的「死線拖延症（Deadline Procrastination）」，期中考與期末報告週的價格彈性極低，這能創造豐厚的超額報酬。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將急件加價的 50% 拆分為「35% 給接案者（激勵半夜接單）、15% 歸平台」，讓供給端在急件時段也能迅速出清。</div>
+      <p><strong>【財務理論診斷】</strong>貴組設計的「24 小時內加收 30%、6 小時內加收 50%」急件定價機制，非常符合經濟學的<strong>價格歧視（Price Discrimination）與需求價格彈性理論</strong>——在期末考週或暴雨天排隊時，發案者的價格彈性極低，願意支付高溢價購買時間。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將急件加價的 70% 分潤給接案同學（激勵迅速接單），30% 歸平台所有，使急件成為平台高毛利引擎。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
-      <p><strong>【財務理論診斷】</strong>編製財務報表時，必須嚴格遵守<strong>「淨額法認列營收（Net Revenue Recognition）」</strong>：發案者支付 500 元請人做簡報，這 500 元只是代收代付款（GMV），平台損益表上的營收只能認列抽成的 <strong>75–100 元（15%–20%）</strong>！</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>此外，要精算「客服仲裁與金流成本」：每筆 85 元的平台抽成中，扣除金流手續費（約 15 元）與平均分攤的客服糾紛處理成本（約 20 元），每筆任務實際淨現金流入約為 <strong>50 元</strong>。</div>
+      <p><strong>【財務理論診斷】</strong>在會計認列上（Ch.3），發案者下單預付的任務酬勞（例如 250 元）在驗收完成前屬於<strong>代收保管款（流動負債）</strong>，僅 15%–20% 抽成屬於平台營收；且外包任務容易發生主觀品質爭議，必須提列退款準備。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>單筆經濟試算：平均任務金額 250 元，平台抽成 20%（50 元），扣除第三方金流手續費 8 元與客訴退款損耗攤提 5 元，每筆真實淨賺 <strong>37 元</strong>。若每月完成 300 筆任務，月淨利為 11,100 元。</div>
+    </div>
+
+    <div class="chapter-card ch4-card">
+      <h3>Chapter 4：衡量公司績效（Measuring Corporate Performance — ROA、ROE 杜邦分析與 EVA）</h3>
+      <p><strong>【財務理論診斷】</strong>運用第 4 章<strong>杜邦分析（ROE = 淨利率 × 資產周轉率 × 權益乘數）</strong>評估：任務外包平台無須購置實體設備（輕資產、高周轉率），提升 ROE 的關鍵在於拉高急件訂單佔比以提升<strong>「平均營業淨利率」</strong>。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請在績效指標中追蹤「急件訂單佔比（目標 ≥ 25%）」與「接案者重複接單率」，並扣除團隊客服仲裁的人力機會成本，檢驗真實經濟附加價值（EVA）。</div>
     </div>
 
     <div class="chapter-card">
-      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
-      <p><strong>【財務理論診斷】</strong>運用第 4 章的<strong>現金流季節性分布與成長模型</strong>：大學生的任務需求呈現高度「雙峰分布」（每年 4–5 月期中期末、11–12 月期中期末），寒暑假幾乎停擺。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>試算全年現金流時，請將 12 個月拆為「4 個超級旺季月（每月 800 筆 × 50 元 = 40,000 元）」、「4 個一般上課月（每月 300 筆 × 50 元 = 15,000 元）」與「4 個寒暑假淡季月（每月 50 筆 × 50 元 = 2,500 元）」，全年淨現金流入約為 230,000 元，據此評估開發與營運預算。</div>
+      <h3>Chapter 5：金錢的時間價值（The Time Value of Money — 現金流折現 DCF、NPV 與 LTV）</h3>
+      <p><strong>【財務理論診斷】</strong>第 5 章<strong>有限期年金現值（PV）</strong>可用於估算 VIP 會員制（免急件加價或手續費減半）的客戶價值。大學生通常在期中考與期末考月（每學期約 3 個月）才會訂閱 VIP。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>假設 VIP 會員月費 <strong>79 元</strong>，單期平均訂閱 <strong>3 個月</strong>，月折現率 1%，單次考季訂閱現值為：PV = 79 × [1 − (1.01)⁻³] / 0.01 = <strong>232.33 元</strong>。若全校有 150 名學生訂閱，單學期即可創造 34,850 元高毛利現金流！</div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <h2>🧮 三、 貴組專屬「金額概念與財務績效試算」參考範本</h2>
     <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
     <table>
       <thead>
         <tr>
           <th style="width: 26%;">財務驗證項目</th>
           <th>具體金額假設與計算邏輯示範</th>
-          <th style="width: 22%;">對應教材章節</th>
+          <th style="width: 24%;">對應教材章節</th>
         </tr>
       </thead>
       <tbody>
         
         <tr>
-          <td><strong>一般單 vs. 急件單抽成</strong></td>
-          <td>一般單 300 元抽 20% = 60 元；6h 急件單 450 元抽 20% = 90 元</td>
-          <td><span class="badge-ch">Ch.2 差別定價拉高客單</span></td>
+          <td><strong>一般任務單筆真實淨利</strong></td>
+          <td>平均任務 250 元抽 20%（50 元）− 金流費 8 元 − 客訴準備 5 元 ＝ 淨賺 37 元／筆</td>
+          <td><span class="badge-ch">Ch.3 損益表邊際貢獻</span></td>
         </tr>
-        
         <tr>
-          <td><strong>營收認列規範 (淨額法)</strong></td>
-          <td>GMV 300 元不計入營收，僅認列 60 元佣金為平台營收</td>
-          <td><span class="badge-ch">Ch.3 會計報表正確性</span></td>
+          <td><strong>急件動態加價（6小時內）</strong></td>
+          <td>250 元 × 1.5 ＝ 375 元（平台抽成＋急件分潤可達 87.5 元，淨利率大幅躍升）</td>
+          <td><span class="badge-ch">Ch.2 & 4 提升淨利率</span></td>
         </tr>
-        
         <tr>
-          <td><strong>單筆淨現金貢獻</strong></td>
-          <td>佣金 60 元 - 金流費 9 元 - 客服爭議攤提 11 元 = 淨賺 40 元</td>
-          <td><span class="badge-ch">Ch.3 邊際利潤核算</span></td>
+          <td><strong>代管任務報酬（負債區隔）</strong></td>
+          <td>發案者預付金額在驗收前全額列為「流動負債」，不可挪作營運費用</td>
+          <td><span class="badge-ch">Ch.3 資產負債表管理</span></td>
         </tr>
-        
         <tr>
-          <td><strong>全年淡旺季現金流估算</strong></td>
-          <td>4 旺月(16萬) + 4 平月(6萬) + 4 淡月(1萬) = 全年淨現金流 23 萬元</td>
-          <td><span class="badge-ch">Ch.4 跨期現金流預算</span></td>
+          <td><strong>考季 3 個月 VIP 會員現值</strong></td>
+          <td>月費 79 元 × 3 個月、r=1%/月 → 單人現值 232.33 元（150 人 = 34,850 元）</td>
+          <td><span class="badge-ch">Ch.5 年金現值試算</span></td>
         </tr>
-        
       </tbody>
     </table>
   </section>

@@ -10,6 +10,8 @@
     --primary-light: #eff6ff;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
+    --ch4-accent: #7c3aed;
+    --ch4-light: #f5f3ff;
     --bg: #f8fafc;
     --card-bg: #ffffff;
     --text: #1e293b;
@@ -22,7 +24,7 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 3.5rem;
   }
   .container { max-width: 960px; margin: 0 auto; }
   .top-bar {
@@ -30,6 +32,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .back-link {
     color: var(--primary);
@@ -101,21 +105,32 @@
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
   }
+  .chapter-card.ch4-card {
+    border-color: #ddd6fe;
+    border-left-color: var(--ch4-accent);
+    background: var(--ch4-light);
+  }
   .chapter-card:last-child { margin-bottom: 0; }
   .chapter-card h3 {
     color: #115e59;
     font-size: 1.08rem;
     margin-bottom: 0.5rem;
   }
+  .chapter-card.ch4-card h3 {
+    color: #5b21b6;
+  }
   .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
   .chapter-card p:last-child { margin-bottom: 0; }
   .action-highlight {
     background: #ffffff;
     border: 1px dashed #0f766e;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
     font-size: 0.93rem;
+  }
+  .chapter-card.ch4-card .action-highlight {
+    border-color: var(--ch4-accent);
   }
   table {
     width: 100%;
@@ -135,7 +150,7 @@
     color: var(--primary);
     font-weight: 600;
     font-size: 0.8rem;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border-radius: 5px;
     white-space: nowrap;
   }
@@ -168,14 +183,14 @@
 <div class="container">
   <div class="top-bar">
     <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
-    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–5 財務輔導專頁</span>
   </div>
 
   <header>
     <span class="badge-group">第九組</span>
     <h1>智慧二手精品循環平台</h1>
-    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
-    <a href="https://youtu.be/PoFEDPmZFNU?si=WA56L1gwJVE5yy4Y" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議（均衡應用第 1 至 5 章）</p>
+    <a href="https://youtu.be/PoFEDPmZFNU?si=WA56L1gwJVE5yy4Y" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.85rem;">▶ 前往觀看 YouTube 簡報影片</a>
   </header>
 
   <section class="section-card">
@@ -183,89 +198,91 @@
     <div class="bmc-grid">
       <div class="bmc-box">
         <h3>1. 痛點觀察</h3>
-        <p>消費者面對高單價奢侈品面臨資金壓力、次級市場流動性不明與怕買到仿冒品；持有人缺乏安全變現管道；傳統精品買賣存貨成本與跌價風險極高。</p>
+        <p>高單價奢侈品與限定潮流商品購入資金壓力大、次級市場流動性不明確且怕買到仿冒品；閒置精品缺乏安全變現管道；傳統買賣存貨與跌價風險高。</p>
       </div>
       <div class="bmc-box">
         <h3>2. 機制與方案發想</h3>
-        <p>建立智慧二手精品循環平台，運用大數據動態資產定價模型預估流動性與殘值，提供真偽鑑定、輕資產寄售與高階包款訂閱制租賃服務。</p>
+        <p>運用大數據演算法建立動態資產定價模型，依品牌熱度、歷史拍賣價與品相預估流動性與殘值，提供專業鑑定、輕資產寄售與高階包款月租服務。</p>
       </div>
       <div class="bmc-box">
         <h3>3. 商業模式與收入來源</h3>
-        <p>(1) 寄售抽成：輕資產寄售賺取交易佣金；(2) 鑑定服務費：專業鑑定與防偽收費；(3) 高端訂閱租賃：高階包款月租金收入（具景氣抗循環特性）。</p>
+        <p>三大核心盈利：(1) 輕資產寄售交易佣金抽成；(2) 專業鑑定與防偽服務費；(3) 高端包款訂閱租賃月租金收入（具景氣抗循環特性）。</p>
       </div>
       <div class="bmc-box">
         <h3>4. 風險管理機制</h3>
-        <p>採用輕資產寄售模式降低營運槓桿與存貨跌價風險；引進第三方鑑價與防偽保險轉嫁偽劣品風險。</p>
+        <p>採用輕資產寄售模式避免高額存貨成本與跌價風險，降低公司營運槓桿；引進第三方鑑價與防偽保險將偽劣品風險有效轉嫁。</p>
       </div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
-    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+    <h2>🧭 二、 財務驗證深度指導（均衡結合 Brealey, Myers, &amp; Marcus 第 1–5 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，均衡套用《公司理財原理》第 1 至 5 章核心工具，協助你們將抽象想法轉化為具體可驗證的營運與財務數字：</p>
 
     <div class="chapter-card">
       <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
-      <p><strong>【財務理論診斷】</strong>你們已經具備極佳的公司理財意識！明確點出用「輕資產寄售」降低<strong>營運槓桿（Operating Leverage）</strong>，並用「第三方鑑定＋防偽保險」解決二手精品市場最嚴重的<strong>檸檬市場（Lemon Market）與資訊不對稱問題</strong>。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>在代理機制設計上，建議對高單價包款（如愛馬仕、香奈兒）收取「不可退還的基礎鑑定費（如 1,500 元）」，過濾掉抱持僥倖心態寄送假貨的賣家，保護平台鑑定師的時間資源。</div>
+      <p><strong>【財務理論診斷】</strong>在精品次級市場中，最致命的代理問題是<strong>逆選擇（檸檬市場效應）與道德危險</strong>：若平台提供「預付保證金」給寄售賣家，賣家可能拿高仿品騙取預付款；而高階包款租賃的承租人則可能刮傷皮革或調包配件。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>必須強制執行「先入庫通過第三方鑑定中心認證並投保防偽險後，才撥付預付保證金」；包款租賃則須綁定信用卡高額預授權押金（市價 30%）並植入防偽微晶片。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
-      <p><strong>【財務理論診斷】</strong>分析<strong>金融資產定價與景氣循環（Systematic Risk）</strong>：你們提到「景氣低迷時消費者轉向二手精品與租賃，具備抗循環特性（低 Beta 值）」，這在財務理論上非常成立！低 Beta 資產意味著較低的資金折現率，能提升公司整體估值。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>但要注意「預付保證金」與「高階包款租賃」的資金來源：若平台自己買包來出租，需要龐大的期初資本；建議採<strong>「包主分潤寄租模式（C2B2C）」</strong>——由貴婦名媛把閒置名牌包寄放在平台出租，租金與平台五五分帳，讓平台維持 100% 輕資產！</div>
+      <p><strong>【財務理論診斷】</strong>貴組非常精準地運用了公司理財中的<strong>「營運槓桿（Operating Leverage）」</strong>概念！放棄重資本自購屯貨，改採「輕資產寄售」將存貨跌價風險留在賣家端，並用歷史拍賣大數據模型降低資訊不對稱，架構極具金融科技水準。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議在簡報中進一步說明「動態殘值定價模型」如何根據二手市場周轉天數自動調整寄售抽成率（例如流動性極高的經典款抽 12%，冷門款抽 20%）。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
-      <p><strong>【財務理論診斷】</strong>編製損益表時，必須將<strong>「寄售業務」</strong>與<strong>「租賃業務」</strong>拆成兩個獨立部門核算：寄售的營收是「佣金（例如 10 萬元包款抽 15% = 15,000 元）」，而非 10 萬元的商品總額（GMV）。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>此外，每筆交易的「第三方鑑價費＋防偽保險費＋物流保價費」是直接變動成本（假設合計 3,500 元），扣除後單筆淨毛利為 11,500 元。請在簡報中清楚區分 GMV（成交總額）與 Net Revenue（平台淨營收）。</div>
+      <p><strong>【財務理論診斷】</strong>根據會計與財務報表原則（Ch.3），寄售精品賣出後的貨款（例如 60,000 元）中，85%（51,000 元）屬於<strong>應付賣家款項（流動負債）</strong>，只有 15% 佣金（9,000 元）與鑑定費（1,500 元）能認列為平台營業收入！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>若是平台自有包款用於訂閱出租，則須在損益表中按月提列<strong>「包款折舊攤提費用」</strong>（通常精品包租賃壽命約 24–36 個月），才能算出真實營業淨利。</div>
+    </div>
+
+    <div class="chapter-card ch4-card">
+      <h3>Chapter 4：衡量公司績效（Measuring Corporate Performance — ROA、ROE 杜邦分析與 EVA）</h3>
+      <p><strong>【財務理論診斷】</strong>貴組的雙軌模式是第 4 章<strong>杜邦分析（ROE = 淨利率 × 資產周轉率 × 權益乘數）</strong>的教科書級典範！輕資產寄售業務幾乎不佔用公司總資產，能極大化<strong>「總資產周轉率」</strong>；而高階包款訂閱租賃則提供高毛利的經常性現金流。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請在財務驗證頁中分別計算「寄售業務（高周轉率）」與「租賃業務（高淨利率）」對整體 ROA 與經濟附加價值（EVA）的貢獻度。</div>
     </div>
 
     <div class="chapter-card">
-      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
-      <p><strong>【財務理論診斷】</strong>運用第 4 章的<strong>現金流時間價值與折舊折現</strong>計算租賃部門價值：若平台自購一只 120,000 元的經典包款（第 0 期負現金流），每月租金 6,000 元，出租 24 個月後以殘值 60,000 元二手賣出。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請用折現率 $r = 12\%$（月折現率 $1\%$）計算：(1) 24 個月租金年金現值（扣除每月 1,000 元清潔保養費，淨月收 5,000 元 → $PV = 106,217$ 元）加上 (2) 第 24 個月賣出殘值 60,000 元的複利現值（$60,000 / 1.01^{24} = 47,254$ 元），總現值 153,471 元 &gt; 期初成本 120,000 元（<strong>NPV = +33,471 元</strong>）！</div>
+      <h3>Chapter 5：金錢的時間價值（The Time Value of Money — 現金流折現 DCF、NPV 與 LTV）</h3>
+      <p><strong>【財務理論診斷】</strong>第 5 章<strong>現金流折現（DCF）與殘值現值計算</strong>，正是評估高階精品包租賃資本支出是否划算的核心工具（概念完全等同於債券的「每期票息＋到期面額」折現！）。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>試算範例：平台購入一只經典精品包成本 <strong>80,000 元</strong>用於出租，月租金 4,500 元，扣除清潔保養與保險費每月 800 元，淨現金流入每月 3,700 元。預計出租 24 個月後以殘值 35,000 元在二手市場售出，年折現率 12%（月率 1%）：<br>PV = 3,700 × [1 − (1.01)⁻²⁴] / 0.01 + 35,000 / (1.01)²⁴ = 78,599 + 27,565 = <strong>106,164 元</strong>，<strong>NPV = +26,164 元 &gt; 0</strong>，獲利能力極強！</div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <h2>🧮 三、 貴組專屬「金額概念與財務績效試算」參考範本</h2>
     <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
     <table>
       <thead>
         <tr>
           <th style="width: 26%;">財務驗證項目</th>
           <th>具體金額假設與計算邏輯示範</th>
-          <th style="width: 22%;">對應教材章節</th>
+          <th style="width: 24%;">對應教材章節</th>
         </tr>
       </thead>
       <tbody>
         
         <tr>
-          <td><strong>寄售業務單筆單位經濟</strong></td>
-          <td>10 萬元包款抽成 15%（15,000 元）- 鑑定保險物流（3,500 元）= 淨賺 11,500 元</td>
-          <td><span class="badge-ch">Ch.3 GMV 與淨營收區隔</span></td>
+          <td><strong>單筆寄售交易營收認列</strong></td>
+          <td>精品成交價 60,000 元（51,000 元為應付賣家負債），平台實收佣金 9,000 元＋鑑定費 1,500 元</td>
+          <td><span class="badge-ch">Ch.3 營收與負債區隔</span></td>
         </tr>
-        
         <tr>
-          <td><strong>自購租賃包期初投資</strong></td>
-          <td>採購一只經典名牌包 120,000 元（建議優先採包主寄租降槓桿）</td>
-          <td><span class="badge-ch">Ch.2 資本支出與槓桿</span></td>
+          <td><strong>輕資產寄售杜邦優勢</strong></td>
+          <td>無自有存貨積壓，總資產極低，極大化「總資產周轉率」與 ROA</td>
+          <td><span class="badge-ch">Ch.4 杜邦分析系統</span></td>
         </tr>
-        
         <tr>
-          <td><strong>租賃現金流＋殘值折現</strong></td>
-          <td>24 期淨租金 PV（10.6 萬）+ 期末殘值 6 萬折現（4.7 萬）= 15.3 萬</td>
-          <td><span class="badge-ch">Ch.4 複利與年金現值</span></td>
+          <td><strong>8 萬元精品包出租現金流</strong></td>
+          <td>月租 4,500 元 − 保養保險 800 元 ＝ 月淨流入 3,700 元（連續 24 個月）</td>
+          <td><span class="badge-ch">Ch.5 年金現金流</span></td>
         </tr>
-        
         <tr>
-          <td><strong>單包租賃 2 年 NPV</strong></td>
-          <td>153,471 元 - 120,000 元 = +33,471 元（年化報酬率極佳）</td>
-          <td><span class="badge-ch">Ch.4 投資決策驗證</span></td>
+          <td><strong>24 個月租賃＋殘值 NPV</strong></td>
+          <td>24 個月租金現值 78,599 元 ＋ 第 24 個月殘值 35,000 元現值 27,565 元 ＝ 106,164 元（NPV +26,164 元）</td>
+          <td><span class="badge-ch">Ch.5 DCF 資本預算</span></td>
         </tr>
-        
       </tbody>
     </table>
   </section>

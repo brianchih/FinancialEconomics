@@ -10,6 +10,8 @@
     --primary-light: #eff6ff;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
+    --ch4-accent: #7c3aed;
+    --ch4-light: #f5f3ff;
     --bg: #f8fafc;
     --card-bg: #ffffff;
     --text: #1e293b;
@@ -22,7 +24,7 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 3.5rem;
   }
   .container { max-width: 960px; margin: 0 auto; }
   .top-bar {
@@ -30,6 +32,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .back-link {
     color: var(--primary);
@@ -101,21 +105,32 @@
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
   }
+  .chapter-card.ch4-card {
+    border-color: #ddd6fe;
+    border-left-color: var(--ch4-accent);
+    background: var(--ch4-light);
+  }
   .chapter-card:last-child { margin-bottom: 0; }
   .chapter-card h3 {
     color: #115e59;
     font-size: 1.08rem;
     margin-bottom: 0.5rem;
   }
+  .chapter-card.ch4-card h3 {
+    color: #5b21b6;
+  }
   .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
   .chapter-card p:last-child { margin-bottom: 0; }
   .action-highlight {
     background: #ffffff;
     border: 1px dashed #0f766e;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
     font-size: 0.93rem;
+  }
+  .chapter-card.ch4-card .action-highlight {
+    border-color: var(--ch4-accent);
   }
   table {
     width: 100%;
@@ -135,7 +150,7 @@
     color: var(--primary);
     font-weight: 600;
     font-size: 0.8rem;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border-radius: 5px;
     white-space: nowrap;
   }
@@ -168,14 +183,14 @@
 <div class="container">
   <div class="top-bar">
     <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
-    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–5 財務輔導專頁</span>
   </div>
 
   <header>
     <span class="badge-group">第七組</span>
     <h1>校園便利寄物站</h1>
-    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
-    <a href="https://drive.google.com/file/d/1rcLLvd1ZO51ui2HEDzwbDJcR6TkMNhjQ/view?usp=drivesdk" target="_blank" style="display:inline-block; background:#2563eb; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 Google Drive 簡報檔案</a>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議（均衡應用第 1 至 5 章）</p>
+    <a href="https://drive.google.com/file/d/1rcLLvd1ZO51ui2HEDzwbDJcR6TkMNhjQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#2563eb; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.85rem;">▶ 前往觀看 Google Drive 簡報影片</a>
   </header>
 
   <section class="section-card">
@@ -187,85 +202,87 @@
       </div>
       <div class="bmc-box">
         <h3>2. 機制與方案發想</h3>
-        <p>打造全年營運的校園寄物服務，設置智慧寄物櫃及長期寄放空間，提供短至數小時、長至數個月的寄放選擇，支援線上預約、付款與狀態查詢。</p>
+        <p>打造全年營運的校園寄物服務，設置智慧寄物櫃及長期寄放空間，提供短至數小時、長至數個月的寄放選擇，學生可透過線上平台預約、付款及查詢寄放狀態。</p>
       </div>
       <div class="bmc-box">
         <h3>3. 商業模式與收入來源</h3>
-        <p>依物品大小及寄放時間收費（計時、計日及包月方案），透過長期租用優惠吸引固定客群，並與學校及周邊商家合作設點分潤。</p>
+        <p>依物品大小及寄放時間收費，提供計時、計日及包月方案，並透過長期租用優惠吸引固定客群；與學校及周邊商家合作設置據點擴大收入。</p>
       </div>
       <div class="bmc-box">
         <h3>4. 風險管理機制</h3>
-        <p>透過監視設備、電子鎖及身分驗證保障物品安全，訂定遺失賠償與違禁品規範，同時嚴格評估場地租金、設備維護及使用率以降低閒置風險。</p>
+        <p>透過監視設備、電子鎖及身分驗證保障物品安全，訂定遺失賠償與違禁品管理規範；評估場地租金、設備維護及使用率降低閒置風險。</p>
       </div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
-    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+    <h2>🧭 二、 財務驗證深度指導（均衡結合 Brealey, Myers, &amp; Marcus 第 1–5 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，均衡套用《公司理財原理》第 1 至 5 章核心工具，協助你們將抽象想法轉化為具體可驗證的營運與財務數字：</p>
 
     <div class="chapter-card">
       <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
-      <p><strong>【財務理論診斷】</strong>企業財務管理強調<strong>營運槓桿（Operating Leverage）與風險控管</strong>。你們是全班唯一需要購買重資產硬體（智慧寄物櫃）並支付固定場地租金的組別，這意味著固定成本高，一旦使用率不足，虧損速度會很快。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>不要自己花錢買店面付高額月租！建議與校內便利商店、學生餐廳或校外影印店談<strong>「營收分潤合作（Revenue Sharing，例如分給店家 20% 營收取代固定租金）」</strong>，將固定成本轉化為變動成本，大幅降低營運風險。</div>
+      <p><strong>【財務理論診斷】</strong>從公司治理與法規風險（Ch.1）檢視，實體寄物空間最大的風險在於<strong>違禁品存放、生鮮腐敗物與火災責任</strong>，若未事前防範，房東或學校將終止租約並求償。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>線上預約條款必須明訂違禁品清單、逾期未取處置權（如逾期 14 天視同拋棄）與最高賠償上限，並投保「公共意外責任險與保管箱竊盜險」轉嫁尾部風險。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
-      <p><strong>【財務理論診斷】</strong>這是第 2 章<strong>資本預算與實業投資（Capital Budgeting）</strong>最經典的教材案例！智慧寄物櫃屬於耐用的實體資本設備（CapEx），必須在期初一次性投入大筆現金。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請先向廠商詢價（假設一組 20 格電子寄物櫃購置與安裝費為 120,000 元，耐用年限 5 年），將這 120,000 元列為「第 0 期負現金流」，作為後續所有財務驗證的起點。</div>
+      <p><strong>【財務理論診斷】</strong>本案具有極高的<strong>營運槓桿（Operating Leverage）</strong>：智慧寄物櫃購置費與店面租金屬於<strong>高度固定成本（沉沒成本）</strong>。一旦建置完成，多服務一位學生的邊際成本趨近於零；但若使用率低迷，固定租金會迅速吃光現金流。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議初期避免承租高租金街邊店面，改與學校宿舍管理室、校內超商或影印店合作「閒置角落空間分潤（營收抽成 20% 替代固定店租）」，大幅降低固定成本風險。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
-      <p><strong>【財務理論診斷】</strong>理解<strong>會計折舊（Depreciation）與營業現金流（Operating Cash Flow）</strong>的差異：120,000 元的櫃子分 5 年折舊，每年損益表會扣除 24,000 元折舊費用，但這 24,000 元並不是每年流出的現金（現金在第 0 期就已全數付清）。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>在計算每年真實現金流時，公式為：<strong>營業現金流 = 年租金收入 - 場地分潤/電費 - 系統維護費</strong>（不扣折舊，因為買櫃子的錢已在第 0 期扣過了）。</div>
+      <p><strong>【財務理論診斷】</strong>編製損益表時，必須反映校園寄物<strong>「雙峰極端淡旺季」</strong>的真實結構：學期末搬遷與寒暑假（約 3 個月）大爆滿，但學期中平日（約 8 個月）使用率可能僅有 20%！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請分開估算「寒暑假包月營收」（如 50 格 × 600 元/月 × 3 個月 = 90,000 元）與「學期中計時／計日營收」（月均 8,000 元 × 8 個月 = 64,000 元），年總營收約 154,000 元，再扣除店租（如 6,000 元/月 × 12 = 72,000 元）與電費網路維護費 20,000 元，年營業淨現金流約 <strong>62,000 元</strong>。</div>
+    </div>
+
+    <div class="chapter-card ch4-card">
+      <h3>Chapter 4：衡量公司績效（Measuring Corporate Performance — ROA、ROE 杜邦分析與 EVA）</h3>
+      <p><strong>【財務理論診斷】</strong>運用第 4 章<strong>杜邦分析（ROE = 淨利率 × 資產周轉率 × 權益乘數）</strong>診斷：寄物櫃屬於固定資產，本案的績效命脈在於<strong>「固定資產周轉率（銷貨收入 ÷ 固定資產淨額）」</strong>——也就是如何讓櫃子在學期中平日不要空著！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議在學期中平日推出「社團器材季租」、「運動社團／通勤生置物櫃學期包租」以及「網購包裹代收暫存（每次 15 元）」，提高平日資產周轉率與 ROA。</div>
     </div>
 
     <div class="chapter-card">
-      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
-      <p><strong>【財務理論診斷】</strong>直接套用第 4 章的<strong>淨現值（NPV）與年金現值公式</strong>進行投資決策！假設每格櫃子平均每日賺 25 元（含平時計時與寒暑假包月），20 格一年 365 天總營收為 $20 \times 25 \times 365 = 182,500$ 元。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>扣除 20% 場地分潤（36,500 元）與網路維護費（16,000 元），每年淨現金流入為 130,000 元。在折現率 $r = 10\%$ 下，5 年年金現值 $PV = 130,000 \times 3.7908 = 492,804$ 元，遠大於期初投入 120,000 元（<strong>NPV = +372,804 元 &gt; 0</strong>），只要日均使用率達 30% 以上就非常值得投資！</div>
+      <h3>Chapter 5：金錢的時間價值（The Time Value of Money — 現金流折現 DCF、NPV 與 LTV）</h3>
+      <p><strong>【財務理論診斷】</strong>第 5 章<strong>資本預算與淨現值法（NPV）</strong>是評估購置智慧寄物櫃是否划算的黃金標準：必須將第 0 期的硬體資本支出與未來 4 年折現後的營業淨現金流比較。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>假設期初購置智慧寄物櫃與裝潢共需 <strong>180,000 元</strong>，設備耐用 4 年，年折現率 10%。每年營業淨現金流至少須達到：C = 180,000 / [(1 − 1.10⁻⁴) / 0.10] = <strong>56,784 元／年</strong>（即每月淨賺 4,732 元以上）。以上述年淨現金流 62,000 元計算，4 年現值為 196,532 元，<strong>NPV = +16,532 元 &gt; 0</strong>，專案具備可行性！</div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <h2>🧮 三、 貴組專屬「金額概念與財務績效試算」參考範本</h2>
     <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
     <table>
       <thead>
         <tr>
           <th style="width: 26%;">財務驗證項目</th>
           <th>具體金額假設與計算邏輯示範</th>
-          <th style="width: 22%;">對應教材章節</th>
+          <th style="width: 24%;">對應教材章節</th>
         </tr>
       </thead>
       <tbody>
         
         <tr>
-          <td><strong>期初硬體投資 (第 0 期)</strong></td>
-          <td>一組 20 格智慧寄物櫃購置＋安裝 = 120,000 元（負現金流）</td>
-          <td><span class="badge-ch">Ch.2 資本支出 (CapEx)</span></td>
+          <td><strong>旺季與淡季年營收拆解</strong></td>
+          <td>寒暑假包月（3個月）90,000 元 ＋ 學期中計時（8個月）64,000 元 ＝ 年收 154,000 元</td>
+          <td><span class="badge-ch">Ch.3 雙峰季節性損益</span></td>
         </tr>
-        
         <tr>
-          <td><strong>年營業現金流入（預估）</strong></td>
-          <td>20 格 × 日均收 25 元 × 365 天 = 182,500 元</td>
-          <td><span class="badge-ch">Ch.4 年度現金流量</span></td>
+          <td><strong>固定租金與維護費用</strong></td>
+          <td>空間分潤/租金 72,000 元/年 ＋ 電費網路保險 20,000 元/年 ＝ 92,000 元</td>
+          <td><span class="badge-ch">Ch.2 營運槓桿固定成本</span></td>
         </tr>
-        
         <tr>
-          <td><strong>年變動與固定營運支出</strong></td>
-          <td>店家分潤 20%（36,500 元）+ 電費網路維護（16,000 元）= 52,500 元</td>
-          <td><span class="badge-ch">Ch.3 現金流出控管</span></td>
+          <td><strong>年營業淨現金流與 ROA</strong></td>
+          <td>年淨現金流 62,000 元（期初資產 180,000 元，固定資產周轉率 = 0.86 次）</td>
+          <td><span class="badge-ch">Ch.4 資產周轉率與績效</span></td>
         </tr>
-        
         <tr>
-          <td><strong>5 年期 NPV 淨現值驗證</strong></td>
-          <td>年淨現金流 130,000 元，折現率 10% → PV 49.2 萬 - 12 萬 = +37.2 萬</td>
-          <td><span class="badge-ch">Ch.4 投資可行性鐵證</span></td>
+          <td><strong>4 年期硬體投資 NPV 檢驗</strong></td>
+          <td>期初投入 180,000 元、r=10%、4 年 → PV = 196,532 元（NPV = +16,532 元）</td>
+          <td><span class="badge-ch">Ch.5 淨現值資本預算</span></td>
         </tr>
-        
       </tbody>
     </table>
   </section>

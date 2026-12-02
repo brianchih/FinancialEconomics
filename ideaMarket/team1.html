@@ -10,6 +10,8 @@
     --primary-light: #eff6ff;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
+    --ch4-accent: #7c3aed;
+    --ch4-light: #f5f3ff;
     --bg: #f8fafc;
     --card-bg: #ffffff;
     --text: #1e293b;
@@ -22,7 +24,7 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 3.5rem;
   }
   .container { max-width: 960px; margin: 0 auto; }
   .top-bar {
@@ -30,6 +32,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .back-link {
     color: var(--primary);
@@ -101,21 +105,32 @@
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
   }
+  .chapter-card.ch4-card {
+    border-color: #ddd6fe;
+    border-left-color: var(--ch4-accent);
+    background: var(--ch4-light);
+  }
   .chapter-card:last-child { margin-bottom: 0; }
   .chapter-card h3 {
     color: #115e59;
     font-size: 1.08rem;
     margin-bottom: 0.5rem;
   }
+  .chapter-card.ch4-card h3 {
+    color: #5b21b6;
+  }
   .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
   .chapter-card p:last-child { margin-bottom: 0; }
   .action-highlight {
     background: #ffffff;
     border: 1px dashed #0f766e;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
     font-size: 0.93rem;
+  }
+  .chapter-card.ch4-card .action-highlight {
+    border-color: var(--ch4-accent);
   }
   table {
     width: 100%;
@@ -135,7 +150,7 @@
     color: var(--primary);
     font-weight: 600;
     font-size: 0.8rem;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border-radius: 5px;
     white-space: nowrap;
   }
@@ -168,14 +183,14 @@
 <div class="container">
   <div class="top-bar">
     <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
-    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–5 財務輔導專頁</span>
   </div>
 
   <header>
     <span class="badge-group">第一組</span>
     <h1>學生共享家電租借平台</h1>
-    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
-    <a href="https://youtu.be/itCrLHe25go?si=ExLPsHXa9hRkYLI9" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議（均衡應用第 1 至 5 章）</p>
+    <a href="https://youtu.be/itCrLHe25go?si=ExLPsHXa9hRkYLI9" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.85rem;">▶ 前往觀看 YouTube 簡報影片</a>
   </header>
 
   <section class="section-card">
@@ -201,71 +216,78 @@
   </section>
 
   <section class="section-card">
-    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
-    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+    <h2>🧭 二、 財務驗證深度指導（均衡結合 Brealey, Myers, &amp; Marcus 第 1–5 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，均衡套用《公司理財原理》第 1 至 5 章核心工具，協助你們將抽象想法轉化為具體可驗證的營運與財務數字：</p>
 
     <div class="chapter-card">
       <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
-      <p><strong>【財務理論診斷】</strong>企業理財的目標是<strong>最大化股東財富（價值）</strong>，而非單純追求租借次數。在 C2C/B2C 租借中，最大的風險是<strong>道德危險（Moral Hazard）與代理問題</strong>：租客因為家電不是自己的，容易不當操作或未清潔歸還；或者買賣雙方第一次面交後，下次直接私下聯繫交易（逃單）。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將「押金制度」設計為階梯式（例如市價 40%–50%），並要求歸還時上傳運作測試影片才退押金；同時提供「平台履約保障險」綁定線上交易，讓房東/出租方不敢私下交易。</div>
+      <p><strong>【財務理論診斷】</strong>企業理財的首要目標是<strong>最大化股東財富（價值）</strong>，而非單純追求租借次數。在 C2C/B2C 租借中，最大的公司治理風險是<strong>道德危險（Moral Hazard）與代理問題</strong>：租客因為家電不是自己的，容易不當操作或未清潔歸還；或者買賣雙方第一次面交後，下次直接私下聯繫交易（跳單）。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將「押金制度」設計為階梯式（例如市價 40%–50%），並要求歸還時上傳「運作測試影片」才退押金；同時提供「平台履約保障險」綁定線上交易，讓出租方與租客不敢私下脫離平台。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
-      <p><strong>【財務理論診斷】</strong>在金融市場與實業投資中，任何資產（如氣炸鍋、吸塵器）的價值取決於其<strong>風險與報酬（Risk & Return）</strong>。若平台自己採購家電出租，必須注意家電屬於<strong>高折舊、易損耗的實體資產</strong>，且存在期末寒暑假閒置的系統性季節風險。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議初期採「輕資產 C2C 媒合模式（學生租給學生）」而非平台自己買斷家電，將資本支出（CapEx）與折舊風險留在個人端，平台專注賺取無風險的媒合手續費與周邊搬家/保潔導流佣金。</div>
+      <p><strong>【財務理論診斷】</strong>在金融市場與實業投資中，任何資產（如氣炸鍋、吸塵器）的價值取決於其<strong>風險與報酬（Risk & Return）</strong>。若平台自己採購家電出租，必須注意家電屬於<strong>高折舊、易損耗的實體資產</strong>，且存在期末與寒暑假閒置的系統性季節風險。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議初期採「輕資產 C2C 媒合模式（學生租給學生）」而非平台自己買斷家電，將資本支出（CapEx）與折舊風險留在個人端，平台專注賺取無風險的媒合手續費與周邊搬家／保潔導流佣金。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
       <p><strong>【財務理論診斷】</strong>根據會計與財務報表分析，必須嚴格區分<strong>「損益表（Income Statement）的營收」</strong>與<strong>「資產負債表（Balance Sheet）的負債與現金流」</strong>。許多學生創業團隊會把向租客收取的「押金」誤當成公司可自由運用的資金！</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>平台代管的押金在會計上屬於<strong>流動負債（應退還款項）</strong>，絕對不能拿去支付行銷費或開發費！你們真正能動用的現金流只有「服務費抽成＋商家廣告費」。請建立獨立的「代收付信託/專戶試算表」，計算扣除金流手續費（約 2%–2.5%）後的真實淨利。</div>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>平台代管的押金在會計上屬於<strong>流動負債（應退還款項）</strong>，絕對不能拿去支付行銷費或開發費！你們真正能動用的現金流只有「服務費抽成＋商家廣告費」。請建立獨立的「代收付信託／專戶試算表」，計算扣除金流手續費（約 2.5%）與團隊人力機會成本後的真實淨利。</div>
+    </div>
+
+    <div class="chapter-card ch4-card">
+      <h3>Chapter 4：衡量公司績效（Measuring Corporate Performance — ROA、ROE 杜邦分析與 EVA）</h3>
+      <p><strong>【財務理論診斷】</strong>第 4 章「衡量公司績效（Measuring Corporate Performance）」透過 <strong>ROA、ROE 與杜邦分析（DuPont System：ROE = 淨利率 × 資產周轉率 × 權益乘數）</strong>拆解獲利引擎。若平台自購大量家電，分母「總資產」膨脹且寒暑假閒置，會導致<strong>總資產周轉率暴跌</strong>，直接拖垮 ROA 與 ROE。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請在財務驗證表中分別計算「自購重資產模式」與「C2C 輕資產媒合模式」的 ROA 與經濟附加價值（EVA = NOPAT − r × 投入資本）。輕資產模式下總資產極低（僅需網站維護費），資產周轉率極高，更能創造正的 EVA。</div>
     </div>
 
     <div class="chapter-card">
-      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
-      <p><strong>【財務理論診斷】</strong>第 4 章強調<strong>「金錢的時間價值（Time Value of Money）」</strong>與<strong>「現金流折現（DCF）」</strong>：今天收到的 1 元比一年後收到的 1 元更有價值（PV &lt; FV）。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>若平台自購一批 30,000 元的共享家電（第 0 期負現金流），假設折現率（資金機會成本）為年利率 12%，每學期淨租金收入 6,000 元，耐用 3 年（6 學期），請用年金現值公式 $PV = C \times \frac{1 - (1+r)^{-t}}{r}$ 驗證折現總現值是否大於 30,000 元（NPV &gt; 0），並精算幾學期能回收成本（Payback Period）。</div>
+      <h3>Chapter 5：金錢的時間價值（The Time Value of Money — 現金流折現 DCF、NPV 與 LTV）</h3>
+      <p><strong>【財務理論診斷】</strong>第 5 章「金錢的時間價值（The Time Value of Money）」強調<strong>現金流折現（DCF）</strong>與<strong>淨現值（NPV）</strong>：今天投入的資金必須與未來折現後的現金流入比較，唯有 NPV &gt; 0 才具備投資價值。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>若平台仍想自購一批 30,000 元共享家電（第 0 期負現金流），假設年折現率 12%（每學期 6%），每學期淨租金收入 6,000 元，耐用 3 年（6 學期），利用年金現值公式 PV = 6,000 × [1 − (1.06)⁻⁶] / 0.06 = <strong>29,504 元 &lt; 30,000 元（NPV = -496 元）</strong>，這組數字直接證明 C2C 媒合在財務上遠優於自購硬體！</div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <h2>🧮 三、 貴組專屬「金額概念與財務績效試算」參考範本</h2>
     <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
     <table>
       <thead>
         <tr>
           <th style="width: 26%;">財務驗證項目</th>
           <th>具體金額假設與計算邏輯示範</th>
-          <th style="width: 22%;">對應教材章節</th>
+          <th style="width: 24%;">對應教材章節</th>
         </tr>
       </thead>
       <tbody>
         
         <tr>
           <td><strong>單筆平均租金 / 租期</strong></td>
-          <td>假設 150 元 / 3 天（一學期平均每台出租 8 次）</td>
-          <td><span class="badge-ch">Ch.4 現金流預估基準</span></td>
+          <td>假設 150 元 / 3 天（一學期平均每台出租 8 次，單學期 200 筆交易）</td>
+          <td><span class="badge-ch">Ch.5 現金流預估基準</span></td>
         </tr>
-        
         <tr>
           <td><strong>平台抽成率與單筆淨收</strong></td>
-          <td>抽成 15% = 22.5 元；扣除金流費 4 元 = 淨賺 18.5 元</td>
+          <td>抽成 15% = 22.5 元；扣除金流費 4 元 = 淨賺 18.5 元（200 筆淨收 3,700 元）</td>
           <td><span class="badge-ch">Ch.3 損益表邊際貢獻</span></td>
         </tr>
-        
         <tr>
           <td><strong>代管押金（資產負債表）</strong></td>
-          <td>每筆代收押金 500 元（列為流動負債，不可動用）</td>
+          <td>每筆代收押金 500 元（列為流動負債，設立專戶保管不可動用）</td>
           <td><span class="badge-ch">Ch.3 資產負債表區隔</span></td>
         </tr>
-        
         <tr>
           <td><strong>周邊搬家/清潔廣告費</strong></td>
-          <td>期末搬家季（1月、6月）每家收 2,000 元 × 5 家 = 10,000 元</td>
-          <td><span class="badge-ch">Ch.4 季節性現金流入</span></td>
+          <td>期末搬家季（1月、6月）每家收 2,000 元 × 5 家 = 10,000 元／學期</td>
+          <td><span class="badge-ch">Ch.4 資產周轉與淨利</span></td>
         </tr>
-        
+        <tr>
+          <td><strong>自購硬體 3 萬元 NPV 檢驗</strong></td>
+          <td>每學期淨收 6,000 元、6 學期、r=6%/期 → PV = 29,504 元（NPV = -496 元）</td>
+          <td><span class="badge-ch">Ch.5 資本預算折現</span></td>
+        </tr>
       </tbody>
     </table>
   </section>

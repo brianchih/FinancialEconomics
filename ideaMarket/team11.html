@@ -10,6 +10,8 @@
     --primary-light: #eff6ff;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
+    --ch4-accent: #7c3aed;
+    --ch4-light: #f5f3ff;
     --bg: #f8fafc;
     --card-bg: #ffffff;
     --text: #1e293b;
@@ -22,7 +24,7 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 3.5rem;
   }
   .container { max-width: 960px; margin: 0 auto; }
   .top-bar {
@@ -30,6 +32,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .back-link {
     color: var(--primary);
@@ -101,21 +105,32 @@
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
   }
+  .chapter-card.ch4-card {
+    border-color: #ddd6fe;
+    border-left-color: var(--ch4-accent);
+    background: var(--ch4-light);
+  }
   .chapter-card:last-child { margin-bottom: 0; }
   .chapter-card h3 {
     color: #115e59;
     font-size: 1.08rem;
     margin-bottom: 0.5rem;
   }
+  .chapter-card.ch4-card h3 {
+    color: #5b21b6;
+  }
   .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
   .chapter-card p:last-child { margin-bottom: 0; }
   .action-highlight {
     background: #ffffff;
     border: 1px dashed #0f766e;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
     font-size: 0.93rem;
+  }
+  .chapter-card.ch4-card .action-highlight {
+    border-color: var(--ch4-accent);
   }
   table {
     width: 100%;
@@ -135,7 +150,7 @@
     color: var(--primary);
     font-weight: 600;
     font-size: 0.8rem;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border-radius: 5px;
     white-space: nowrap;
   }
@@ -168,14 +183,14 @@
 <div class="container">
   <div class="top-bar">
     <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
-    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–5 財務輔導專頁</span>
   </div>
 
   <header>
     <span class="badge-group">第十一組</span>
     <h1>大學生二手書買賣交易平台</h1>
-    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
-    <a href="https://youtu.be/uDd6hjw5FUo" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議（均衡應用第 1 至 5 章）</p>
+    <a href="https://youtu.be/uDd6hjw5FUo" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.85rem;">▶ 前往觀看 YouTube 簡報影片</a>
   </header>
 
   <section class="section-card">
@@ -183,89 +198,91 @@
     <div class="bmc-grid">
       <div class="bmc-box">
         <h3>1. 痛點觀察</h3>
-        <p>大學原文教科書新書昂貴增加學生經濟負擔；學期結束後大量九成新課本卻因缺乏適合管道出售而閒置浪費。</p>
+        <p>大學生每學期都需購買新教科書但價格偏高，增加經濟負擔；學期結束後許多課本保存良好卻因缺乏適合出售管道而閒置浪費。</p>
       </div>
       <div class="bmc-box">
         <h3>2. 機制與方案發想</h3>
-        <p>建立大學生專屬二手書交易平台，可依書名、科系及課程分類搜尋，支援校園面交與寄送，降低買賣雙方搜尋成本。</p>
+        <p>建立專門提供大學生使用的二手書交易平台，依書名、科系及課程分類搜尋，支援校園面交及寄送。</p>
       </div>
       <div class="bmc-box">
         <h3>3. 商業模式與收入來源</h3>
-        <p>每筆成功交易抽取 5%–10% 服務費；提供賣家付費置頂及廣告曝光服務；與校園周邊書局合作增加收入。</p>
+        <p>每筆成功交易抽取 5%–10% 服務費；提供付費置頂及廣告曝光服務讓賣家增加曝光；與校園書局合作增加收入。</p>
       </div>
       <div class="bmc-box">
         <h3>4. 風險管理機制</h3>
-        <p>建立學生身分認證與雙向評價制度，要求賣家提供實拍書況照，並設置交易申訴機制降低詐騙與商品不符糾紛。</p>
+        <p>建立學生身分認證及雙向評價制度，要求賣家提供商品照片與書況說明，並設置交易申訴機制降低詐騙與商品不符問題。</p>
       </div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
-    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+    <h2>🧭 二、 財務驗證深度指導（均衡結合 Brealey, Myers, &amp; Marcus 第 1–5 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，均衡套用《公司理財原理》第 1 至 5 章核心工具，協助你們將抽象想法轉化為具體可驗證的營運與財務數字：</p>
 
     <div class="chapter-card">
       <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
-      <p><strong>【財務理論診斷】</strong>二手書面交面臨最典型的<strong>「平台繞過（Disintermediation）代理問題」</strong>：買賣雙方都在同一所學校，在平台上看到書名與系級後，極容易約在圖書館門口面交時直接付現金，省下 5%–10% 的平台抽成！</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>解決之道是<strong>「隱藏個人聯絡方式＋綁定履約保障」</strong>：未透過平台線上託管付款前，不開放私訊交換 LINE；同時承諾「現場面交發現缺頁或筆記過多，可一鍵取消交易全額退費」，用安全感留住交易抽成。</div>
+      <p><strong>【財務理論診斷】</strong>從平台治理與交易成本（Ch.1）來看，校園二手書面交存在極高的<strong>「現場跳單（Disintermediation）」</strong>風險：買賣雙方一旦約在圖書館或商館面交，現場直接取消線上訂單改用現金交易，即可規避 5%–10% 手續費！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將交易模式調整為「基本媒合免費衝大流量，改向賣家收取『開學黃金週置頂曝光費（30元/本）』」或「買家支付 15 元平台履約保障費（到貨確認書況無誤才撥款給賣家）」，從根源消除跳單動機。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
-      <p><strong>【財務理論診斷】</strong>分析<strong>極端季節性投資報酬（Extreme Seasonality）</strong>：全台灣大學二手書的成交量，有 <strong>85% 集中在「開學前後 3 週」（2 月中至 3 月初、9 月中至 10 月初，一年僅 6 週）</strong>！其餘 46 週平台幾乎處於休眠狀態。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>因此，這個專案<strong>絕對不能養全職高薪工程師或租辦公室</strong>！開發與維運必須採低固定成本策略（利用大學生團隊開發、雲端伺服器按流量計費，淡季自動降規省錢）。</div>
+      <p><strong>【財務理論診斷】</strong>二手書市場具有極強的<strong>雙邊網路外部性（Network Effects）</strong>與低客單價特性（平均書價約 250–350 元）。若平台上的教科書齊全度不如現有的「校內二手書 FB 社團」，學生就不會轉移陣地。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議在期末考週發起「舊書預售登記活動」，讓剛考完試的學生一鍵上架下學期用書，搶在開學前累積足夠書源流動性。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
-      <p><strong>【財務理論診斷】</strong>檢視<strong>損益表上的低客單價現實</strong>：一本二手原文書平均售價約 400 元，抽取 8% 服務費每本僅賺 <strong>32 元</strong>！若用超商寄送，運費 60 元由買家負擔；若採線上刷卡，金流手續費約扣掉 10 元，每本書淨利僅 <strong>22 元</strong>。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>要賺到 10 萬元淨利，單靠抽成需要賣出 4,545 本書！因此你們的商業模式必須強化<strong>「賣家付費置頂（每本 30 元，開學前夕極有效）」</strong>以及<strong>「大一新生開學禮包廣告（補習班、影印店、駕訓班贊助）」</strong>。</div>
+      <p><strong>【財務理論診斷】</strong>編製損益表時（Ch.3），必須反映二手書<strong>「開學脈衝式季節現金流」</strong>——全年 85% 的交易集中在每年 2 月與 9 月開學前後三週，其餘 10 個月幾乎無交易！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>單學期現金流試算：全校若有 1,500 筆二手書在平台成交，平均書價 300 元，抽成 8%（24 元），扣除金流與維護費每筆淨賺 18 元，單學期交易淨收入為 27,000 元；加上 100 位賣家購買置頂曝光（3,000 元）與校園書局合作廣告 10,000 元，單學期淨現金流約 <strong>40,000 元</strong>（一年兩學期共 80,000 元）。</div>
+    </div>
+
+    <div class="chapter-card ch4-card">
+      <h3>Chapter 4：衡量公司績效（Measuring Corporate Performance — ROA、ROE 杜邦分析與 EVA）</h3>
+      <p><strong>【財務理論診斷】</strong>運用第 4 章<strong>杜邦分析（ROE = 淨利率 × 資產周轉率 × 權益乘數）</strong>診斷：純軟體媒合平台無須自己買書屯貨（避免改版教科書變成廢紙的存貨跌價損失），總資產極低，但單靠 8% 抽成淨利有限，必須靠<strong>高毛利的「付費置頂＋書局廣告」</strong>拉高整體營業淨利率。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請追蹤「單一科系必修課本覆蓋率」與「廣告／置頂收入佔比（目標 ≥ 35%）」，檢驗平台是否創造正向的經濟附加價值（EVA）。</div>
     </div>
 
     <div class="chapter-card">
-      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
-      <p><strong>【財務理論診斷】</strong>運用第 4 章的<strong>現金流時點（Timing of Cash Flows）</strong>概念：因為現金流入高度集中於每年 3 月與 10 月，企業必須做好<strong>跨期流動性管理（Liquidity Management）</strong>。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>3 月賺到的現金必須保留 60% 作為 4 月至 9 月長達半年淡季的伺服器與推廣儲備金，切勿在 3 月底看到帳上有錢就全數花光，導致 9 月開學前沒有行銷預算重新喚醒學生用戶。</div>
+      <h3>Chapter 5：金錢的時間價值（The Time Value of Money — 現金流折現 DCF、NPV 與 LTV）</h3>
+      <p><strong>【財務理論診斷】</strong>第 5 章<strong>半年期年金現值（Semi-annual Annuity PV）</strong>最適合用來評估學期制專案的資本預算！期初投入網站開發與開學宣傳費後，每半年（每學期開學）回收一次現金流。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>假設期初網站開發與開學推廣成本為 <strong>90,000 元</strong>，每半年（每學期開學）產生 40,000 元淨現金流，半年折現率 5%（年率 10%），連續經營 3 年（6 學期）：<br>PV = 40,000 × [1 − (1.05)⁻⁶] / 0.05 = <strong>203,028 元 &gt; 90,000 元</strong>，三年淨現值高達 <strong>+113,028 元</strong>！</div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <h2>🧮 三、 貴組專屬「金額概念與財務績效試算」參考範本</h2>
     <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
     <table>
       <thead>
         <tr>
           <th style="width: 26%;">財務驗證項目</th>
           <th>具體金額假設與計算邏輯示範</th>
-          <th style="width: 22%;">對應教材章節</th>
+          <th style="width: 24%;">對應教材章節</th>
         </tr>
       </thead>
       <tbody>
         
         <tr>
-          <td><strong>單本二手書邊際貢獻</strong></td>
-          <td>書價 400 元 × 抽成 8%（32 元）- 金流費（10 元）= 淨賺 22 元</td>
-          <td><span class="badge-ch">Ch.3 損益表精算</span></td>
+          <td><strong>單學期交易手續費淨收</strong></td>
+          <td>1,500 筆 × 平均書價 300 元 × 8%（24元）− 金流費 6 元 ＝ 27,000 元／學期</td>
+          <td><span class="badge-ch">Ch.3 開學脈衝式營收</span></td>
         </tr>
-        
         <tr>
-          <td><strong>付費置頂高毛利收入</strong></td>
-          <td>賣家花 30 元置頂一本書（近乎 100% 純利），500 本即賺 15,000 元</td>
-          <td><span class="badge-ch">Ch.3 提升整體毛利率</span></td>
+          <td><strong>高毛利置頂與書局廣告</strong></td>
+          <td>100 本置頂曝光（30元）3,000 元 ＋ 校園書局新書／文具廣告 10,000 元 ＝ 13,000 元</td>
+          <td><span class="badge-ch">Ch.4 杜邦拉高淨利率</span></td>
         </tr>
-        
         <tr>
-          <td><strong>雙學期開學季集中度</strong></td>
-          <td>上下學期各賣 1,500 本 + 置頂 + 書局廣告 ≈ 全年淨現金流 11 萬元</td>
-          <td><span class="badge-ch">Ch.2 季節性集中特性</span></td>
+          <td><strong>無存貨輕資產優勢</strong></td>
+          <td>採 C2C 媒合不自購二手書，避免教科書改版跌價風險，維持高資產周轉率</td>
+          <td><span class="badge-ch">Ch.2 & 4 輕資產績效</span></td>
         </tr>
-        
         <tr>
-          <td><strong>淡季現金保留比例</strong></td>
-          <td>開學季結束後強制保留 60% 現金（約 6.6 萬元）支應半年淡季維運</td>
-          <td><span class="badge-ch">Ch.4 跨期現金流管理</span></td>
+          <td><strong>3 年（6 學期）NPV 試算</strong></td>
+          <td>期初投入 90,000 元，每學期淨賺 40,000 元、r=5%/期 → PV = 203,028 元（NPV +113,028 元）</td>
+          <td><span class="badge-ch">Ch.5 半年期年金現值</span></td>
         </tr>
-        
       </tbody>
     </table>
   </section>

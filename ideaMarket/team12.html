@@ -10,6 +10,8 @@
     --primary-light: #eff6ff;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
+    --ch4-accent: #7c3aed;
+    --ch4-light: #f5f3ff;
     --bg: #f8fafc;
     --card-bg: #ffffff;
     --text: #1e293b;
@@ -22,7 +24,7 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 3.5rem;
   }
   .container { max-width: 960px; margin: 0 auto; }
   .top-bar {
@@ -30,6 +32,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .back-link {
     color: var(--primary);
@@ -101,21 +105,32 @@
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
   }
+  .chapter-card.ch4-card {
+    border-color: #ddd6fe;
+    border-left-color: var(--ch4-accent);
+    background: var(--ch4-light);
+  }
   .chapter-card:last-child { margin-bottom: 0; }
   .chapter-card h3 {
     color: #115e59;
     font-size: 1.08rem;
     margin-bottom: 0.5rem;
   }
+  .chapter-card.ch4-card h3 {
+    color: #5b21b6;
+  }
   .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
   .chapter-card p:last-child { margin-bottom: 0; }
   .action-highlight {
     background: #ffffff;
     border: 1px dashed #0f766e;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
     font-size: 0.93rem;
+  }
+  .chapter-card.ch4-card .action-highlight {
+    border-color: var(--ch4-accent);
   }
   table {
     width: 100%;
@@ -135,7 +150,7 @@
     color: var(--primary);
     font-weight: 600;
     font-size: 0.8rem;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border-radius: 5px;
     white-space: nowrap;
   }
@@ -168,14 +183,14 @@
 <div class="container">
   <div class="top-bar">
     <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
-    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–5 財務輔導專頁</span>
   </div>
 
   <header>
     <span class="badge-group">第十二組</span>
     <h1>寵物臨時照顧媒合平台</h1>
-    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
-    <a href="https://youtu.be/GdWi6mHe2Do?si=Y4998QOhGk0hosnk" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議（均衡應用第 1 至 5 章）</p>
+    <a href="https://youtu.be/GdWi6mHe2Do?si=Y4998QOhGk0hosnk" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.85rem;">▶ 前往觀看 YouTube 簡報影片</a>
   </header>
 
   <section class="section-card">
@@ -183,89 +198,91 @@
     <div class="bmc-grid">
       <div class="bmc-box">
         <h3>1. 痛點觀察</h3>
-        <p>飼主加班、出差或旅遊時無人照料毛孩；傳統寵物旅館不僅收費高昂，也可能讓寵物因陌生環境產生焦慮與緊迫。</p>
+        <p>隨著飼養寵物人口增加，飼主因加班、出差或旅遊常面臨無人照顧寵物問題；傳統寵物旅館費用高昂，且易讓寵物因陌生環境產生焦慮壓力。</p>
       </div>
       <div class="bmc-box">
         <h3>2. 機制與方案發想</h3>
-        <p>建立寵物臨時照顧媒合平台，提供到府照顧、遛狗、臨時寄宿及短時照顧，保母透過照片與影片即時回報寵物狀況，提升飼主安心感。</p>
+        <p>建立寵物臨時照顧媒合平台，提供到府照顧、遛狗、臨時寄宿及短時照顧服務，飼主依地區、價格與評價選擇保母，並透過照片與影片即時回報寵物狀況。</p>
       </div>
       <div class="bmc-box">
         <h3>3. 商業模式與收入來源</h3>
-        <p>每筆訂單抽成 15%＋保母每月 199 元進階會員費＋付費優先曝光＋寵物品牌合作廣告，建立多元收入來源。</p>
+        <p>多元收入來源：(1) 每筆訂單抽成 15%；(2) 保母每月 199 元進階會員費；(3) 付費優先曝光；(4) 寵物品牌合作廣告。</p>
       </div>
       <div class="bmc-box">
         <h3>4. 風險管理機制</h3>
-        <p>保母實名認證、經驗審核、服務評價與申訴機制，同時建立緊急就醫 SOP、個資保護，並評估導入寵物照顧責任保險。</p>
+        <p>透過保母實名認證、經驗審核、服務評價及申訴機制保障雙方權益，同時建立緊急就醫流程、個資保護措施，並評估責任保險降低照顧風險。</p>
       </div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
-    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+    <h2>🧭 二、 財務驗證深度指導（均衡結合 Brealey, Myers, &amp; Marcus 第 1–5 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，均衡套用《公司理財原理》第 1 至 5 章核心工具，協助你們將抽象想法轉化為具體可驗證的營運與財務數字：</p>
 
     <div class="chapter-card">
       <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
-      <p><strong>【財務理論診斷】</strong>寵物照顧涉及極高的<strong>委託—代理風險（Principal-Agent Problem）</strong>：飼主不在現場，無法直接監督保母是否認真遛狗或居家環境是否安全（門窗未關導致毛孩走失）。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>你們提出的「即時照片/影片回報」與「責任保險」非常關鍵！建議在系統設計<strong>「GPS 遛狗軌跡紀錄＋定時打卡回傳」</strong>，降低飼主資訊不對稱，這也是平台敢收取 15% 抽成的核心價值所在。</div>
+      <p><strong>【財務理論診斷】</strong>從公司治理與尾部風險管理（Ch.1）來看，寵物照顧有兩大核心挑戰：(1) 寵物在照顧期間走失、生病或咬傷人的<strong>重大意外賠償風險</strong>；(2) 飼主第一次滿意後，第二次出國極易私下加保母 LINE 交易的<strong>重度跳單問題</strong>。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議與產險公司合作推出「平台專屬寵物保母責任險（最高理賠 5 萬元醫療與意外險）」，規定<strong>必須透過平台下單付款才享有免費保險保障</strong>，將保險轉化為防跳單的最強護城河！</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
-      <p><strong>【財務理論診斷】</strong>從<strong>風險管理與保險財務</strong>角度看：寵物走失或意外受傷屬於「發生機率低（&lt; 0.5%），但單次賠償金額極高（數萬元醫藥費與商譽損失）」的<strong>尾部風險（Tail Risk）</strong>。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>財務上絕對不能省保險費！建議與產險公司洽談「平台團險（每筆訂單自動投保寵物意外險，成本約 15–25 元內含於訂單中）」，用確定且微小的固定保費支出，徹底消除公司因單一重大事故而倒閉的風險。</div>
+      <p><strong>【財務理論診斷】</strong>貴組設計的「訂單抽成 15% ＋ 保母每月 199 元進階會員費」屬於極佳的<strong>雙引擎商業模式</strong>：寵物寄宿具有明顯的連假旺季與平日淡季波動，向保母收取固定月費能有效平滑淡季營收波動，降低系統性風險。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議為 199 元進階保母提供「專屬認證徽章、首頁優先推薦、客戶預約行事曆管理工具」，讓保母感受到訂閱費能直接帶來更多高單價訂單。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
-      <p><strong>【財務理論診斷】</strong>檢視<strong>多元收入損益結構</strong>：你們結合了「15% 訂單抽成」與「保母 199 元月費」，這是一個健康的雙引擎結構。假設一次到府照顧/寄宿平均客單價 600 元，平台抽成 15% 為 90 元，扣除金流手續費（18 元）與保險攤提（20 元），每單淨賺 <strong>52 元</strong>。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請為「保母 199 元進階會員」設計明確的投資報酬誘因：讓保母看到「只要升級 199 元會員，首頁曝光提升，每月平均可多接 2 張單（多賺 1,020 元）」，轉化率才會高。</div>
+      <p><strong>【財務理論診斷】</strong>在會計認列上（Ch.3），飼主預付的連假寄宿費（例如 3 天共 2,400 元）在服務完成前屬於<strong>預收負債（流動負債）</strong>，不可提前動用；且每筆訂單必須提撥固定比例的責任險保費成本。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>單筆訂單試算：飼主支付 2,400 元，平台抽成 15%（360 元），扣除第三方金流費 60 元與單次寵物責任險保費 50 元後，平台單筆真實營業淨利為 <strong>250 元</strong>。</div>
+    </div>
+
+    <div class="chapter-card ch4-card">
+      <h3>Chapter 4：衡量公司績效（Measuring Corporate Performance — ROA、ROE 杜邦分析與 EVA）</h3>
+      <p><strong>【財務理論診斷】</strong>運用第 4 章<strong>杜邦分析（ROE = 淨利率 × 資產周轉率 × 權益乘數）</strong>衡量績效：平台無須自建實體寵物旅館（省去高昂房租與裝潢折舊），固定資產極低，只要維持保母端穩定訂閱與訂單頻率，就能展現極高的 ROA 與經濟附加價值（EVA）。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請在績效指標中追蹤「認證保母月留存率（目標 ≥ 85%）」與「單一飼主年度回購次數（目標 ≥ 3 次／年）」。</div>
     </div>
 
     <div class="chapter-card">
-      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
-      <p><strong>【財務理論診斷】</strong>運用第 4 章的<strong>年金現值公式（PV of Annuity）</strong>評估保母訂閱現金流！專業寵物保母（如退休族、自由工作者、獸醫系學生）把接單當作穩定副業，留存時間長。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>假設全平台培育出 150 位付費進階保母，每月貢獻 $150 \times 199 = 29,850$ 元的類年金現金流；若平均每位保母持續付費 18 個月，在月折現率 1% 下，單一付費保母的合約現值高達 $199 \times 16.4 = 3,263$ 元，是極優質的經常性現金流（ARR）。</div>
+      <h3>Chapter 5：金錢的時間價值（The Time Value of Money — 現金流折現 DCF、NPV 與 LTV）</h3>
+      <p><strong>【財務理論診斷】</strong>第 5 章<strong>年金現值（PV）</strong>可用於精算保母端 199 元進階會員的終身價值（LTV），驗證前期投入保母背景審核、面試培訓與行銷推廣的資本報酬率。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>假設平台招募 <strong>80 位認證保母</strong>訂閱每月 199 元進階方案，平均留存 <strong>18 個月</strong>，月折現率 1%（年率 12%），單一保母終身現值為：LTV = 199 × [1 − (1.01)⁻¹⁸] / 0.01 = <strong>3,263 元</strong>；80 位保母訂閱總現值高達 <strong>261,058 元</strong>，足以支應前期審核與保險建置成本！</div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <h2>🧮 三、 貴組專屬「金額概念與財務績效試算」參考範本</h2>
     <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
     <table>
       <thead>
         <tr>
           <th style="width: 26%;">財務驗證項目</th>
           <th>具體金額假設與計算邏輯示範</th>
-          <th style="width: 22%;">對應教材章節</th>
+          <th style="width: 24%;">對應教材章節</th>
         </tr>
       </thead>
       <tbody>
         
         <tr>
-          <td><strong>單筆訂單單位經濟</strong></td>
-          <td>客單 600 元 × 抽成 15%（90 元）- 金流 18 元 - 保險 20 元 = 淨賺 52 元</td>
-          <td><span class="badge-ch">Ch.3 扣除保險後淨利</span></td>
+          <td><strong>單筆連假寄宿淨利拆解</strong></td>
+          <td>訂單 2,400 元抽 15%（360元）− 金流費 60 元 − 責任險保費 50 元 ＝ 淨賺 250 元／單</td>
+          <td><span class="badge-ch">Ch.3 損益表邊際貢獻</span></td>
         </tr>
-        
         <tr>
-          <td><strong>保母進階會員年金</strong></td>
-          <td>150 位保母 × 199 元/月 = 29,850 元/月（高穩定性現金流）</td>
-          <td><span class="badge-ch">Ch.4 年金現金流</span></td>
+          <td><strong>預收照顧費（負債管理）</strong></td>
+          <td>飼主預付 2,400 元於服務結束前全額列為「流動負債」，避免挪用風險</td>
+          <td><span class="badge-ch">Ch.3 資產負債表區隔</span></td>
         </tr>
-        
         <tr>
-          <td><strong>單一付費保母 LTV</strong></td>
-          <td>月費 199 元 × 18 期（月折現率 1%）→ 現值約 3,263 元</td>
-          <td><span class="badge-ch">Ch.4 年金現值估值</span></td>
+          <td><strong>雙引擎平滑淡旺季績效</strong></td>
+          <td>保母端固定月費支撐平日營運，連假抽成創造旺季爆發，極大化輕資產 ROA</td>
+          <td><span class="badge-ch">Ch.4 杜邦分析與穩定度</span></td>
         </tr>
-        
         <tr>
-          <td><strong>春節與連假高峰倍數</strong></td>
-          <td>農曆春節與 3 天以上連假，日均訂單量可達平日的 3.5 倍</td>
-          <td><span class="badge-ch">Ch.4 季節性情境分析</span></td>
+          <td><strong>80 位保母 18 個月 LTV</strong></td>
+          <td>月費 199 元、留存 18 個月、r=1%/月 → 單人 LTV = 3,263 元（80 人總現值 26.1 萬元）</td>
+          <td><span class="badge-ch">Ch.5 年金現值估值</span></td>
         </tr>
-        
       </tbody>
     </table>
   </section>

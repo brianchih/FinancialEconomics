@@ -10,6 +10,8 @@
     --primary-light: #eff6ff;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
+    --ch4-accent: #7c3aed;
+    --ch4-light: #f5f3ff;
     --bg: #f8fafc;
     --card-bg: #ffffff;
     --text: #1e293b;
@@ -22,7 +24,7 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 3.5rem;
   }
   .container { max-width: 960px; margin: 0 auto; }
   .top-bar {
@@ -30,6 +32,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .back-link {
     color: var(--primary);
@@ -101,21 +105,32 @@
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
   }
+  .chapter-card.ch4-card {
+    border-color: #ddd6fe;
+    border-left-color: var(--ch4-accent);
+    background: var(--ch4-light);
+  }
   .chapter-card:last-child { margin-bottom: 0; }
   .chapter-card h3 {
     color: #115e59;
     font-size: 1.08rem;
     margin-bottom: 0.5rem;
   }
+  .chapter-card.ch4-card h3 {
+    color: #5b21b6;
+  }
   .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
   .chapter-card p:last-child { margin-bottom: 0; }
   .action-highlight {
     background: #ffffff;
     border: 1px dashed #0f766e;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
     font-size: 0.93rem;
+  }
+  .chapter-card.ch4-card .action-highlight {
+    border-color: var(--ch4-accent);
   }
   table {
     width: 100%;
@@ -135,7 +150,7 @@
     color: var(--primary);
     font-weight: 600;
     font-size: 0.8rem;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border-radius: 5px;
     white-space: nowrap;
   }
@@ -168,14 +183,14 @@
 <div class="container">
   <div class="top-bar">
     <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
-    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–5 財務輔導專頁</span>
   </div>
 
   <header>
     <span class="badge-group">第三組</span>
     <h1>校園語言交換平台</h1>
-    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
-    <a href="https://youtu.be/1Kt-RpmW-UM?si=CLkJTzElqNG2nILu" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議（均衡應用第 1 至 5 章）</p>
+    <a href="https://youtu.be/1Kt-RpmW-UM?si=CLkJTzElqNG2nILu" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.85rem;">▶ 前往觀看 YouTube 簡報影片</a>
   </header>
 
   <section class="section-card">
@@ -183,89 +198,91 @@
     <div class="bmc-grid">
       <div class="bmc-box">
         <h3>1. 痛點觀察</h3>
-        <p>許多大學生想練習外語口說卻缺乏實際交流對象，校外補習班與家教費用高昂，希望善用校園內本國生與外籍生的多元語言資源降低學習成本。</p>
+        <p>許多學生想學習外語卻缺乏實際開口練習的機會，校外語言課程與家教費用高昂，希望透過校園同儕資源降低學習成本。</p>
       </div>
       <div class="bmc-box">
         <h3>2. 機制與方案發想</h3>
-        <p>建立中、日、英、韓語言交換配對平台，支援一對一線上聊天或校內面對面交流，並定期舉辦主題式實體語言交流活動。</p>
+        <p>建立校園語言交換平台，依想學習的語言（中文、日文、英文、韓文）進行配對，支援面對面交流或線上聊天互相學習，並舉辦定期交流活動。</p>
       </div>
       <div class="bmc-box">
         <h3>3. 商業模式與收入來源</h3>
-        <p>基礎配對免費；進階會員每月 50 元（預估 500 人付費 = 25,000 元/月）；每月舉辦 2 場實體活動（每場 30 人 × 100 元 = 6,000 元/月）。預估月營收 31,000 元、年營收 372,000 元。</p>
+        <p>基本配對功能免費，進階會員月費 50 元（假設 500 人付費 = 25,000 元／月）；每月舉辦兩場交流活動（每場 30 人 × 100 元 = 6,000 元／月），預估年營收 372,000 元。</p>
       </div>
       <div class="bmc-box">
         <h3>4. 風險管理機制</h3>
-        <p>強制使用學校 .edu 信箱註冊確認學生身分，並設置檢舉、封鎖與雙向評價功能，降低陌生交友騷擾與個資外洩風險。</p>
+        <p>使用學校信箱註冊確認學生身分，並設置檢舉、封鎖及評價功能，保護個資並降低陌生人交流風險。</p>
       </div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
-    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+    <h2>🧭 二、 財務驗證深度指導（均衡結合 Brealey, Myers, &amp; Marcus 第 1–5 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，均衡套用《公司理財原理》第 1 至 5 章核心工具，協助你們將抽象想法轉化為具體可驗證的營運與財務數字：</p>
 
     <div class="chapter-card">
       <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
-      <p><strong>【財務理論診斷】</strong>企業財務管理需關注<strong>「利益相關者（Stakeholders）的誘因相容」</strong>。在語言交換中，常出現「外籍生人數遠少於本國生」的供需失衡（外籍生被大量私訊轟炸後退出平台），導致付費會員找不到配對對象而退訂。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>設計差異化誘因：對稀缺語種（如日籍、韓籍、歐美交換生）提供<strong>免費 VIP 資格與實體活動免費入場券</strong>，用補貼供給端的方式維持雙邊市場流動性，進而保護本國付費會員的續訂率。</div>
+      <p><strong>【財務理論診斷】</strong>從平台治理與雙邊市場供需來看，校園內想學日文、韓文的台灣學生人數遠多於日韓籍交換生，會產生嚴重的<strong>供給端稀缺與逆選擇</strong>：若付費台灣學生遲遲配對不到母語語伴，將迅速退訂並留下負評。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議採行「不對稱補貼治理」：對日、韓、歐美籍外籍交換生提供<strong>「終身免費 VIP 與線下交流活動免費入場」</strong>，確保供給端充足，才能支撐台灣學生端的 50 元月費意願。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
-      <p><strong>【財務理論診斷】</strong>透過<strong>金融機構與市場比較思維</strong>，思考為何學生願意付 50 元/月？因為校外語言補習班每小時動輒 500–800 元，50 元具備極高的「消費者剩餘」，定價極具吸引力，但必須證明平台配對效率遠高於免費的 Facebook/Dcard 社團。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>在財務評估中，除了帳面開發費，還必須計入創辦團隊的<strong>機會成本（Opportunity Cost）</strong>——團隊成員每週花 10 小時經營社群與辦活動，若去打工時薪 190 元，每月隱含人力機會成本就高達 7,600 元！</div>
+      <p><strong>【財務理論診斷】</strong>相較於校外一對一家教每小時 500–800 元，月費 50 元具備極高的<strong>消費者剩餘（Consumer Surplus）</strong>。但平台必須面對免費替代品（如學校國際處活動、FB 語言交換社團、Tandem App）的競爭。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將 50 元進階會員價值聚焦於「校內認證學伴精準篩選＋每週主題口說任務卡＋學期末語言學習時數證書」，創造免費社團無法提供的結構化學習體驗。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
-      <p><strong>【財務理論診斷】</strong>你們已經算出了 372,000 元的年營收，非常棒！但根據第 3 章<strong>損益表與營業現金流（Operating Cash Flow）</strong>概念，「營收」必須減去「營業費用（OpEx）」與「直接活動成本」才是利潤。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>實體活動每月收 6,000 元，但兩場活動的場地租借、茶水點心、道具印刷費若花掉 4,500 元，活動淨利其實只有 1,500 元；再加上網站伺服器與金流手續費（約 2,000 元/月），請重新編製「扣除所有直接費用後的淨現金流表」。</div>
+      <p><strong>【財務理論診斷】</strong>檢視貴組預估的<strong>年營收 372,000 元</strong>（月收 31,000 元 × 12 個月）：你們直接把活動報名費 6,000 元全數計入利潤，忽略了<strong>活動直接成本（場地、茶水點心、道具印刷）</strong>以及團隊投入的<strong>人力機會成本</strong>。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>編製真實損益表：每月兩場活動收 6,000 元，扣除茶水點心與材料費 3,600 元後淨利為 2,400 元；加上訂閱 25,000 元，扣除金流手續費（約 800 元）與團隊每週 10 小時經營機會成本（7,600 元／月），月真實淨利約 <strong>19,000 元</strong>。</div>
+    </div>
+
+    <div class="chapter-card ch4-card">
+      <h3>Chapter 4：衡量公司績效（Measuring Corporate Performance — ROA、ROE 杜邦分析與 EVA）</h3>
+      <p><strong>【財務理論診斷】</strong>運用第 4 章<strong>經濟附加價值（EVA = NOPAT − 資金與機會成本）</strong>與<strong>客戶留存率（Retention Rate）</strong>衡量績效：語言交換平台具有「成功即流失」的特性——學生一旦透過平台找到固定語伴，就會取消訂閱！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請在績效指標中加入「月流失率（Churn Rate）」監控。若不設計多語種輪換或進階主題社群，高流失率將迫使團隊每月花費大量行銷成本補進新會員，侵蝕 ROA 與淨利率。</div>
     </div>
 
     <div class="chapter-card">
-      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
-      <p><strong>【財務理論診斷】</strong>應用第 4 章的<strong>年金現值公式（Present Value of an Annuity）</strong>來評估訂閱制！每月 50 元的會員費並非「永續年金（Perpetuity）」，因為學生一旦配對成功找到固定語伴，就會取消訂閱。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>假設每位付費學生平均只訂閱 <strong>4 個月</strong>就配對成功退訂（月流失率 25%），則單一付費客戶的終身現值（LTV）約為 $50 \times 4 = 200$ 元。這意味著要維持 500 名在線付費會員，你們每月必須新招 125 名付費生！請在簡報中說明如何低成本持續獲客。</div>
+      <h3>Chapter 5：金錢的時間價值（The Time Value of Money — 現金流折現 DCF、NPV 與 LTV）</h3>
+      <p><strong>【財務理論診斷】</strong>第 5 章強調<strong>有限期年金（Annuity）</strong>與<strong>永續年金（Perpetuity）</strong>的差異。每月 50 元訂閱<strong>絕非永續年金</strong>，且大學有寒暑假空窗期（全年有效營運約 9–10 個月）。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>假設付費學生平均訂閱 <strong>4 個月</strong>即配對成功退訂，月折現率 1%，單一會員終身現值為：LTV = 50 × [1 − (1.01)⁻⁴] / 0.01 = <strong>195.10 元</strong>。要維持 500 名在線付費會員，你們<strong>每個月都必須新招 125 名付費生</strong>（500 ÷ 4），建議在財務報告中呈現此獲客漏斗試算！</div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <h2>🧮 三、 貴組專屬「金額概念與財務績效試算」參考範本</h2>
     <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
     <table>
       <thead>
         <tr>
           <th style="width: 26%;">財務驗證項目</th>
           <th>具體金額假設與計算邏輯示範</th>
-          <th style="width: 22%;">對應教材章節</th>
+          <th style="width: 24%;">對應教材章節</th>
         </tr>
       </thead>
       <tbody>
         
         <tr>
-          <td><strong>月營收結構（已估算）</strong></td>
-          <td>VIP 會員 25,000 元 + 實體活動 6,000 元 = 31,000 元/月</td>
-          <td><span class="badge-ch">Ch.3 損益表營收項目</span></td>
+          <td><strong>訂閱與活動月毛營收</strong></td>
+          <td>500 人 × 50 元 = 25,000 元 ＋ 2 場活動（30人×100元）= 31,000 元／月</td>
+          <td><span class="badge-ch">Ch.3 損益表營收</span></td>
         </tr>
-        
         <tr>
-          <td><strong>每月直接營業費用</strong></td>
-          <td>活動茶水場地 4,500 元 + 伺服器/金流 2,000 元 = 6,500 元</td>
-          <td><span class="badge-ch">Ch.3 營業現金流出</span></td>
+          <td><strong>直接費用與人力機會成本</strong></td>
+          <td>活動茶水材料費 3,600 元 ＋ 金流費 800 元 ＋ 團隊時薪機會成本 7,600 元 = 12,000 元</td>
+          <td><span class="badge-ch">Ch.3 & 4 EVA成本扣除</span></td>
         </tr>
-        
         <tr>
-          <td><strong>團隊時間機會成本</strong></td>
-          <td>兩人每月投入 40 小時 × 190 元 = 7,600 元（隱含成本）</td>
-          <td><span class="badge-ch">Ch.2 機會成本概念</span></td>
+          <td><strong>真實營業淨利與淨利率</strong></td>
+          <td>月淨利 19,000 元（營業淨利率 = 19,000 ÷ 31,000 = 61.3%）</td>
+          <td><span class="badge-ch">Ch.4 杜邦淨利率指標</span></td>
         </tr>
-        
         <tr>
-          <td><strong>單一會員年金現值(LTV)</strong></td>
-          <td>月費 50 元 × 平均留存 4 個月（折現後）≈ 196 元</td>
-          <td><span class="badge-ch">Ch.4 年金現值公式</span></td>
+          <td><strong>有限期訂閱 LTV 與獲客壓力</strong></td>
+          <td>平均留存 4 個月、r=1%/月 → LTV = 195.1 元；維持 500 人需月增 125 名新客</td>
+          <td><span class="badge-ch">Ch.5 年金現值與流失率</span></td>
         </tr>
-        
       </tbody>
     </table>
   </section>

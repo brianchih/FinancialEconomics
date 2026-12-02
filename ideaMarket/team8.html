@@ -10,6 +10,8 @@
     --primary-light: #eff6ff;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
+    --ch4-accent: #7c3aed;
+    --ch4-light: #f5f3ff;
     --bg: #f8fafc;
     --card-bg: #ffffff;
     --text: #1e293b;
@@ -22,7 +24,7 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 3.5rem;
   }
   .container { max-width: 960px; margin: 0 auto; }
   .top-bar {
@@ -30,6 +32,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .back-link {
     color: var(--primary);
@@ -101,21 +105,32 @@
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
   }
+  .chapter-card.ch4-card {
+    border-color: #ddd6fe;
+    border-left-color: var(--ch4-accent);
+    background: var(--ch4-light);
+  }
   .chapter-card:last-child { margin-bottom: 0; }
   .chapter-card h3 {
     color: #115e59;
     font-size: 1.08rem;
     margin-bottom: 0.5rem;
   }
+  .chapter-card.ch4-card h3 {
+    color: #5b21b6;
+  }
   .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
   .chapter-card p:last-child { margin-bottom: 0; }
   .action-highlight {
     background: #ffffff;
     border: 1px dashed #0f766e;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
     font-size: 0.93rem;
+  }
+  .chapter-card.ch4-card .action-highlight {
+    border-color: var(--ch4-accent);
   }
   table {
     width: 100%;
@@ -135,7 +150,7 @@
     color: var(--primary);
     font-weight: 600;
     font-size: 0.8rem;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border-radius: 5px;
     white-space: nowrap;
   }
@@ -168,14 +183,14 @@
 <div class="container">
   <div class="top-bar">
     <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
-    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–5 財務輔導專頁</span>
   </div>
 
   <header>
     <span class="badge-group">第八組</span>
     <h1>樂齡智慧生活服務平台</h1>
-    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
-    <a href="https://youtu.be/BM8cgBfNGKA?si=tmQAjFbbfsekv1gd" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議（均衡應用第 1 至 5 章）</p>
+    <a href="https://youtu.be/BM8cgBfNGKA?si=tmQAjFbbfsekv1gd" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.85rem;">▶ 前往觀看 YouTube 簡報影片</a>
   </header>
 
   <section class="section-card">
@@ -183,89 +198,91 @@
     <div class="bmc-grid">
       <div class="bmc-box">
         <h3>1. 痛點觀察</h3>
-        <p>高齡與獨居長者不熟悉手機掛號、查詢交通或網路購物，外出採買不便且缺乏即時協助；上班族子女則擔心長輩獨居安全與數位落差。</p>
+        <p>高齡長者面臨手機掛號、查詢交通及網路購物等數位操作困難，獨居長者遇到生活需求時常不知如何尋求協助，家人亦擔心照顧負擔。</p>
       </div>
       <div class="bmc-box">
         <h3>2. 機制與方案發想</h3>
-        <p>整合生活代辦、數位教學、交通資訊與社區服務，提供極簡大字版介面與「一鍵電話專線」，並安排審核通過的服務人員到府協助。</p>
+        <p>提供簡易手機介面或電話專線，整合生活代辦、數位教學、交通查詢及社區服務；安排經過審核的服務人員到府協助並教導長者使用智慧型手機。</p>
       </div>
       <div class="bmc-box">
         <h3>3. 商業模式與收入來源</h3>
-        <p>鎖定 65 歲以上長者及其子女：基礎功能免費、進階服務月費訂閱、合作商家收取合作費，單次代辦與配送則依服務內容計費。</p>
+        <p>主要客群為 65 歲以上長者、獨居長者及其家人；採基礎功能免費、進階服務月費訂閱、向合作商家收取合作費，以及按次收取生活代辦與配送費。</p>
       </div>
       <div class="bmc-box">
         <h3>4. 風險管理機制</h3>
-        <p>服務人員嚴格背景審核與培訓，未來與社區據點及地方政府合作擴大服務範圍，兼具社會價值與商業效益。</p>
+        <p>透過審核服務人員與社區據點及地方政府合作，降低長者居家安全與詐騙疑慮。</p>
       </div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
-    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+    <h2>🧭 二、 財務驗證深度指導（均衡結合 Brealey, Myers, &amp; Marcus 第 1–5 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，均衡套用《公司理財原理》第 1 至 5 章核心工具，協助你們將抽象想法轉化為具體可驗證的營運與財務數字：</p>
 
     <div class="chapter-card">
       <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
-      <p><strong>【財務理論診斷】</strong>企業財務管理需看清<strong>「最終付費者（Economic Buyer）」</strong>與代理關係。長者本人通常節儉不願付月費，真正願意掏錢買單的是<strong>「35–55 歲的上班族子女」</strong>（買一份安心與孝親替代時間）。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>產品定價與行銷對象應直接對準子女，推出「孝親安心月費方案（如每月 499 元包含 2 次到府數位教學/陪同掛號＋24 小時電話專線）」，並提供每次服務後的照片與語音回報給子女，解決信任代理問題。</div>
+      <p><strong>【財務理論診斷】</strong>從商業模式與公司治理（Ch.1）來看，銀髮科技最大的特徵是<strong>「使用者（65歲以上長者）」與「付費決策者（35–55歲成年子女）」分離</strong>！此外，服務人員進入獨居長者家中存在極高的財務詐騙與人身安全信任門檻。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>行銷訴求應直接對準「忙碌的上班族子女」；治理上強制要求服務人員具備良民證、服務全程錄音或 GPS 打卡，並在每次服務結束後自動傳送「長者健康與完成回報單」給子女 LINE 帳號。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
-      <p><strong>【財務理論診斷】</strong>評估<strong>社會企業（Social Enterprise）的資金來源與報酬率</strong>：樂齡與長照屬於政府高度支持的政策產業，除了純商業營收外，還能爭取衛福部、經濟部社會創新或地方政府的補助款。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>在財務模型中，請區分「純商業營收（不含補助）」與「含政府補助」兩種情境，證明即使沒有政府補助，單靠商業訂閱模式也能實現正向報酬。</div>
+      <p><strong>【財務理論診斷】</strong>本案屬於<strong>「重人力線下服務（O2O）」</strong>，不同於純軟體可零邊際成本複製，每增加一位長者客戶都需要對應的服務人員時數，邊際人力成本高，規模化速度受限。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議與大學社工系／護理系學生或社區退休志工合作建立「認證樂齡數位陪伴員」人才庫，以彈性時薪派單制取代全職正職人事固定成本，降低營運槓桿風險。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
-      <p><strong>【財務理論診斷】</strong>檢視<strong>勞動密集型服務的損益表結構</strong>：與純軟體平台不同，派員到府教手機、陪同購物屬於「線下人力服務」，邊際成本會隨客戶數等比例增加。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>必須嚴格核算「服務人員時薪＋交通時間成本」：假設派員到府 1 小時加上來回交通 40 分鐘（共 1.67 小時），時薪 220 元加上勞健保與交通補貼，單次到府直接成本約 <strong>420 元</strong>！因此單次代辦定價至少要 550–600 元以上才不會虧本。</div>
+      <p><strong>【財務理論診斷】</strong>長者習慣撥打電話而非操作 App，意味著損益表中必須編列<strong>「真人電話客服與派單人力成本」</strong>。若單次到府代辦收費 350 元（1.5 小時），支付服務員時薪 220 × 1.5 = 330 元，單次服務幾乎無毛利！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將單次到府代辦定價設定為 <strong>450 元／次</strong>（支付服務員 300 元，平台淨賺 150 元毛利），並結合「子女安心守護月費 299 元」（含每月 2 次電話關懷＋代辦 8 折優惠）建立高毛利訂閱底盤。</div>
+    </div>
+
+    <div class="chapter-card ch4-card">
+      <h3>Chapter 4：衡量公司績效（Measuring Corporate Performance — ROA、ROE 杜邦分析與 EVA）</h3>
+      <p><strong>【財務理論診斷】</strong>運用第 4 章<strong>杜邦分析（ROE = 淨利率 × 資產周轉率 × 權益乘數）</strong>與<strong>人效指標</strong>評估：雖然本案無需購置大型廠房設備（固定資產低），但若客服與派單人效不足，營業淨利率將被薪資費用壓縮。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請在財務驗證表中追蹤「單一客服人員每日服務長者數」與「月費訂閱佔總營收比重（目標 ≥ 60%）」，確保平台能產生穩定的營業淨利與正的經濟附加價值（EVA）。</div>
     </div>
 
     <div class="chapter-card">
-      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
-      <p><strong>【財務理論診斷】</strong>運用第 4 章的<strong>年金現值公式（PV of Annuity）</strong>評估子女訂閱制！樂齡服務一旦建立長輩與服務人員的信任感，客戶黏著度極高（平均續訂可達 18–36 個月），違約與退訂率極低。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>假設每月 499 元訂閱方案扣除直接服務成本後，每戶每月淨貢獻 180 元，平均留存 24 個月，在月折現率 1% 下，單一家庭的淨現值（LTV）高達 $180 \times 21.24 = 3,823$ 元，只要將單一家庭獲客成本（CAC）控制在 1,500 元以內，就具備極佳的長期複利價值。</div>
+      <h3>Chapter 5：金錢的時間價值（The Time Value of Money — 現金流折現 DCF、NPV 與 LTV）</h3>
+      <p><strong>【財務理論診斷】</strong>第 5 章<strong>年金現值（PV）</strong>可用於估算「子女為父母訂閱安心守護方案」的家庭終身價值（LTV），進而計算與社區發展協會、里長辦公室合作推廣的獲客預算上限。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>假設子女訂閱月費 <strong>299 元</strong>，平均一位長者家庭持續使用 <strong>18 個月</strong>，月折現率 0.8%（年率 9.6%），單一家庭客戶終身現值為：LTV = 299 × [1 − (1.008)⁻¹⁸] / 0.008 = <strong>5,002 元</strong>。若招募 100 個家庭，總現金流現值高達 500,200 元！</div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <h2>🧮 三、 貴組專屬「金額概念與財務績效試算」參考範本</h2>
     <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
     <table>
       <thead>
         <tr>
           <th style="width: 26%;">財務驗證項目</th>
           <th>具體金額假設與計算邏輯示範</th>
-          <th style="width: 22%;">對應教材章節</th>
+          <th style="width: 24%;">對應教材章節</th>
         </tr>
       </thead>
       <tbody>
         
         <tr>
-          <td><strong>單次到府服務直接成本</strong></td>
-          <td>服務 1 hr + 交通 0.67 hr = 1.67 hr × 220 元 + 交通費 = 420 元</td>
-          <td><span class="badge-ch">Ch.3 人力成本精算</span></td>
+          <td><strong>單次到府代辦邊際毛利</strong></td>
+          <td>向子女/長者收費 450 元/次 − 支付服務人員 300 元 = 平台毛利 150 元/次</td>
+          <td><span class="badge-ch">Ch.3 服務業單位毛利</span></td>
         </tr>
-        
         <tr>
-          <td><strong>子女孝親訂閱方案定價</strong></td>
-          <td>月費 599 元（含每月 1 次到府＋不限次電話協助），月淨貢獻 179 元</td>
-          <td><span class="badge-ch">Ch.1 鎖定付費決策者</span></td>
+          <td><strong>家庭安心月費訂閱收入</strong></td>
+          <td>100 個家庭 × 月費 299 元 = 29,900 元／月（高毛利經常性收入）</td>
+          <td><span class="badge-ch">Ch.3 & 4 穩定營收底盤</span></td>
         </tr>
-        
         <tr>
-          <td><strong>單一家庭 2 年合約現值</strong></td>
-          <td>月淨利 179 元 × 24 個月（月折現率 1%）→ PV ≈ 3,802 元</td>
-          <td><span class="badge-ch">Ch.4 長期年金估值</span></td>
+          <td><strong>電話客服與系統固定費用</strong></td>
+          <td>兼職客服與派單系統費 14,000 元／月 → 月營業淨利約 23,400 元（含 50 次代辦）</td>
+          <td><span class="badge-ch">Ch.4 淨利率與人效控管</span></td>
         </tr>
-        
         <tr>
-          <td><strong>政府社創補助槓桿</strong></td>
-          <td>申請地方政府高齡數位包容計畫補助 20 萬元，覆蓋期初開發費</td>
-          <td><span class="badge-ch">Ch.2 降低期初資金成本</span></td>
+          <td><strong>家庭訂閱 18 個月 LTV</strong></td>
+          <td>月費 299 元、留存 18 個月、r=0.8%/月 → 單一家庭 LTV = 5,002 元</td>
+          <td><span class="badge-ch">Ch.5 年金現值估值</span></td>
         </tr>
-        
       </tbody>
     </table>
   </section>

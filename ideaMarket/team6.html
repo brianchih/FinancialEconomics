@@ -10,6 +10,8 @@
     --primary-light: #eff6ff;
     --accent: #0f766e;
     --accent-light: #f0fdfa;
+    --ch4-accent: #7c3aed;
+    --ch4-light: #f5f3ff;
     --bg: #f8fafc;
     --card-bg: #ffffff;
     --text: #1e293b;
@@ -22,7 +24,7 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    padding: 2rem 1rem;
+    padding: 2rem 1rem 3.5rem;
   }
   .container { max-width: 960px; margin: 0 auto; }
   .top-bar {
@@ -30,6 +32,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   .back-link {
     color: var(--primary);
@@ -101,21 +105,32 @@
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
   }
+  .chapter-card.ch4-card {
+    border-color: #ddd6fe;
+    border-left-color: var(--ch4-accent);
+    background: var(--ch4-light);
+  }
   .chapter-card:last-child { margin-bottom: 0; }
   .chapter-card h3 {
     color: #115e59;
     font-size: 1.08rem;
     margin-bottom: 0.5rem;
   }
+  .chapter-card.ch4-card h3 {
+    color: #5b21b6;
+  }
   .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
   .chapter-card p:last-child { margin-bottom: 0; }
   .action-highlight {
     background: #ffffff;
     border: 1px dashed #0f766e;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
     font-size: 0.93rem;
+  }
+  .chapter-card.ch4-card .action-highlight {
+    border-color: var(--ch4-accent);
   }
   table {
     width: 100%;
@@ -135,7 +150,7 @@
     color: var(--primary);
     font-weight: 600;
     font-size: 0.8rem;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border-radius: 5px;
     white-space: nowrap;
   }
@@ -168,14 +183,14 @@
 <div class="container">
   <div class="top-bar">
     <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
-    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, &amp; Marcus (Fundamentals of Corporate Finance) Ch.1–5 財務輔導專頁</span>
   </div>
 
   <header>
     <span class="badge-group">第六組</span>
     <h1>校園團購餐點外送湊免運社群平台</h1>
-    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
-    <span style="display:inline-block; background:rgba(255,255,255,0.15); color:#cbd5e1; padding:0.5rem 1rem; border-radius:8px; font-size:0.9rem; margin-top:0.75rem;">本組尚未附上簡報影片連結</span>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議（均衡應用第 1 至 5 章）</p>
+    <span style="display:inline-block; background:rgba(255,255,255,0.15); color:#fde68a; border:1px solid rgba(253,230,138,0.4); padding:0.55rem 1.1rem; border-radius:8px; font-weight:600; font-size:0.9rem; margin-top:0.85rem;">⏳ 尚未提供簡報影片連結（請補傳後更新）</span>
   </header>
 
   <section class="section-card">
@@ -183,15 +198,15 @@
     <div class="bmc-grid">
       <div class="bmc-box">
         <h3>1. 痛點觀察</h3>
-        <p>學生與教職員訂單獨外送時，常面臨單價高、外送費昂貴，以及個人難以達到店家免運門檻的痛點。</p>
+        <p>學生與教職員單獨點外送時，常面臨餐點單價高、外送費昂貴，以及個人難以達到店家免運門檻的痛點。</p>
       </div>
       <div class="bmc-box">
         <h3>2. 機制與方案發想</h3>
-        <p>整合校園美食與即時社群，提供：(1) 依系館或宿舍定位智慧湊單；(2) 自動計算團購折扣與免運並支援線上分帳；(3) 校園餐點評價社群。</p>
+        <p>整合校園美食與即時社群：(1) 智慧地點媒合：依系館或宿舍定位快速湊單；(2) 透明分攤計算：自動計算團購折扣與免運門檻並支援線上分帳；(3) 校園專屬美食評價社群。</p>
       </div>
       <div class="bmc-box">
         <h3>3. 商業模式與收入來源</h3>
-        <p>(1) 店家合作與廣告：為店家帶來穩定大宗訂單，收取廣告推播與行銷費；(2) 交易抽成：每筆湊單成功交易抽取微量平台服務費。</p>
+        <p>兩大收入來源：(1) 店家合作與廣告：為店家帶來穩定大宗訂單並收取廣告推播與行銷費；(2) 交易抽成：每筆湊單成功交易抽取微量平台服務費。</p>
       </div>
       <div class="bmc-box">
         <h3>4. 風險管理機制</h3>
@@ -201,71 +216,73 @@
   </section>
 
   <section class="section-card">
-    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
-    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+    <h2>🧭 二、 財務驗證深度指導（均衡結合 Brealey, Myers, &amp; Marcus 第 1–5 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，均衡套用《公司理財原理》第 1 至 5 章核心工具，協助你們將抽象想法轉化為具體可驗證的營運與財務數字：</p>
 
     <div class="chapter-card">
       <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
-      <p><strong>【財務理論診斷】</strong>企業財務管理需平衡<strong>多方利益相關者（學生、餐廳、外送大使）的現金分配</strong>。若平台抽取「微量服務費」同時又要支付「校園外送大使」工讀費，極易出現代理激勵不足（沒人想當外送大使）或平台倒貼的窘境。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>將「外送大使配送費」直接內含於分攤運費中（例如 10 人湊單，每人付 10 元校園配送費 = 100 元全歸外送大使），平台不經手補貼人力，專注賺取店家大宗訂單的「行銷推廣費」。</div>
+      <p><strong>【財務理論診斷】</strong>從競爭策略與代理治理（Ch.1）來看，UberEats 與 Foodpanda 均已內建「團購訂單」功能，貴組必須解決「互不相識的同系館學生如何湊單」的協調代理問題，並防範校園外送大使送錯餐或延誤的履約風險。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議設計「固定午／晚餐截單時段（如 11:15 準時結單）」配合「系館一樓定點取餐櫃／大使交接」，降低溝通摩擦並提高單趟配送效率。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
-      <p><strong>【財務理論診斷】</strong>觀察外送產業的<strong>市場競爭與報酬率</strong>：Uber Eats 與 foodpanda 已經教育了市場，但它們在大學校園面臨「外送員無法進校門、校門口取餐塞車」的最後一哩痛點，這正是你們的利基（Niche）護城河。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>利用這個差異化優勢，向校外高毛利店家（如手搖飲、早午餐、健康餐盒）談「團購專屬 85 折＋平台抽成 8%」，因為一次送 20 份到同一個系館，店家的邊際配送成本大幅下降，更願意讓利。</div>
+      <p><strong>【財務理論診斷】</strong>餐飲外送屬於<strong>「極低客單價（100–150 元）、極薄毛利、高頻率」</strong>的商業模式。若單筆僅向學生收微量服務費（如 5 元），單靠 C 端抽成很難覆蓋金流與行銷成本。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>獲利核心必須放在 B 端店家：為校園周邊便當店、手搖飲店帶來單筆 15–20 份的大宗團購單，向店家收取 <strong>10%–12% 團購導流佣金＋首頁推薦月費</strong>。</div>
     </div>
 
     <div class="chapter-card">
       <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
-      <p><strong>【財務理論診斷】</strong>透過<strong>損益表單位經濟（Unit Economics）</strong>檢驗「微量平台服務費」：便當客單價約 110 元，若抽成 5% 僅賺 5.5 元，但刷卡或 LINE Pay 金流手續費就要 2.5%（2.75 元），扣除後每份便當淨利不到 3 元！</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>在財務試算表中，必須明確計算「每筆團購（假設平均 8 份餐點）的淨利」：8 份 × 3 元 = 24 元。因此，單靠抽成很難養活團隊，財務模型必須以<strong>「合作店家月費（如每月 1,500 元首頁推播）」</strong>作為主力收入。</div>
+      <p><strong>【財務理論診斷】</strong>在會計認列上（Ch.3），學生線上支付的餐費全額屬於<strong>代收代付（流動負債）</strong>，絕對不能算成平台營收！此外，「校園外送大使」若按趟計酬，屬於每筆團購的<strong>變動配送成本</strong>。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>單團經濟效益試算：一筆 5 人團購單總餐費 600 元，向店家抽成 10%（60 元）＋向學生收服務費每人 5 元（25 元）= 總毛收 85 元；扣除金流費 15 元與外送大使配送費 40 元，平台每團真實淨賺 <strong>30 元</strong>。</div>
+    </div>
+
+    <div class="chapter-card ch4-card">
+      <h3>Chapter 4：衡量公司績效（Measuring Corporate Performance — ROA、ROE 杜邦分析與 EVA）</h3>
+      <p><strong>【財務理論診斷】</strong>運用第 4 章<strong>營運資金管理（Working Capital）</strong>與<strong>杜邦分析</strong>：餐飲團購每天都在發生金流收付，若平台當天就撥款給店家，但信用卡／行動支付金流商 7 天後才撥款給平台，會產生<strong>現金轉換週期（Cash Conversion Cycle）缺口</strong>！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請與合作店家約定「週結（每週五結算撥款）」，讓平台帳上保有健康的營運資金緩衝；同時透過高頻週轉拉高總資產周轉率，創造優異的 ROA。</div>
     </div>
 
     <div class="chapter-card">
-      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
-      <p><strong>【財務理論診斷】</strong>應用第 4 章的<strong>營運資金週轉（Working Capital Timing）與金錢時間價值</strong>概念：團購涉及「先向學生收款、再向店家付款」的資金流。</p>
-      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>若能與合作餐廳簽訂「月結貨款（每月 5 號結算上月團購總額）」，而學生端採「下單即時線上付款」，平台帳上就會產生一筆<strong>正向的營運資金浮存金（Cash Float）</strong>，這能讓你們在零負債的情況下擁有充裕的短期現金流！</div>
+      <h3>Chapter 5：金錢的時間價值（The Time Value of Money — 現金流折現 DCF、NPV 與 LTV）</h3>
+      <p><strong>【財務理論診斷】</strong>第 5 章<strong>資本預算與損益兩平現值</strong>提醒我們：大學每學年僅約 36 週（扣除週末與寒暑假約 <strong>180 個有效上課日</strong>），不能以 365 天估算回收期。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>假設期初開發與系學會推廣成本為 40,000 元，以每團真實淨賺 30 元計算，至少需要完成 1,334 團（平均每個上課日完成 <strong>7.4 團</strong>）才能回收期初投入並使專案 NPV 轉正。</div>
     </div>
   </section>
 
   <section class="section-card">
-    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <h2>🧮 三、 貴組專屬「金額概念與財務績效試算」參考範本</h2>
     <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
     <table>
       <thead>
         <tr>
           <th style="width: 26%;">財務驗證項目</th>
           <th>具體金額假設與計算邏輯示範</th>
-          <th style="width: 22%;">對應教材章節</th>
+          <th style="width: 24%;">對應教材章節</th>
         </tr>
       </thead>
       <tbody>
         
         <tr>
-          <td><strong>單筆團購（8份）邊際貢獻</strong></td>
-          <td>客單 110 元 × 8 份 = 880 元；抽成 5%（44元）- 金流費（22元）= 淨賺 22 元</td>
-          <td><span class="badge-ch">Ch.3 損益表精算</span></td>
+          <td><strong>代收餐費（資產負債表）</strong></td>
+          <td>5 人團購餐費 600 元（全額列為流動負債，週結撥付給合作店家）</td>
+          <td><span class="badge-ch">Ch.3 & 4 營運資金週期</span></td>
         </tr>
-        
         <tr>
-          <td><strong>外送大使激勵設計</strong></td>
-          <td>每份收 8 元校園送上樓費 × 8 份 = 64 元全額歸外送大使（平台零補貼）</td>
-          <td><span class="badge-ch">Ch.1 誘因相容設計</span></td>
+          <td><strong>單團毛收與變動成本</strong></td>
+          <td>店家抽 10%（60元）＋學生服務費（25元）＝ 85 元；扣金流 15 元與大使費 40 元</td>
+          <td><span class="badge-ch">Ch.3 單位經濟效益</span></td>
         </tr>
-        
         <tr>
-          <td><strong>合作店家行銷月費</strong></td>
-          <td>20 家周邊餐飲店 × 每月 1,500 元置頂推播 = 30,000 元/月</td>
-          <td><span class="badge-ch">Ch.3 穩定營業收入</span></td>
+          <td><strong>每團真實營業淨利</strong></td>
+          <td>每團淨賺 30 元（營業淨利率 = 30 ÷ 85 = 35.3%）</td>
+          <td><span class="badge-ch">Ch.4 杜邦淨利率指標</span></td>
         </tr>
-        
         <tr>
-          <td><strong>營運資金週轉優勢</strong></td>
-          <td>學生即時付款 vs. 店家月結貨款 → 產生正向現金浮存金</td>
-          <td><span class="badge-ch">Ch.4 現金流時間差</span></td>
+          <td><strong>180 上課日損益兩平門檻</strong></td>
+          <td>期初投入 40,000 元 ÷ 30 元/團 = 1,334 團（平均每上課日 7.4 團）</td>
+          <td><span class="badge-ch">Ch.5 投資回收檢驗</span></td>
         </tr>
-        
       </tbody>
     </table>
   </section>
