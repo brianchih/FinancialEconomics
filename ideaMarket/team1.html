@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第一組：學生共享家電租借平台｜專案深度財務驗證輔導</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  .top-bar {
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .back-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .back-link:hover { text-decoration: underline; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 2.25rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+  }
+  .badge-group {
+    display: inline-block;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+  }
+  header h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+  .section-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+  }
+  .section-card h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 1.1rem;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 0.5rem;
+  }
+  .bmc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 640px) { .bmc-grid { grid-template-columns: 1fr; } }
+  .bmc-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+  .bmc-box h3 {
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+  }
+  .bmc-box p { font-size: 0.94rem; color: #334155; }
+  .chapter-card {
+    border: 1px solid #ccfbf1;
+    border-left: 5px solid var(--accent);
+    background: var(--accent-light);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .chapter-card:last-child { margin-bottom: 0; }
+  .chapter-card h3 {
+    color: #115e59;
+    font-size: 1.08rem;
+    margin-bottom: 0.5rem;
+  }
+  .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
+  .chapter-card p:last-child { margin-bottom: 0; }
+  .action-highlight {
+    background: #ffffff;
+    border: 1px dashed #0f766e;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    font-size: 0.93rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    text-align: left;
+  }
+  th { background: #f1f5f9; color: #0f172a; }
+  .badge-ch {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.65rem 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .nav-home { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-home:hover { background: #1d4ed8; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+  </div>
+
+  <header>
+    <span class="badge-group">第一組</span>
+    <h1>學生共享家電租借平台</h1>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
+    <a href="https://youtu.be/itCrLHe25go?si=ExLPsHXa9hRkYLI9" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+  </header>
+
+  <section class="section-card">
+    <h2>📌 一、 提案核心內容彙整</h2>
+    <div class="bmc-grid">
+      <div class="bmc-box">
+        <h3>1. 痛點觀察</h3>
+        <p>租屋學生常遇到熨斗、氣炸鍋、吸塵器等低頻家電「一學期只用一兩次，買了浪費，學期末搬家帶不走、捨不得丟，最後只能賤價拋售」的困境。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>2. 機制與方案發想</h3>
+        <p>建立學生專屬租借平台，以「租」代替「買」。具備三大功能：(1) 安全地點：僅顯示大致區域並約在校內公共場所（如商館一樓大廳）面交；(2) 透明費用：系統自動計算租金、押金與逾期費並支援多人線上分帳；(3) 留言評價：租後互評提升信任。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>3. 商業模式與收入來源</h3>
+        <p>兩大收入來源：(1) 交易抽成：每筆成功租借收取少量平台服務費；(2) 店家合作：與學校周邊的保潔、搬家業者合作，提供曝光版位並收取行銷推廣費用。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>4. 風險管理機制</h3>
+        <p>設計押金保管機制、設備損壞賠償標準與評價機制，降低設備損毀與租借糾紛。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+
+    <div class="chapter-card">
+      <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
+      <p><strong>【財務理論診斷】</strong>企業理財的目標是<strong>最大化股東財富（價值）</strong>，而非單純追求租借次數。在 C2C/B2C 租借中，最大的風險是<strong>道德危險（Moral Hazard）與代理問題</strong>：租客因為家電不是自己的，容易不當操作或未清潔歸還；或者買賣雙方第一次面交後，下次直接私下聯繫交易（逃單）。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將「押金制度」設計為階梯式（例如市價 40%–50%），並要求歸還時上傳運作測試影片才退押金；同時提供「平台履約保障險」綁定線上交易，讓房東/出租方不敢私下交易。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
+      <p><strong>【財務理論診斷】</strong>在金融市場與實業投資中，任何資產（如氣炸鍋、吸塵器）的價值取決於其<strong>風險與報酬（Risk & Return）</strong>。若平台自己採購家電出租，必須注意家電屬於<strong>高折舊、易損耗的實體資產</strong>，且存在期末寒暑假閒置的系統性季節風險。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議初期採「輕資產 C2C 媒合模式（學生租給學生）」而非平台自己買斷家電，將資本支出（CapEx）與折舊風險留在個人端，平台專注賺取無風險的媒合手續費與周邊搬家/保潔導流佣金。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
+      <p><strong>【財務理論診斷】</strong>根據會計與財務報表分析，必須嚴格區分<strong>「損益表（Income Statement）的營收」</strong>與<strong>「資產負債表（Balance Sheet）的負債與現金流」</strong>。許多學生創業團隊會把向租客收取的「押金」誤當成公司可自由運用的資金！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>平台代管的押金在會計上屬於<strong>流動負債（應退還款項）</strong>，絕對不能拿去支付行銷費或開發費！你們真正能動用的現金流只有「服務費抽成＋商家廣告費」。請建立獨立的「代收付信託/專戶試算表」，計算扣除金流手續費（約 2%–2.5%）後的真實淨利。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
+      <p><strong>【財務理論診斷】</strong>第 4 章強調<strong>「金錢的時間價值（Time Value of Money）」</strong>與<strong>「現金流折現（DCF）」</strong>：今天收到的 1 元比一年後收到的 1 元更有價值（PV &lt; FV）。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>若平台自購一批 30,000 元的共享家電（第 0 期負現金流），假設折現率（資金機會成本）為年利率 12%，每學期淨租金收入 6,000 元，耐用 3 年（6 學期），請用年金現值公式 $PV = C \times \frac{1 - (1+r)^{-t}}{r}$ 驗證折現總現值是否大於 30,000 元（NPV &gt; 0），並精算幾學期能回收成本（Payback Period）。</div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">財務驗證項目</th>
+          <th>具體金額假設與計算邏輯示範</th>
+          <th style="width: 22%;">對應教材章節</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>單筆平均租金 / 租期</strong></td>
+          <td>假設 150 元 / 3 天（一學期平均每台出租 8 次）</td>
+          <td><span class="badge-ch">Ch.4 現金流預估基準</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>平台抽成率與單筆淨收</strong></td>
+          <td>抽成 15% = 22.5 元；扣除金流費 4 元 = 淨賺 18.5 元</td>
+          <td><span class="badge-ch">Ch.3 損益表邊際貢獻</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>代管押金（資產負債表）</strong></td>
+          <td>每筆代收押金 500 元（列為流動負債，不可動用）</td>
+          <td><span class="badge-ch">Ch.3 資產負債表區隔</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>周邊搬家/清潔廣告費</strong></td>
+          <td>期末搬家季（1月、6月）每家收 2,000 元 × 5 家 = 10,000 元</td>
+          <td><span class="badge-ch">Ch.4 季節性現金流入</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </section>
+
+  <div class="bottom-nav"><span></span><a href="index.html" class="nav-btn nav-home">🏠 返回總覽主頁</a><a href="team2.html" class="nav-btn">下一組（第二組） →</a></div>
+</div>
+
+</body>
+</html>

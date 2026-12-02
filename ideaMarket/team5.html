@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第五組：高峰期校園共乘平台｜專案深度財務驗證輔導</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  .top-bar {
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .back-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .back-link:hover { text-decoration: underline; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 2.25rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+  }
+  .badge-group {
+    display: inline-block;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+  }
+  header h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+  .section-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+  }
+  .section-card h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 1.1rem;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 0.5rem;
+  }
+  .bmc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 640px) { .bmc-grid { grid-template-columns: 1fr; } }
+  .bmc-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+  .bmc-box h3 {
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+  }
+  .bmc-box p { font-size: 0.94rem; color: #334155; }
+  .chapter-card {
+    border: 1px solid #ccfbf1;
+    border-left: 5px solid var(--accent);
+    background: var(--accent-light);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .chapter-card:last-child { margin-bottom: 0; }
+  .chapter-card h3 {
+    color: #115e59;
+    font-size: 1.08rem;
+    margin-bottom: 0.5rem;
+  }
+  .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
+  .chapter-card p:last-child { margin-bottom: 0; }
+  .action-highlight {
+    background: #ffffff;
+    border: 1px dashed #0f766e;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    font-size: 0.93rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    text-align: left;
+  }
+  th { background: #f1f5f9; color: #0f172a; }
+  .badge-ch {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.65rem 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .nav-home { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-home:hover { background: #1d4ed8; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+  </div>
+
+  <header>
+    <span class="badge-group">第五組</span>
+    <h1>高峰期校園共乘平台</h1>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
+    <a href="https://youtu.be/n95xZjN8IAQ" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+  </header>
+
+  <section class="section-card">
+    <h2>📌 一、 提案核心內容彙整</h2>
+    <div class="bmc-grid">
+      <div class="bmc-box">
+        <h3>1. 痛點觀察</h3>
+        <p>偏遠或山區校園在惡劣天候與尖峰時段，公車與計程車供不應求、排隊耗時；同時大量自行開車或騎車通勤的學生卻空車行駛，形成資源配置無效率。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>2. 機制與方案發想</h3>
+        <p>建立學生證實名認證的校園即時共乘平台，導入「動態市場出清定價（依天候、人潮即時調價）」與雙向評價，初期先以 LINE 社團接單啟動。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>3. 商業模式與收入來源</h3>
+        <p>採用 LINE 社團叫車與接單，從每筆動態車資中抽取固定比例（10%–15%）作為平台服務費。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>4. 風險管理機制</h3>
+        <p>透過校務系統實名審核與同儕雙向評價機制，降低代理問題與陌生搭乘的安全疑慮。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+
+    <div class="chapter-card">
+      <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
+      <p><strong>【財務理論診斷】</strong>企業理財首重<strong>合規與風險管理（Risk Governance）</strong>。在台灣，私家車收取車資載客涉及《公路法》第 77 條「白牌車非法營業」罰鍰（10 萬至 2,500 萬元）與強制險不理賠風險，這是致命的代理與法規風險！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>財務與營運模式必須調整為<strong>「油資分攤（Cost-Sharing）」或「合法多元化計程車隊校園拼車媒合」</strong>。若為學生間油資分攤，平台只能收取「資訊媒合系統使用費」，且車資上限不得超過油資與折舊成本，否則一旦被檢舉，公司將面臨破產級罰鍰。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
+      <p><strong>【財務理論診斷】</strong>你們初期決定「採用 LINE 社團叫車與接單」，這在財務上是極佳的<strong>實質選擇權（Real Options）與低資本支出策略</strong>——幾乎不需要期初 App 開發費用（第 0 期投入趨近於零），能用最低風險測試校園需求。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>在計算報酬時，請將「動態調價（下雨天車資從 50 元漲到 80 元）」納入敏感度分析，觀察價格彈性如何同時擴大平台抽成基數（從抽 5 元變成抽 12 元）。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
+      <p><strong>【財務理論診斷】</strong>編製損益表時，必須嚴格處理<strong>「季節性與天候波動」</strong>。校園共乘的需求高度集中於開學期間的上下課尖峰與雨天，寒暑假（一年約 16 週）及週末營收幾乎為零。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong><strong>切勿用「下雨天單日營收 × 365 天」來高估年營收！</strong>請依據中央氣象署該校區過去一年的「上課日降雨天數（假設 45 天）」與「一般上課尖峰日（假設 135 天）」分別估算訂單量，得出真實的年度營業現金流。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
+      <p><strong>【財務理論診斷】</strong>根據<strong>金錢時間價值與風險折現</strong>原則，營運高度依賴天氣與法規的專案，其現金流波動度（Beta 值）極高，評估專案價值時應採用較高的折現率（如 15%–20%）。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將早期 LINE 社團賺取的微薄現金流保留為「安全保障基金（幫共乘學生投保意外險或與計程車隊簽約保證金）」，待單一學期穩定成交達 2,000 趟後，再投入資金開發自動化派單系統。</div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">財務驗證項目</th>
+          <th>具體金額假設與計算邏輯示範</th>
+          <th style="width: 22%;">對應教材章節</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>雨天尖峰 vs. 晴天定價</strong></td>
+          <td>晴天共乘 50 元（抽 10% = 5 元）；雨天動態價 80 元（抽 15% = 12 元）</td>
+          <td><span class="badge-ch">Ch.2 動態定價效益</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>年度有效營運天數</strong></td>
+          <td>扣除寒暑假與假日，晴天上課日 135 天 + 雨天上課日 45 天</td>
+          <td><span class="badge-ch">Ch.3 消除季節性高估</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>期初開發資本支出</strong></td>
+          <td>初期用 LINE 社群啟動，期初投入僅 1,500 元宣傳海報費</td>
+          <td><span class="badge-ch">Ch.2 精實低風險啟動</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>法規與保險準備金</strong></td>
+          <td>每筆抽成提撥 20% 作為乘客意外險或合作車隊保證金</td>
+          <td><span class="badge-ch">Ch.1 降低尾部破產風險</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </section>
+
+  <div class="bottom-nav"><a href="team4.html" class="nav-btn">← 上一組（第四組）</a><a href="index.html" class="nav-btn nav-home">🏠 返回總覽主頁</a><a href="team6.html" class="nav-btn">下一組（第六組） →</a></div>
+</div>
+
+</body>
+</html>

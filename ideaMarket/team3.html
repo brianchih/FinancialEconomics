@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三組：校園語言交換平台｜專案深度財務驗證輔導</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  .top-bar {
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .back-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .back-link:hover { text-decoration: underline; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 2.25rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+  }
+  .badge-group {
+    display: inline-block;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+  }
+  header h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+  .section-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+  }
+  .section-card h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 1.1rem;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 0.5rem;
+  }
+  .bmc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 640px) { .bmc-grid { grid-template-columns: 1fr; } }
+  .bmc-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+  .bmc-box h3 {
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+  }
+  .bmc-box p { font-size: 0.94rem; color: #334155; }
+  .chapter-card {
+    border: 1px solid #ccfbf1;
+    border-left: 5px solid var(--accent);
+    background: var(--accent-light);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .chapter-card:last-child { margin-bottom: 0; }
+  .chapter-card h3 {
+    color: #115e59;
+    font-size: 1.08rem;
+    margin-bottom: 0.5rem;
+  }
+  .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
+  .chapter-card p:last-child { margin-bottom: 0; }
+  .action-highlight {
+    background: #ffffff;
+    border: 1px dashed #0f766e;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    font-size: 0.93rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    text-align: left;
+  }
+  th { background: #f1f5f9; color: #0f172a; }
+  .badge-ch {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.65rem 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .nav-home { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-home:hover { background: #1d4ed8; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+  </div>
+
+  <header>
+    <span class="badge-group">第三組</span>
+    <h1>校園語言交換平台</h1>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
+    <a href="https://youtu.be/1Kt-RpmW-UM?si=CLkJTzElqNG2nILu" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+  </header>
+
+  <section class="section-card">
+    <h2>📌 一、 提案核心內容彙整</h2>
+    <div class="bmc-grid">
+      <div class="bmc-box">
+        <h3>1. 痛點觀察</h3>
+        <p>許多大學生想練習外語口說卻缺乏實際交流對象，校外補習班與家教費用高昂，希望善用校園內本國生與外籍生的多元語言資源降低學習成本。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>2. 機制與方案發想</h3>
+        <p>建立中、日、英、韓語言交換配對平台，支援一對一線上聊天或校內面對面交流，並定期舉辦主題式實體語言交流活動。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>3. 商業模式與收入來源</h3>
+        <p>基礎配對免費；進階會員每月 50 元（預估 500 人付費 = 25,000 元/月）；每月舉辦 2 場實體活動（每場 30 人 × 100 元 = 6,000 元/月）。預估月營收 31,000 元、年營收 372,000 元。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>4. 風險管理機制</h3>
+        <p>強制使用學校 .edu 信箱註冊確認學生身分，並設置檢舉、封鎖與雙向評價功能，降低陌生交友騷擾與個資外洩風險。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+
+    <div class="chapter-card">
+      <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
+      <p><strong>【財務理論診斷】</strong>企業財務管理需關注<strong>「利益相關者（Stakeholders）的誘因相容」</strong>。在語言交換中，常出現「外籍生人數遠少於本國生」的供需失衡（外籍生被大量私訊轟炸後退出平台），導致付費會員找不到配對對象而退訂。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>設計差異化誘因：對稀缺語種（如日籍、韓籍、歐美交換生）提供<strong>免費 VIP 資格與實體活動免費入場券</strong>，用補貼供給端的方式維持雙邊市場流動性，進而保護本國付費會員的續訂率。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
+      <p><strong>【財務理論診斷】</strong>透過<strong>金融機構與市場比較思維</strong>，思考為何學生願意付 50 元/月？因為校外語言補習班每小時動輒 500–800 元，50 元具備極高的「消費者剩餘」，定價極具吸引力，但必須證明平台配對效率遠高於免費的 Facebook/Dcard 社團。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>在財務評估中，除了帳面開發費，還必須計入創辦團隊的<strong>機會成本（Opportunity Cost）</strong>——團隊成員每週花 10 小時經營社群與辦活動，若去打工時薪 190 元，每月隱含人力機會成本就高達 7,600 元！</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
+      <p><strong>【財務理論診斷】</strong>你們已經算出了 372,000 元的年營收，非常棒！但根據第 3 章<strong>損益表與營業現金流（Operating Cash Flow）</strong>概念，「營收」必須減去「營業費用（OpEx）」與「直接活動成本」才是利潤。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>實體活動每月收 6,000 元，但兩場活動的場地租借、茶水點心、道具印刷費若花掉 4,500 元，活動淨利其實只有 1,500 元；再加上網站伺服器與金流手續費（約 2,000 元/月），請重新編製「扣除所有直接費用後的淨現金流表」。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
+      <p><strong>【財務理論診斷】</strong>應用第 4 章的<strong>年金現值公式（Present Value of an Annuity）</strong>來評估訂閱制！每月 50 元的會員費並非「永續年金（Perpetuity）」，因為學生一旦配對成功找到固定語伴，就會取消訂閱。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>假設每位付費學生平均只訂閱 <strong>4 個月</strong>就配對成功退訂（月流失率 25%），則單一付費客戶的終身現值（LTV）約為 $50 \times 4 = 200$ 元。這意味著要維持 500 名在線付費會員，你們每月必須新招 125 名付費生！請在簡報中說明如何低成本持續獲客。</div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">財務驗證項目</th>
+          <th>具體金額假設與計算邏輯示範</th>
+          <th style="width: 22%;">對應教材章節</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>月營收結構（已估算）</strong></td>
+          <td>VIP 會員 25,000 元 + 實體活動 6,000 元 = 31,000 元/月</td>
+          <td><span class="badge-ch">Ch.3 損益表營收項目</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>每月直接營業費用</strong></td>
+          <td>活動茶水場地 4,500 元 + 伺服器/金流 2,000 元 = 6,500 元</td>
+          <td><span class="badge-ch">Ch.3 營業現金流出</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>團隊時間機會成本</strong></td>
+          <td>兩人每月投入 40 小時 × 190 元 = 7,600 元（隱含成本）</td>
+          <td><span class="badge-ch">Ch.2 機會成本概念</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>單一會員年金現值(LTV)</strong></td>
+          <td>月費 50 元 × 平均留存 4 個月（折現後）≈ 196 元</td>
+          <td><span class="badge-ch">Ch.4 年金現值公式</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </section>
+
+  <div class="bottom-nav"><a href="team2.html" class="nav-btn">← 上一組（第二組）</a><a href="index.html" class="nav-btn nav-home">🏠 返回總覽主頁</a><a href="team4.html" class="nav-btn">下一組（第四組） →</a></div>
+</div>
+
+</body>
+</html>

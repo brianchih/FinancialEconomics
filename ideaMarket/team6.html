@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第六組：校園團購餐點外送湊免運社群平台｜專案深度財務驗證輔導</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  .top-bar {
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .back-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .back-link:hover { text-decoration: underline; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 2.25rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+  }
+  .badge-group {
+    display: inline-block;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+  }
+  header h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+  .section-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+  }
+  .section-card h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 1.1rem;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 0.5rem;
+  }
+  .bmc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 640px) { .bmc-grid { grid-template-columns: 1fr; } }
+  .bmc-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+  .bmc-box h3 {
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+  }
+  .bmc-box p { font-size: 0.94rem; color: #334155; }
+  .chapter-card {
+    border: 1px solid #ccfbf1;
+    border-left: 5px solid var(--accent);
+    background: var(--accent-light);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .chapter-card:last-child { margin-bottom: 0; }
+  .chapter-card h3 {
+    color: #115e59;
+    font-size: 1.08rem;
+    margin-bottom: 0.5rem;
+  }
+  .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
+  .chapter-card p:last-child { margin-bottom: 0; }
+  .action-highlight {
+    background: #ffffff;
+    border: 1px dashed #0f766e;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    font-size: 0.93rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    text-align: left;
+  }
+  th { background: #f1f5f9; color: #0f172a; }
+  .badge-ch {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.65rem 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .nav-home { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-home:hover { background: #1d4ed8; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+  </div>
+
+  <header>
+    <span class="badge-group">第六組</span>
+    <h1>校園團購餐點外送湊免運社群平台</h1>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
+    <span style="display:inline-block; background:rgba(255,255,255,0.15); color:#cbd5e1; padding:0.5rem 1rem; border-radius:8px; font-size:0.9rem; margin-top:0.75rem;">本組尚未附上簡報影片連結</span>
+  </header>
+
+  <section class="section-card">
+    <h2>📌 一、 提案核心內容彙整</h2>
+    <div class="bmc-grid">
+      <div class="bmc-box">
+        <h3>1. 痛點觀察</h3>
+        <p>學生與教職員訂單獨外送時，常面臨單價高、外送費昂貴，以及個人難以達到店家免運門檻的痛點。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>2. 機制與方案發想</h3>
+        <p>整合校園美食與即時社群，提供：(1) 依系館或宿舍定位智慧湊單；(2) 自動計算團購折扣與免運並支援線上分帳；(3) 校園餐點評價社群。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>3. 商業模式與收入來源</h3>
+        <p>(1) 店家合作與廣告：為店家帶來穩定大宗訂單，收取廣告推播與行銷費；(2) 交易抽成：每筆湊單成功交易抽取微量平台服務費。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>4. 風險管理機制</h3>
+        <p>引進「校園外送大使」優化最後一哩路配送，並建立餐點延誤與退款機制以降低消費糾紛。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+
+    <div class="chapter-card">
+      <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
+      <p><strong>【財務理論診斷】</strong>企業財務管理需平衡<strong>多方利益相關者（學生、餐廳、外送大使）的現金分配</strong>。若平台抽取「微量服務費」同時又要支付「校園外送大使」工讀費，極易出現代理激勵不足（沒人想當外送大使）或平台倒貼的窘境。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>將「外送大使配送費」直接內含於分攤運費中（例如 10 人湊單，每人付 10 元校園配送費 = 100 元全歸外送大使），平台不經手補貼人力，專注賺取店家大宗訂單的「行銷推廣費」。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
+      <p><strong>【財務理論診斷】</strong>觀察外送產業的<strong>市場競爭與報酬率</strong>：Uber Eats 與 foodpanda 已經教育了市場，但它們在大學校園面臨「外送員無法進校門、校門口取餐塞車」的最後一哩痛點，這正是你們的利基（Niche）護城河。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>利用這個差異化優勢，向校外高毛利店家（如手搖飲、早午餐、健康餐盒）談「團購專屬 85 折＋平台抽成 8%」，因為一次送 20 份到同一個系館，店家的邊際配送成本大幅下降，更願意讓利。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
+      <p><strong>【財務理論診斷】</strong>透過<strong>損益表單位經濟（Unit Economics）</strong>檢驗「微量平台服務費」：便當客單價約 110 元，若抽成 5% 僅賺 5.5 元，但刷卡或 LINE Pay 金流手續費就要 2.5%（2.75 元），扣除後每份便當淨利不到 3 元！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>在財務試算表中，必須明確計算「每筆團購（假設平均 8 份餐點）的淨利」：8 份 × 3 元 = 24 元。因此，單靠抽成很難養活團隊，財務模型必須以<strong>「合作店家月費（如每月 1,500 元首頁推播）」</strong>作為主力收入。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
+      <p><strong>【財務理論診斷】</strong>應用第 4 章的<strong>營運資金週轉（Working Capital Timing）與金錢時間價值</strong>概念：團購涉及「先向學生收款、再向店家付款」的資金流。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>若能與合作餐廳簽訂「月結貨款（每月 5 號結算上月團購總額）」，而學生端採「下單即時線上付款」，平台帳上就會產生一筆<strong>正向的營運資金浮存金（Cash Float）</strong>，這能讓你們在零負債的情況下擁有充裕的短期現金流！</div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">財務驗證項目</th>
+          <th>具體金額假設與計算邏輯示範</th>
+          <th style="width: 22%;">對應教材章節</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>單筆團購（8份）邊際貢獻</strong></td>
+          <td>客單 110 元 × 8 份 = 880 元；抽成 5%（44元）- 金流費（22元）= 淨賺 22 元</td>
+          <td><span class="badge-ch">Ch.3 損益表精算</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>外送大使激勵設計</strong></td>
+          <td>每份收 8 元校園送上樓費 × 8 份 = 64 元全額歸外送大使（平台零補貼）</td>
+          <td><span class="badge-ch">Ch.1 誘因相容設計</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>合作店家行銷月費</strong></td>
+          <td>20 家周邊餐飲店 × 每月 1,500 元置頂推播 = 30,000 元/月</td>
+          <td><span class="badge-ch">Ch.3 穩定營業收入</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>營運資金週轉優勢</strong></td>
+          <td>學生即時付款 vs. 店家月結貨款 → 產生正向現金浮存金</td>
+          <td><span class="badge-ch">Ch.4 現金流時間差</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </section>
+
+  <div class="bottom-nav"><a href="team5.html" class="nav-btn">← 上一組（第五組）</a><a href="index.html" class="nav-btn nav-home">🏠 返回總覽主頁</a><a href="team7.html" class="nav-btn">下一組（第七組） →</a></div>
+</div>
+
+</body>
+</html>

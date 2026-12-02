@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第十三組：校園惜食即期餐點媒合平台｜專案深度財務驗證輔導</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  .top-bar {
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .back-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .back-link:hover { text-decoration: underline; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 2.25rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+  }
+  .badge-group {
+    display: inline-block;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+  }
+  header h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+  .section-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+  }
+  .section-card h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 1.1rem;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 0.5rem;
+  }
+  .bmc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 640px) { .bmc-grid { grid-template-columns: 1fr; } }
+  .bmc-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+  .bmc-box h3 {
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+  }
+  .bmc-box p { font-size: 0.94rem; color: #334155; }
+  .chapter-card {
+    border: 1px solid #ccfbf1;
+    border-left: 5px solid var(--accent);
+    background: var(--accent-light);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .chapter-card:last-child { margin-bottom: 0; }
+  .chapter-card h3 {
+    color: #115e59;
+    font-size: 1.08rem;
+    margin-bottom: 0.5rem;
+  }
+  .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
+  .chapter-card p:last-child { margin-bottom: 0; }
+  .action-highlight {
+    background: #ffffff;
+    border: 1px dashed #0f766e;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    font-size: 0.93rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    text-align: left;
+  }
+  th { background: #f1f5f9; color: #0f172a; }
+  .badge-ch {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.65rem 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .nav-home { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-home:hover { background: #1d4ed8; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+  </div>
+
+  <header>
+    <span class="badge-group">第十三組</span>
+    <h1>校園惜食即期餐點媒合平台</h1>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
+    <a href="https://youtu.be/dxm7LSZXw9A" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+  </header>
+
+  <section class="section-card">
+    <h2>📌 一、 提案核心內容彙整</h2>
+    <div class="bmc-grid">
+      <div class="bmc-box">
+        <h3>1. 痛點觀察</h3>
+        <p>大學生希望以較低價格購買餐點控制開銷；校園周邊餐飲店、便當店及麵包店打烊前常有未售出即期餐點，缺乏即時曝光管道而造成食物浪費。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>2. 機制與方案發想</h3>
+        <p>與校園周邊店家合作上架當日未售出折扣餐點，學生線上預訂付款後於指定時段到店自取，同時滿足省錢與環保減碳。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>3. 商業模式與收入來源</h3>
+        <p>每筆成功交易抽取 5%–10% 服務費；提供店家付費曝光及首頁推薦服務；先從單一校園商圈試營運再逐步擴張。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>4. 風險管理機制</h3>
+        <p>建立合作店家審核制度，強制標示製作時間、保存方式與取餐期限確保食安；設置退款與客訴機制，初期單點試營運降低風險。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+
+    <div class="chapter-card">
+      <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
+      <p><strong>【財務理論診斷】</strong>惜食平台最大的危機是<strong>「道德危險與食安代理風險」</strong>：店家可能為了出清庫存，把「昨天沒賣完、已經變質」的食物當作「當日即期品」上架，一旦學生吃壞肚子，平台商譽將瞬間毀滅。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>雖然你們是輕資產媒合平台，但初期「人工實地訪店審核衛生環境」與「嚴格罰則（食安客訴一次即永久下架並沒收保證金）」是不可或缺的治理成本，必須編入初期營運預算。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
+      <p><strong>【財務理論診斷】</strong>你們提出「初期先從單一校園周邊開始試營運」，這完全符合第 2 章<strong>「分階段資本預算與風險控管」</strong>精神！先在一個校門口驗證「店家願意上架、學生願意搶購」，再複製到下一所大學，避免一次燒光所有資金。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>建議將期初開發降到最低（先用 LINE 官方帳號圖文選單＋每日 16:30 推播即期盲盒清單），在零 App 開發費的情況下測試真實轉換率。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
+      <p><strong>【財務理論診斷】</strong>嚴格檢視<strong>損益表上的「低客單價陷阱」</strong>！即期便當或麵包打 5–6 折後，客單價通常只有 <strong>60–80 元</strong>。若抽成 5%–10%，每筆交易平台只能賺到 <strong>3 元到 8 元</strong>！</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>注意：如果使用一般信用卡或行動支付，單筆金流手續費約 2%–2.5%（約 2 元），這代表每賣一份惜食便當，平台淨賺不到 <strong>4 元</strong>！因此財務模型中，抽成比例建議提高至 12%–15%（對店家而言原本就要丟掉的廚餘，能回收 85% 現金依然非常划算），並搭配店家月費。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
+      <p><strong>【財務理論診斷】</strong>應用第 4 章的<strong>高頻復購現金流概念</strong>：雖然單筆利潤薄（約 6–8 元），但「吃飯」是每天都會發生的剛性需求，只要學生養成每天下午 5 點打開平台搶晚餐的習慣，高頻交易累積的現金流非常可觀。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>試算規模效應：若單一校園簽約 25 家餐飲/麵包店，每家每天平均賣出 6 份即期餐（共 150 份/天），每份淨賺 7 元，一個月（22 個上課日）可產生 $150 \times 7 \times 22 = 23,100$ 元淨現金流，再加上 10 家店家首頁推薦月費（1,000 元/月），單一校區月淨現金流可達 33,100 元。</div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">財務驗證項目</th>
+          <th>具體金額假設與計算邏輯示範</th>
+          <th style="width: 22%;">對應教材章節</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>低客單價抽成調整建議</strong></td>
+          <td>即期餐客單 70 元，建議抽成 15%（10.5 元）- 金流費（2 元）= 淨賺 8.5 元</td>
+          <td><span class="badge-ch">Ch.3 避免低單價虧損</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>單一校區日均交易規模</strong></td>
+          <td>25 家店 × 日均 6 份 = 150 份/天 × 22 個上課日 = 3,300 份/月</td>
+          <td><span class="badge-ch">Ch.4 高頻剛需流量</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>店家付費推薦收入</strong></td>
+          <td>10 家熱門麵包/便當店 × 1,000 元/月首頁黃金版位 = 10,000 元/月</td>
+          <td><span class="badge-ch">Ch.3 提升單區獲利</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>單一校區月淨現金流</strong></td>
+          <td>交易佣金淨收 28,050 元 + 廣告 10,000 元 - 訪店審核費 5,000 元 = 33,050 元</td>
+          <td><span class="badge-ch">Ch.4 單點獲利模型</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </section>
+
+  <div class="bottom-nav"><a href="team12.html" class="nav-btn">← 上一組（第十二組）</a><a href="index.html" class="nav-btn nav-home">🏠 返回總覽主頁</a><a href="outfit-ai.html" class="nav-btn">下一組（專案組別） →</a></div>
+</div>
+
+</body>
+</html>

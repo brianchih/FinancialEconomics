@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第九組：智慧二手精品循環平台｜專案深度財務驗證輔導</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  .top-bar {
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .back-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .back-link:hover { text-decoration: underline; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 2.25rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+  }
+  .badge-group {
+    display: inline-block;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+  }
+  header h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+  .section-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+  }
+  .section-card h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 1.1rem;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 0.5rem;
+  }
+  .bmc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 640px) { .bmc-grid { grid-template-columns: 1fr; } }
+  .bmc-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+  .bmc-box h3 {
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+  }
+  .bmc-box p { font-size: 0.94rem; color: #334155; }
+  .chapter-card {
+    border: 1px solid #ccfbf1;
+    border-left: 5px solid var(--accent);
+    background: var(--accent-light);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .chapter-card:last-child { margin-bottom: 0; }
+  .chapter-card h3 {
+    color: #115e59;
+    font-size: 1.08rem;
+    margin-bottom: 0.5rem;
+  }
+  .chapter-card p { font-size: 0.95rem; color: #1e293b; margin-bottom: 0.5rem; }
+  .chapter-card p:last-child { margin-bottom: 0; }
+  .action-highlight {
+    background: #ffffff;
+    border: 1px dashed #0f766e;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    font-size: 0.93rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    text-align: left;
+  }
+  th { background: #f1f5f9; color: #0f172a; }
+  .badge-ch {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.65rem 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .nav-home { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-home:hover { background: #1d4ed8; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← 返回所有組別總覽卡片 (index.html)</a>
+    <span style="font-size: 0.85rem; color: var(--muted);">Brealey, Myers, & Marcus (9e) Ch.1–4 財務輔導專頁</span>
+  </div>
+
+  <header>
+    <span class="badge-group">第九組</span>
+    <h1>智慧二手精品循環平台</h1>
+    <p style="color: #cbd5e1; font-size: 0.98rem;">專案原始提案架構與公司理財實務驗證建議</p>
+    <a href="https://youtu.be/PoFEDPmZFNU?si=WA56L1gwJVE5yy4Y" target="_blank" style="display:inline-block; background:#dc2626; color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; margin-top:0.75rem;">▶ 前往觀看 YouTube 簡報影片</a>
+  </header>
+
+  <section class="section-card">
+    <h2>📌 一、 提案核心內容彙整</h2>
+    <div class="bmc-grid">
+      <div class="bmc-box">
+        <h3>1. 痛點觀察</h3>
+        <p>消費者面對高單價奢侈品面臨資金壓力、次級市場流動性不明與怕買到仿冒品；持有人缺乏安全變現管道；傳統精品買賣存貨成本與跌價風險極高。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>2. 機制與方案發想</h3>
+        <p>建立智慧二手精品循環平台，運用大數據動態資產定價模型預估流動性與殘值，提供真偽鑑定、輕資產寄售與高階包款訂閱制租賃服務。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>3. 商業模式與收入來源</h3>
+        <p>(1) 寄售抽成：輕資產寄售賺取交易佣金；(2) 鑑定服務費：專業鑑定與防偽收費；(3) 高端訂閱租賃：高階包款月租金收入（具景氣抗循環特性）。</p>
+      </div>
+      <div class="bmc-box">
+        <h3>4. 風險管理機制</h3>
+        <p>採用輕資產寄售模式降低營運槓桿與存貨跌價風險；引進第三方鑑價與防偽保險轉嫁偽劣品風險。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧭 二、 財務驗證深度指導（結合 Brealey, Myers, & Marcus 9e 第 1–4 章）</h2>
+    <p style="font-size: 0.93rem; color: #475569; margin-bottom: 1.25rem;">以下針對貴組的商業模式，逐章套用公司理財核心工具，協助你們將抽象概念轉化為可驗證的財務數字：</p>
+
+    <div class="chapter-card">
+      <h3>Chapter 1：公司目標與治理（Goals and Governance of the Firm）</h3>
+      <p><strong>【財務理論診斷】</strong>你們已經具備極佳的公司理財意識！明確點出用「輕資產寄售」降低<strong>營運槓桿（Operating Leverage）</strong>，並用「第三方鑑定＋防偽保險」解決二手精品市場最嚴重的<strong>檸檬市場（Lemon Market）與資訊不對稱問題</strong>。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>在代理機制設計上，建議對高單價包款（如愛馬仕、香奈兒）收取「不可退還的基礎鑑定費（如 1,500 元）」，過濾掉抱持僥倖心態寄送假貨的賣家，保護平台鑑定師的時間資源。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 2：金融市場與機構（Financial Markets and Institutions）</h3>
+      <p><strong>【財務理論診斷】</strong>分析<strong>金融資產定價與景氣循環（Systematic Risk）</strong>：你們提到「景氣低迷時消費者轉向二手精品與租賃，具備抗循環特性（低 Beta 值）」，這在財務理論上非常成立！低 Beta 資產意味著較低的資金折現率，能提升公司整體估值。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>但要注意「預付保證金」與「高階包款租賃」的資金來源：若平台自己買包來出租，需要龐大的期初資本；建議採<strong>「包主分潤寄租模式（C2B2C）」</strong>——由貴婦名媛把閒置名牌包寄放在平台出租，租金與平台五五分帳，讓平台維持 100% 輕資產！</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 3：會計與財務（Accounting and Finance）</h3>
+      <p><strong>【財務理論診斷】</strong>編製損益表時，必須將<strong>「寄售業務」</strong>與<strong>「租賃業務」</strong>拆成兩個獨立部門核算：寄售的營收是「佣金（例如 10 萬元包款抽 15% = 15,000 元）」，而非 10 萬元的商品總額（GMV）。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>此外，每筆交易的「第三方鑑價費＋防偽保險費＋物流保價費」是直接變動成本（假設合計 3,500 元），扣除後單筆淨毛利為 11,500 元。請在簡報中清楚區分 GMV（成交總額）與 Net Revenue（平台淨營收）。</div>
+    </div>
+
+    <div class="chapter-card">
+      <h3>Chapter 4：金錢的時間價值（The Time Value of Money）</h3>
+      <p><strong>【財務理論診斷】</strong>運用第 4 章的<strong>現金流時間價值與折舊折現</strong>計算租賃部門價值：若平台自購一只 120,000 元的經典包款（第 0 期負現金流），每月租金 6,000 元，出租 24 個月後以殘值 60,000 元二手賣出。</p>
+      <div class="action-highlight"><strong>🛠️ 貴組具體執行建議：</strong>請用折現率 $r = 12\%$（月折現率 $1\%$）計算：(1) 24 個月租金年金現值（扣除每月 1,000 元清潔保養費，淨月收 5,000 元 → $PV = 106,217$ 元）加上 (2) 第 24 個月賣出殘值 60,000 元的複利現值（$60,000 / 1.01^{24} = 47,254$ 元），總現值 153,471 元 &gt; 期初成本 120,000 元（<strong>NPV = +33,471 元</strong>）！</div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2>🧮 三、 貴組專屬「金額概念與現金流試算」參考範本</h2>
+    <p style="font-size: 0.93rem; color: #475569;">若貴組對實際營運金額感到模糊，建議直接參考下表的假設參數，在 Excel 中建立你們的財務預測模型（可依實際訪談結果微調數字）：</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">財務驗證項目</th>
+          <th>具體金額假設與計算邏輯示範</th>
+          <th style="width: 22%;">對應教材章節</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>寄售業務單筆單位經濟</strong></td>
+          <td>10 萬元包款抽成 15%（15,000 元）- 鑑定保險物流（3,500 元）= 淨賺 11,500 元</td>
+          <td><span class="badge-ch">Ch.3 GMV 與淨營收區隔</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>自購租賃包期初投資</strong></td>
+          <td>採購一只經典名牌包 120,000 元（建議優先採包主寄租降槓桿）</td>
+          <td><span class="badge-ch">Ch.2 資本支出與槓桿</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>租賃現金流＋殘值折現</strong></td>
+          <td>24 期淨租金 PV（10.6 萬）+ 期末殘值 6 萬折現（4.7 萬）= 15.3 萬</td>
+          <td><span class="badge-ch">Ch.4 複利與年金現值</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>單包租賃 2 年 NPV</strong></td>
+          <td>153,471 元 - 120,000 元 = +33,471 元（年化報酬率極佳）</td>
+          <td><span class="badge-ch">Ch.4 投資決策驗證</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </section>
+
+  <div class="bottom-nav"><a href="team8.html" class="nav-btn">← 上一組（第八組）</a><a href="index.html" class="nav-btn nav-home">🏠 返回總覽主頁</a><a href="team10.html" class="nav-btn">下一組（第十組） →</a></div>
+</div>
+
+</body>
+</html>

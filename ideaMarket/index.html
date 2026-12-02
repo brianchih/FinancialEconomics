@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>創新創業專案總覽與公司理財實戰驗證（Brealey, Myers, Marcus 9e Ch.1–4）</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-dark: #0f172a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 1220px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18);
+  }
+  header h1 { font-size: 1.9rem; margin-bottom: 0.6rem; }
+  header p { color: #cbd5e1; font-size: 1rem; max-width: 900px; }
+  .framework-section {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04);
+  }
+  .framework-section h2 {
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 0.5rem;
+  }
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .chapter-box {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+  }
+  .chapter-box h3 { font-size: 1rem; color: var(--primary); margin-bottom: 0.35rem; }
+  .chapter-box p { font-size: 0.88rem; color: #334155; }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
+  }
+  .filter-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 1.5rem;
+  }
+  @media (max-width: 480px) { .cards-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(30, 58, 138, 0.12);
+    border-color: #93c5fd;
+  }
+  .card-top {
+    padding: 1.35rem 1.5rem 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .group-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 0.4rem;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
+  }
+  .card-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .card-title a:hover { color: var(--primary); text-decoration: underline; }
+  .video-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .v-yt { background: #fee2e2; color: #b91c1c; }
+  .v-gd { background: #dbeafe; color: #1d4ed8; }
+  .v-no { background: #f1f5f9; color: #64748b; }
+  .card-body {
+    padding: 1.25rem 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .summary-row { font-size: 0.9rem; color: #334155; }
+  .summary-row strong { color: #0f172a; }
+  .finance-preview {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 0.75rem 0.95rem;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    color: #115e59;
+    margin-top: auto;
+  }
+  .card-footer {
+    padding: 1rem 1.5rem;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .enter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .enter-btn:hover { background: #1d4ed8; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>創新創業專案總覽與財務驗證實戰指南</h1>
+    <p>結合 <strong>Brealey, Myers, & Marcus《Fundamentals of Corporate Finance》9e 第 1 至 4 章</strong>架構，點擊任一組別卡片即可進入該組專屬深度輔導主頁（包含完整商業拆解、4 大章節財務驗證建議、具體金額試算範本與檢核清單）。</p>
+  </header>
+
+  <section class="framework-section">
+    <h2>📚 教科書理論對照：Brealey, Myers, & Marcus (9e) Ch.1–4 財務驗證地圖</h2>
+    <p style="font-size: 0.92rem; color: #475569;">為了協助大家把模糊的「點子」變成可運營的「財務數字」，我們嚴格依據本課程教材前四章建立以下檢核標準：</p>
+    <div class="chapter-grid">
+      <div class="chapter-box">
+        <h3>Ch.1 公司目標與治理 (Goals & Governance)</h3>
+        <p>企業目標是最大化價值，但雙邊平台充滿<strong>資訊不對稱、逆選擇與道德危險</strong>（例如買賣雙方私下交易逃單、假貨、品質糾紛）。必須設計治理與誘因機制降低代理成本。</p>
+      </div>
+      <div class="chapter-box">
+        <h3>Ch.2 金融市場與機構 (Financial Markets)</h3>
+        <p>理解資金來源、<strong>機會成本（Opportunity Cost）</strong>與<strong>風險報酬權衡</strong>。高風險或灰色地帶專案將面臨極高資金成本；善用輕資產與精實啟動可大幅降低期初沉沒成本。</p>
+      </div>
+      <div class="chapter-box">
+        <h3>Ch.3 會計與財務 (Accounting and Finance)</h3>
+        <p>看懂<strong>損益表、資產負債表與現金流量表</strong>的差異！嚴格區分「總交易額 (GMV) vs. 平台淨營收」、「代收押金/貨款（負債）vs. 自有現金」、「會計折舊 vs. 實際現金流出」。</p>
+      </div>
+      <div class="chapter-box">
+        <h3>Ch.4 金錢的時間價值 (Time Value of Money)</h3>
+        <p>運用<strong>複利現值 (PV)、年金現值 (Annuity PV) 與淨現值 (NPV)</strong> 驗證商業模式！無論是買硬體設備（第 0 期負現金流）或評估月費訂閱客戶的終身價值（LTV），都必須折現計算。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="filter-bar">
+    <span style="font-weight: 600; font-size: 0.9rem; color: #475569;">篩選組別：</span>
+    <button class="filter-btn active" onclick="filterCards('all', this)">全部專案 (13組)</button>
+    <button class="filter-btn" onclick="filterCards('has-video', this)">附簡報影片 (10組)</button>
+    <button class="filter-btn" onclick="filterCards('campus', this)">校園生活與任務 (6組)</button>
+    <button class="filter-btn" onclick="filterCards('asset', this)">資產租賃與二手循環 (4組)</button>
+    <button class="filter-btn" onclick="filterCards('service', this)">專業服務與生活照顧 (3組)</button>
+  </div>
+
+  <div class="cards-grid" id="cardsGrid">
+
+    <article class="card" data-video="yes" data-cat="asset">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第一組</span>
+          <h3 class="card-title"><a href="team1.html">學生共享家電租借平台</a></h3>
+        </div>
+        <a href="https://youtu.be/itCrLHe25go?si=ExLPsHXa9hRkYLI9" target="_blank" class="video-tag v-yt">▶ YouTube 簡報</a>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>租屋學生常遇到熨斗、氣炸鍋、吸塵器等低頻家電「一學期只用一兩次，買了浪費，學期末搬家帶不走、捨不得丟，最後只能...</div>
+        <div class="summary-row"><strong>營收模式：</strong>兩大收入來源：(1) 交易抽成：每筆成功租借收取少量平台服務費；(2) 店家合作：與學校周邊的保潔、搬家業者合作，提...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>單筆平均租金 / 租期（Ch.4 現金流預估基準）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team1.html" class="enter-btn">進入 第一組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="no" data-cat="campus">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第二組</span>
+          <h3 class="card-title"><a href="team2.html">校園代點名平台（含合法學習服務轉型）</a></h3>
+        </div>
+        <span class="video-tag v-no">尚無影片</span>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>部分學生因打工、交通突發狀況或臨時有事無法親自到課，希望找到人協助處理課堂需求；同時校園內有空堂的學生願意提供...</div>
+        <div class="summary-row"><strong>營收模式：</strong>初期免費導流；累積用戶後開啟兩大收入：(1) 交易抽成：每筆抽取 10%（如 200 元抽 20 元）；(2) 廣告...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>建議定價與抽成調整（Ch.3 確保單筆毛利為正）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team2.html" class="enter-btn">進入 第二組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="yes" data-cat="campus">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第三組</span>
+          <h3 class="card-title"><a href="team3.html">校園語言交換平台</a></h3>
+        </div>
+        <a href="https://youtu.be/1Kt-RpmW-UM?si=CLkJTzElqNG2nILu" target="_blank" class="video-tag v-yt">▶ YouTube 簡報</a>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>許多大學生想練習外語口說卻缺乏實際交流對象，校外補習班與家教費用高昂，希望善用校園內本國生與外籍生的多元語言資...</div>
+        <div class="summary-row"><strong>營收模式：</strong>基礎配對免費；進階會員每月 50 元（預估 500 人付費 = 25,000 元/月）；每月舉辦 2 場實體活動（每...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>月營收結構（已估算）（Ch.3 損益表營收項目）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team3.html" class="enter-btn">進入 第三組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="no" data-cat="service">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第四組</span>
+          <h3 class="card-title"><a href="team4.html">美髮設計師撮合平台</a></h3>
+        </div>
+        <span class="video-tag v-no">尚無影片</span>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>美髮屬於經驗財與信任財，消費者事前難以預判成果與價格（到店後常遭追加費用，形成逆選擇）；同時獨立設計師與新人缺...</div>
+        <div class="summary-row"><strong>營收模式：</strong>初期補貼設計師解決雙邊市場冷啟動；核心收入為「預約訂金抽成」與「設計師端 SaaS 客戶管理工具月費」，降低高頻回頭...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>期初冷啟動補貼(第0期)（Ch.2 期初投資支出）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team4.html" class="enter-btn">進入 第四組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="yes" data-cat="campus">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第五組</span>
+          <h3 class="card-title"><a href="team5.html">高峰期校園共乘平台</a></h3>
+        </div>
+        <a href="https://youtu.be/n95xZjN8IAQ" target="_blank" class="video-tag v-yt">▶ YouTube 簡報</a>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>偏遠或山區校園在惡劣天候與尖峰時段，公車與計程車供不應求、排隊耗時；同時大量自行開車或騎車通勤的學生卻空車行駛...</div>
+        <div class="summary-row"><strong>營收模式：</strong>採用 LINE 社團叫車與接單，從每筆動態車資中抽取固定比例（10%–15%）作為平台服務費。...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>雨天尖峰 vs. 晴天定價（Ch.2 動態定價效益）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team5.html" class="enter-btn">進入 第五組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="no" data-cat="campus">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第六組</span>
+          <h3 class="card-title"><a href="team6.html">校園團購餐點外送湊免運社群平台</a></h3>
+        </div>
+        <span class="video-tag v-no">尚無影片</span>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>學生與教職員訂單獨外送時，常面臨單價高、外送費昂貴，以及個人難以達到店家免運門檻的痛點。...</div>
+        <div class="summary-row"><strong>營收模式：</strong>(1) 店家合作與廣告：為店家帶來穩定大宗訂單，收取廣告推播與行銷費；(2) 交易抽成：每筆湊單成功交易抽取微量平台...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>單筆團購（8份）邊際貢獻（Ch.3 損益表精算）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team6.html" class="enter-btn">進入 第六組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="yes" data-cat="asset">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第七組</span>
+          <h3 class="card-title"><a href="team7.html">校園便利寄物站</a></h3>
+        </div>
+        <a href="https://drive.google.com/file/d/1rcLLvd1ZO51ui2HEDzwbDJcR6TkMNhjQ/view?usp=drivesdk" target="_blank" class="video-tag v-gd">▶ 雲端簡報</a>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>大學生經常面臨行李、背包及個人物品不方便攜帶的問題，尤其在宿舍搬遷、外出活動或寒暑假期間，缺乏便利且彈性的寄物...</div>
+        <div class="summary-row"><strong>營收模式：</strong>依物品大小及寄放時間收費（計時、計日及包月方案），透過長期租用優惠吸引固定客群，並與學校及周邊商家合作設點分潤。...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>期初硬體投資 (第 0 期)（Ch.2 資本支出 (CapEx)）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team7.html" class="enter-btn">進入 第七組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="yes" data-cat="service">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第八組</span>
+          <h3 class="card-title"><a href="team8.html">樂齡智慧生活服務平台</a></h3>
+        </div>
+        <a href="https://youtu.be/BM8cgBfNGKA?si=tmQAjFbbfsekv1gd" target="_blank" class="video-tag v-yt">▶ YouTube 簡報</a>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>高齡與獨居長者不熟悉手機掛號、查詢交通或網路購物，外出採買不便且缺乏即時協助；上班族子女則擔心長輩獨居安全與數...</div>
+        <div class="summary-row"><strong>營收模式：</strong>鎖定 65 歲以上長者及其子女：基礎功能免費、進階服務月費訂閱、合作商家收取合作費，單次代辦與配送則依服務內容計費。...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>單次到府服務直接成本（Ch.3 人力成本精算）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team8.html" class="enter-btn">進入 第八組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="yes" data-cat="asset">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第九組</span>
+          <h3 class="card-title"><a href="team9.html">智慧二手精品循環平台</a></h3>
+        </div>
+        <a href="https://youtu.be/PoFEDPmZFNU?si=WA56L1gwJVE5yy4Y" target="_blank" class="video-tag v-yt">▶ YouTube 簡報</a>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>消費者面對高單價奢侈品面臨資金壓力、次級市場流動性不明與怕買到仿冒品；持有人缺乏安全變現管道；傳統精品買賣存貨...</div>
+        <div class="summary-row"><strong>營收模式：</strong>(1) 寄售抽成：輕資產寄售賺取交易佣金；(2) 鑑定服務費：專業鑑定與防偽收費；(3) 高端訂閱租賃：高階包款月租...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>寄售業務單筆單位經濟（Ch.3 GMV 與淨營收區隔）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team9.html" class="enter-btn">進入 第九組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="yes" data-cat="campus">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第十組</span>
+          <h3 class="card-title"><a href="team10.html">大學生課業與生活任務外包平台</a></h3>
+        </div>
+        <a href="https://youtu.be/d0gGOEGNv4A?si=egNhy0mR_F78QRb-" target="_blank" class="video-tag v-yt">▶ YouTube 簡報</a>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>大學生需兼顧課業、打工、社團與娛樂，常因時間不足無法完成雜務；另一群學生有空閒時間與技能卻缺乏賺取外快管道，形...</div>
+        <div class="summary-row"><strong>營收模式：</strong>每筆成功交易抽取 15%–20% 服務費；依緊急程度加收費用（24h 內 +30%、6h 內 +50%）；另推出 V...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>一般單 vs. 急件單抽成（Ch.2 差別定價拉高客單）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team10.html" class="enter-btn">進入 第十組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="yes" data-cat="asset">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第十一組</span>
+          <h3 class="card-title"><a href="team11.html">大學生二手書買賣交易平台</a></h3>
+        </div>
+        <a href="https://youtu.be/uDd6hjw5FUo" target="_blank" class="video-tag v-yt">▶ YouTube 簡報</a>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>大學原文教科書新書昂貴增加學生經濟負擔；學期結束後大量九成新課本卻因缺乏適合管道出售而閒置浪費。...</div>
+        <div class="summary-row"><strong>營收模式：</strong>每筆成功交易抽取 5%–10% 服務費；提供賣家付費置頂及廣告曝光服務；與校園周邊書局合作增加收入。...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>單本二手書邊際貢獻（Ch.3 損益表精算）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team11.html" class="enter-btn">進入 第十一組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="yes" data-cat="service">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第十二組</span>
+          <h3 class="card-title"><a href="team12.html">寵物臨時照顧媒合平台</a></h3>
+        </div>
+        <a href="https://youtu.be/GdWi6mHe2Do?si=Y4998QOhGk0hosnk" target="_blank" class="video-tag v-yt">▶ YouTube 簡報</a>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>飼主加班、出差或旅遊時無人照料毛孩；傳統寵物旅館不僅收費高昂，也可能讓寵物因陌生環境產生焦慮與緊迫。...</div>
+        <div class="summary-row"><strong>營收模式：</strong>每筆訂單抽成 15%＋保母每月 199 元進階會員費＋付費優先曝光＋寵物品牌合作廣告，建立多元收入來源。...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>單筆訂單單位經濟（Ch.3 扣除保險後淨利）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team12.html" class="enter-btn">進入 第十二組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="yes" data-cat="campus">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">第十三組</span>
+          <h3 class="card-title"><a href="team13.html">校園惜食即期餐點媒合平台</a></h3>
+        </div>
+        <a href="https://youtu.be/dxm7LSZXw9A" target="_blank" class="video-tag v-yt">▶ YouTube 簡報</a>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>大學生希望以較低價格購買餐點控制開銷；校園周邊餐飲店、便當店及麵包店打烊前常有未售出即期餐點，缺乏即時曝光管道...</div>
+        <div class="summary-row"><strong>營收模式：</strong>每筆成功交易抽取 5%–10% 服務費；提供店家付費曝光及首頁推薦服務；先從單一校園商圈試營運再逐步擴張。...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>低客單價抽成調整建議（Ch.3 避免低單價虧損）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="team13.html" class="enter-btn">進入 第十三組 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-video="no" data-cat="service">
+      <div class="card-top">
+        <div>
+          <span class="group-badge">專案組別</span>
+          <h3 class="card-title"><a href="outfit-ai.html">Outfit AI－AI 智慧穿搭媒合平台</a></h3>
+        </div>
+        <span class="video-tag v-no">尚無影片</span>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><strong>核心痛點：</strong>許多人每天出門前不知如何搭配衣物，買新衣後也不知如何與現有服飾搭配；而聘請真人造型師費用高昂，一般大眾難以負擔...</div>
+        <div class="summary-row"><strong>營收模式：</strong>預估月營收 22,400 元：(1) 造型師媒合 100 筆 × 500 元 × 15% = 7,500 元；(2)...</div>
+        <div class="finance-preview">
+          <strong>💡 財務驗證重點：</strong>目前預估月營收（已列）（Ch.3 損益表營收端）
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="outfit-ai.html" class="enter-btn">進入 專案組別 深度輔導主頁 →</a>
+      </div>
+    </article>
+
+  </div>
+
+  <footer>
+    創新創業課程專案總覽平台 ｜ 教材依據：Brealey, Myers, & Marcus, <em>Fundamentals of Corporate Finance</em>, 9th Edition (Ch. 1–4)
+  </footer>
+</div>
+
+<script>
+function filterCards(category, btnEl) {
+  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+  btnEl.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    if (category === 'all') {
+      card.style.display = 'flex';
+    } else if (category === 'has-video') {
+      card.style.display = card.dataset.video === 'yes' ? 'flex' : 'none';
+    } else {
+      card.style.display = card.dataset.cat === category ? 'flex' : 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
