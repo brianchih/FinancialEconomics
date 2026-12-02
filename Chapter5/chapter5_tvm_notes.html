@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>財務經濟學第五章：貨幣的時間價值 (Time Value of Money)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- MathJax for LaTeX Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0c4a6e 100%);
+        }
+        .tab-btn.active {
+            border-bottom: 3px solid #0284c7;
+            color: #0284c7;
+            font-weight: 700;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+
+    <!-- Header Section -->
+    <header class="gradient-bg text-white py-10 px-4 sm:px-6 lg:px-8 shadow-xl">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-sky-500/20 text-sky-300 text-xs font-semibold px-3 py-1 rounded-full border border-sky-400/30 mb-3">
+                        <i class="fa-solid fa-graduation-cap"></i> 淡江大學財務經濟學 &bull; Brealey, Myers &amp; Allen 經典教材解析
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">第五章：貨幣的時間價值 (Time Value of Money)</h1>
+                    <p class="mt-2 text-slate-300 text-base sm:text-lg max-w-3xl">
+                        從「現在的一塊錢」出發，掌握複利終值、折現現值、年金與永續年金、名目與有效年利率、費雪通膨方程式，以及生活理財實戰應用
+                    </p>
+                </div>
+                <div class="bg-slate-800/90 p-4 rounded-xl border border-slate-700 text-right min-w-[240px]">
+                    <span class="block text-xs text-slate-400 font-medium">財務決策第一原則</span>
+                    <span class="text-sm font-bold text-sky-400">不同時間點的現金不能直接加減</span>
+                    <span class="block text-xs text-slate-400 font-medium mt-2">互動教學工具</span>
+                    <span class="text-sm font-bold text-emerald-400">複利 / 房貸年金 / 通膨實質利率模擬</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-6 overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('tab-fv-pv')" id="btn-tab-fv-pv" class="tab-btn active py-4 px-2 text-sm font-medium text-slate-600 hover:text-sky-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left"></i> 5.1–5.2 終值 (FV) 與現值 (PV)
+                </button>
+                <button onclick="switchTab('tab-annuity')" id="btn-tab-annuity" class="tab-btn py-4 px-2 text-sm font-medium text-slate-600 hover:text-sky-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i> 5.3 年金與永續年金
+                </button>
+                <button onclick="switchTab('tab-rates')" id="btn-tab-rates" class="tab-btn py-4 px-2 text-sm font-medium text-slate-600 hover:text-sky-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-percent"></i> 5.4 複利頻率 (EAR) 與通膨 (費雪)
+                </button>
+                <button onclick="switchTab('tab-calc')" id="btn-tab-calc" class="tab-btn py-4 px-2 text-sm font-medium text-slate-600 hover:text-sky-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-calculator"></i> 互動式財務計算模擬器
+                </button>
+                <button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" class="tab-btn py-4 px-2 text-sm font-medium text-slate-600 hover:text-sky-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square"></i> 隨堂練習與討論解析
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Tab 1: 5.1-5.2 終值 (FV) 與現值 (PV) -->
+        <section id="tab-fv-pv" class="tab-content space-y-8">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b border-slate-100 pb-4 gap-2">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                            <span class="text-sky-600"><i class="fa-solid fa-coins"></i></span> 為什麼「現在的一塊錢」比「未來的一塊錢」更有價值？
+                        </h2>
+                        <p class="text-sm text-slate-500">核心經濟學邏輯：機會成本 (Opportunity Cost) 與投資回報</p>
+                    </div>
+                    <span class="text-xs font-bold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">時間價值基石</span>
+                </div>
+
+                <!-- Opportunity Cost Comparison -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-slate-100 p-5 rounded-xl border border-slate-300 space-y-2">
+                        <div class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-bed text-slate-500"></i> 選項 A：把 100 元放在枕頭下
+                        </div>
+                        <p class="text-xs text-slate-600">今天有 <strong>100 元</strong> &rarr; 一年後依然只有 <strong>100 元</strong>（零利息、零增長，還可能被物價上漲吃掉購買力）。</p>
+                    </div>
+
+                    <div class="bg-emerald-50 p-5 rounded-xl border border-emerald-200 space-y-2">
+                        <div class="font-bold text-emerald-950 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-piggy-bank text-emerald-600"></i> 選項 B：存入銀行（年利率 5%）
+                        </div>
+                        <p class="text-xs text-emerald-900">今天有 <strong>100 元</strong> &rarr; 一年後變成 <strong>105 元</strong>。因為金錢可以賺取回報，現在握有現金就擁有投資生息的機會。</p>
+                    </div>
+                </div>
+
+                <!-- FV vs PV Formulas -->
+                <div class="grid lg:grid-cols-2 gap-6 mb-8 font-mono text-xs">
+                    <!-- Future Value -->
+                    <div class="bg-slate-900 text-white p-6 rounded-xl border border-slate-800 space-y-4">
+                        <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+                            <span class="text-sky-400 font-bold text-sm font-sans">1. 終值 (Future Value, FV) — 複利向前滾</span>
+                            <span class="text-[11px] bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded">Compounding</span>
+                        </div>
+                        <div class="py-2 text-center text-base">
+                            $$FV = C_0 \times (1 + r)^t$$
+                        </div>
+                        <div class="text-slate-300 font-sans space-y-1.5 text-xs">
+                            <p>• <strong>變數定義：</strong> $C_0$ 為期初本金（現值），$r$ 為每期利率，$t$ 為期數。</p>
+                            <p>• <strong>課本實例：</strong> 投資 $1,000$ 元，年利率 $10\%$：<br>
+                            第 1 年末 $= 1,000 \times 1.10 = 1,100$ 元；<br>
+                            第 2 年末 $= 1,100 \times 1.10 = 1,210$ 元（第 2 年多賺的 $10$ 元就是<strong>「利息的利息」</strong>）。</p>
+                        </div>
+                    </div>
+
+                    <!-- Present Value -->
+                    <div class="bg-slate-900 text-white p-6 rounded-xl border border-slate-800 space-y-4">
+                        <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+                            <span class="text-emerald-400 font-bold text-sm font-sans">2. 現值 (Present Value, PV) — 折現往回算</span>
+                            <span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Discounting</span>
+                        </div>
+                        <div class="py-2 text-center text-base">
+                            $$PV = \frac{C_t}{(1 + r)^t} = C_t \times \underbrace{\frac{1}{(1 + r)^t}}_{\text{折現因子 } DF_t}$$
+                        </div>
+                        <div class="text-slate-300 font-sans space-y-1.5 text-xs">
+                            <p>• <strong>變數定義：</strong> $C_t$ 為第 $t$ 期未來現金流，$r$ 為折現率（投資機會成本），$\frac{1}{(1+r)^t}$ 稱為<strong>折現因子 (Discount Factor)</strong>。</p>
+                            <p>• <strong>決策應用：</strong> 有人承諾 1 年後給你 $1,100$ 元（折現率 $10\%$），其現值為 $\frac{1,100}{1.10} = 1,000$ 元。若現在有人出價 $1,000$ 元以上買這張借據就該賣，只出 $900$ 元則應拒絕。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Textbook Supplement & Everyday Life Cases -->
+                <div class="bg-amber-50/80 p-6 rounded-xl border border-amber-200 space-y-4 text-xs">
+                    <h3 class="font-bold text-amber-950 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-amber-600"></i> 教科書核心補充與生活直覺案例
+                    </h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-lg border border-amber-200/80 space-y-1.5">
+                            <div class="font-bold text-slate-900 text-sm">1. 單利 vs. 複利的長期威力</div>
+                            <p class="text-slate-600">課本經典歷史案例：若 1626 年用 $24$ 美元投資於年報酬 $8\%$ 的資產，390 年後複利終值將超過 $260$ 兆美元；但若是<strong>單利</strong>（利息不再滾入本金），每年只領 $1.92$ 美元，總額僅約 $773$ 美元，兩者天差地遠。</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg border border-amber-200/80 space-y-1.5">
+                            <div class="font-bold text-slate-900 text-sm">2. 神奇的「72 法則 (Rule of 72)」</div>
+                            <p class="text-slate-600">心算資金翻倍時間的捷徑：$\text{翻倍年數} \approx \frac{72}{\text{年利率(\%)}}$。<br><strong>生活案例：</strong> 若你把大學打工存下的 $10$ 萬元投入年化報酬 $6\%$ 的 ETF，大約 $\frac{72}{6} = 12$ 年就會翻倍變成 $20$ 萬元；若報酬率提升到 $9\%$，只需 $8$ 年就翻倍！</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg border border-amber-200/80 space-y-1.5">
+                            <div class="font-bold text-slate-900 text-sm">3. 淨現值 (NPV) 投資決策法則</div>
+                            <p class="text-slate-600">課本指出，評估任何投資專案是否划算，只需計算<strong>淨現值 $\text{NPV} = \text{PV(未來收益)} - \text{期初投資成本 } C_0$</strong>。只要 $\text{NPV} &gt; 0$，代表專案報酬率超越你的資金機會成本，應該執行！</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: 5.3 年金與永續年金 -->
+        <section id="tab-annuity" class="tab-content hidden space-y-8">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <span class="text-sky-600"><i class="fa-solid fa-calendar-check"></i></span> 5.3 年金 (Annuity) 與永續年金 (Perpetuity)
+                </h2>
+                <p class="text-sm text-slate-500 mb-6">不需一筆一筆慢慢折現，用一個公式瞬間加總未來幾十年的規律現金流</p>
+
+                <!-- Two Core Formulas -->
+                <div class="grid lg:grid-cols-2 gap-6 mb-8 font-mono text-xs">
+                    <!-- Ordinary Annuity -->
+                    <div class="bg-slate-900 text-white p-6 rounded-xl border border-slate-800 space-y-4">
+                        <div class="text-sky-400 font-bold text-sm font-sans">1. 普通年金現值 (Present Value of Annuity, PVA)</div>
+                        <div class="py-2 text-center text-sm sm:text-base">
+                            $$PVA = C \times \left[ \frac{1}{r} - \frac{1}{r(1 + r)^t} \right]$$
+                        </div>
+                        <div class="text-slate-300 font-sans space-y-1.5 text-xs">
+                            <p>• <strong>適用條件：</strong> 連續 $t$ 期、每期期末收到（或支付）固定金額 $C$。</p>
+                            <p>• <strong>課本迷你樂透實例：</strong> 未來 3 年每年領 $100$ 元，折現率 $10\%$：<br>
+                            第 1 年現值 $90.91$ 元 $+$ 第 2 年現值 $82.64$ 元 $+$ 第 3 年現值 $75.13$ 元 $= \mathbf{248.68\text{ 元}}$。</p>
+                        </div>
+                    </div>
+
+                    <!-- Perpetuity -->
+                    <div class="bg-slate-900 text-white p-6 rounded-xl border border-slate-800 space-y-4">
+                        <div class="text-emerald-400 font-bold text-sm font-sans">2. 永續年金現值 (Present Value of Perpetuity, PVP)</div>
+                        <div class="py-2 text-center text-base">
+                            $$PVP = \frac{C}{r}$$
+                        </div>
+                        <div class="text-slate-300 font-sans space-y-1.5 text-xs">
+                            <p>• <strong>公式推導直覺：</strong> 當年金期數 $t \to \infty$ 時，$\frac{1}{r(1+r)^t} \to 0$，公式瞬間簡化為 $\frac{C}{r}$！</p>
+                            <p>• <strong>課本實例：</strong> 每年永遠領 $50$ 元、折現率 $5\%$，現值為 $\frac{50}{0.05} = \mathbf{1,000\text{ 元}}$（相當於本金 $1,000$ 元放定存年息 $5\%$，每年只領利息 $50$ 元，本金永遠不動）。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Textbook Supplement: Annuity Due & Growing Perpetuity -->
+                <div class="bg-sky-50/70 p-6 rounded-xl border border-sky-200 space-y-4 mb-8 text-xs">
+                    <h3 class="font-bold text-sky-950 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-sky-600"></i> 教科書進階補充：期初年金 (Annuity Due) 與成長型永續年金
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg border border-sky-200 space-y-1.5">
+                            <div class="font-bold text-slate-900 text-sm">期初年金 (Annuity Due) — 「現在就先付第一期」</div>
+                            <p class="text-slate-600">普通年金假設第一筆錢在「第 1 期期末」才發生；但生活中<strong>房租（簽約先付首月房租）</strong>或<strong>保險費</strong>往往是「期初付款」。因為每筆錢都提早一期發生，其現值剛好比普通年金多乘上 $(1+r)$：<br>
+                            $$\text{PV}_{\text{期初年金}} = \text{PVA}_{\text{普通年金}} \times (1 + r)$$</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg border border-sky-200 space-y-1.5">
+                            <div class="font-bold text-slate-900 text-sm">成長型永續年金 (Growing Perpetuity) — 股票估值基礎</div>
+                            <p class="text-slate-600">若每年現金流以固定成長率 $g$ 永久成長（例如高股息優質企業的股利，要求報酬率 $r &gt; g$），其現值公式即為財務學著名的<strong>高登成長模型 (Gordon Growth Model)</strong>：<br>
+                            $$PV = \frac{C_1}{r - g}$$</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Everyday Life Cases -->
+                <h3 class="font-bold text-slate-900 text-base mb-4 border-l-4 border-emerald-600 pl-3">生活理財三大實戰案例</h3>
+                <div class="grid md:grid-cols-3 gap-4 text-xs">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                        <div class="inline-block bg-sky-100 text-sky-800 font-bold px-2.5 py-1 rounded">案例一：買房貸款本息平均攤還</div>
+                        <p class="text-slate-600 leading-relaxed">向銀行借房貸 $1,000$ 萬元（現值 $PVA$），分 30 年（$360$ 個月）每月固定還款 $C$ 元，銀行正是把 $1,000$ 萬當成未來 $360$ 期還款金額的年金現值，反推出你每個月該繳多少房貸！</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                        <div class="inline-block bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded">案例二：樂透「一次領」vs.「分期領」</div>
+                        <p class="text-slate-600 leading-relaxed">頭獎得主常面臨「一次領 1 億元」或「分 20 年每年領 650 萬元」的抉擇。只要將未來 20 年每年 650 萬用你的投資報酬率折現加總（計算 $PVA$），若大於 1 億就選分期，小於 1 億就選一次領！</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                        <div class="inline-block bg-purple-100 text-purple-800 font-bold px-2.5 py-1 rounded">案例三：大學獎學金基金設立</div>
+                        <p class="text-slate-600 leading-relaxed">校友想在淡江大學設立「永續獎學金」，希望每年永遠發給經濟系學生 $10$ 萬元獎學金。若校務基金年化投資報酬率為 $4\%$，校友只需一次捐贈 $\frac{10\text{萬}}{0.04} = \mathbf{250\text{ 萬元}}$ 即可永續運作！</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: 5.4 複利頻率 (EAR) 與通膨 (費雪) -->
+        <section id="tab-rates" class="tab-content hidden space-y-8">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <span class="text-sky-600"><i class="fa-solid fa-percent"></i></span> 5.4 利率的兩大陷阱：計息頻率 (EAR) 與通貨膨脹 (費雪方程式)
+                </h2>
+                <p class="text-sm text-slate-500 mb-6">看穿銀行廣告報價的「名目年利率」與「物價上漲後的真實購買力」</p>
+
+                <div class="grid lg:grid-cols-2 gap-6 mb-8 font-mono text-xs">
+                    <!-- APR vs EAR -->
+                    <div class="bg-slate-900 text-white p-6 rounded-xl border border-slate-800 space-y-4">
+                        <div class="text-sky-400 font-bold text-sm font-sans">1. 名目年利率 (APR) vs. 有效年利率 (EAR)</div>
+                        <div class="py-2 text-center text-base">
+                            $$EAR = \left(1 + \frac{APR}{m}\right)^m - 1$$
+                        </div>
+                        <div class="text-slate-300 font-sans space-y-2 text-xs">
+                            <p>• <strong>APR (Annual Percentage Rate)：</strong> 銀行或信用卡帳單標示的年利率（未計入複利頻率）。</p>
+                            <p>• <strong>EAR (Effective Annual Rate)：</strong> 考慮一年複利 $m$ 次後，實際真正賺到或付出的年利率。複利次數 $m$ 越多，$EAR$ 越高！</p>
+                            <div class="bg-slate-800 p-3 rounded border border-slate-700 text-slate-200">
+                                <strong>生活案例（信用卡循環利息）：</strong> 某信用卡廣告寫年利率 $APR = 12\%$（按月複利，$m=12$），實際有效年利率為 $(1 + \frac{0.12}{12})^{12} - 1 = (1.01)^{12} - 1 = \mathbf{12.68\%}$！
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fisher Equation -->
+                    <div class="bg-slate-900 text-white p-6 rounded-xl border border-slate-800 space-y-4">
+                        <div class="text-amber-400 font-bold text-sm font-sans">2. 名目利率 vs. 實質利率：費雪方程式 (Fisher Equation)</div>
+                        <div class="py-2 text-center text-sm sm:text-base">
+                            $$(1 + r_{\text{nominal}}) = (1 + r_{\text{real}}) \times (1 + i)$$
+                        </div>
+                        <div class="text-slate-300 font-sans space-y-2 text-xs">
+                            <p>• <strong>精確公式：</strong> $r_{\text{real}} = \frac{1 + r_{\text{nominal}}}{1 + i} - 1$（當通膨率 $i$ 較低時，可用近似公式 $r_{\text{real}} \approx r_{\text{nominal}} - i$ 估算）。</p>
+                            <p>• <strong>核心原則：</strong> 計算現值時，<strong>名目現金流必須用名目折現率折現；實質現金流必須用實質折現率折現</strong>，切勿混用！</p>
+                            <div class="bg-slate-800 p-3 rounded border border-slate-700 text-slate-200">
+                                <strong>生活案例（雞排購買力考驗）：</strong> 今年 $100$ 元可買一塊雞排。你把 $100$ 元存銀行定存（名目利率 $2\%$），一年後領回 $102$ 元；但若這一年雞排漲價 $5\%$（通膨率 $i = 5\%$）變成 $105$ 元，你的錢變多了卻買不起一塊雞排，實質購買力反而倒退 $\frac{1.02}{1.05} - 1 = \mathbf{-2.86\%}$！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- APR vs EAR Comparison Table -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-xs">
+                    <div class="font-bold text-slate-900 text-sm mb-3">當銀行報價 $\text{APR} = 10\%$ 時，不同複利頻率對有效年利率 ($\text{EAR}$) 的影響</div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-300 text-slate-700">
+                                    <th class="py-2 px-3">計息頻率</th>
+                                    <th class="py-2 px-3">每年複利次數 ($m$)</th>
+                                    <th class="py-2 px-3">計算式</th>
+                                    <th class="py-2 px-3">有效年利率 ($\text{EAR}$)</th>
+                                    <th class="py-2 px-3">投資 10,000 元一年後終值</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-600">
+                                <tr>
+                                    <td class="py-2 px-3 font-medium">每年計息 (Annually)</td>
+                                    <td class="py-2 px-3">$1$</td>
+                                    <td class="py-2 px-3 font-mono">$(1 + 0.10/1)^1 - 1$</td>
+                                    <td class="py-2 px-3 font-bold text-slate-900">10.00%</td>
+                                    <td class="py-2 px-3">11,000.00 元</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-medium">每半年計息 (Semiannually)</td>
+                                    <td class="py-2 px-3">$2$</td>
+                                    <td class="py-2 px-3 font-mono">$(1 + 0.10/2)^2 - 1$</td>
+                                    <td class="py-2 px-3 font-bold text-sky-700">10.25%</td>
+                                    <td class="py-2 px-3">11,025.00 元</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-medium">每月計息 (Monthly)</td>
+                                    <td class="py-2 px-3">$12$</td>
+                                    <td class="py-2 px-3 font-mono">$(1 + 0.10/12)^{12} - 1$</td>
+                                    <td class="py-2 px-3 font-bold text-sky-700">10.47%</td>
+                                    <td class="py-2 px-3">11,047.13 元</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-medium">每日計息 (Daily)</td>
+                                    <td class="py-2 px-3">$365$</td>
+                                    <td class="py-2 px-3 font-mono">$(1 + 0.10/365)^{365} - 1$</td>
+                                    <td class="py-2 px-3 font-bold text-emerald-700">10.52%</td>
+                                    <td class="py-2 px-3">11,051.56 元</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: 互動式財務計算模擬器 -->
+        <section id="tab-calc" class="tab-content hidden space-y-8">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <span class="text-sky-600"><i class="fa-solid fa-calculator"></i></span> 互動式時間價值與生活理財模擬器
+                </h2>
+                <p class="text-sm text-slate-500 mb-6">包含「單筆複利終值/現值」、「房貸與定期定額年金」、「有效年利率與實質購買力」三大即時演算工具</p>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <!-- Module 1: FV & PV -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3 text-xs">
+                        <div class="font-bold text-slate-900 text-sm border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-seedling text-emerald-600 mr-1"></i> 1. 單筆投資終值 (FV) 與 72 法則
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">期初投入本金 $C_0$ (元)</label>
+                            <input id="m1-c0" type="number" value="10000" class="w-full p-2 border border-slate-300 rounded-lg" oninput="calcAll()">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">年利率 $r$ (%)</label>
+                                <input id="m1-r" type="number" value="8" step="0.5" class="w-full p-2 border border-slate-300 rounded-lg" oninput="calcAll()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">投資年數 $t$ (年)</label>
+                                <input id="m1-t" type="number" value="10" class="w-full p-2 border border-slate-300 rounded-lg" oninput="calcAll()">
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 text-white p-4 rounded-lg space-y-1.5 mt-2">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">複利終值 ($FV$)：</span>
+                                <span id="o1-fv" class="font-bold text-emerald-400 text-sm">21,589.25 元</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">單利終值比較：</span>
+                                <span id="o1-simple" class="text-slate-300">18,000.00 元</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">72 法則翻倍時間：</span>
+                                <span id="o1-72" class="text-sky-400 font-bold">約 9.0 年</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Module 2: Annuity & Mortgage -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3 text-xs">
+                        <div class="font-bold text-slate-900 text-sm border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-house text-sky-600 mr-1"></i> 2. 年金現值 (PVA) 與永續年金
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">每期固定現金流 $C$ (元)</label>
+                            <input id="m2-c" type="number" value="100" class="w-full p-2 border border-slate-300 rounded-lg" oninput="calcAll()">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">每期折現率 $r$ (%)</label>
+                                <input id="m2-r" type="number" value="10" step="0.5" class="w-full p-2 border border-slate-300 rounded-lg" oninput="calcAll()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">持續期數 $t$ (期)</label>
+                                <input id="m2-t" type="number" value="3" class="w-full p-2 border border-slate-300 rounded-lg" oninput="calcAll()">
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 text-white p-4 rounded-lg space-y-1.5 mt-2">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">普通年金現值 ($PVA$)：</span>
+                                <span id="o2-pva" class="font-bold text-sky-400 text-sm">248.69 元</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">期初年金現值：</span>
+                                <span id="o2-due" class="text-slate-300">273.55 元</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">若永遠領 ($PVP = C/r$)：</span>
+                                <span id="o2-pvp" class="text-emerald-400 font-bold">1,000.00 元</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Module 3: EAR & Fisher Real Rate -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3 text-xs">
+                        <div class="font-bold text-slate-900 text-sm border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-fire-flame-curved text-amber-600 mr-1"></i> 3. 有效年利率 (EAR) 與實質利率
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">名目年利率 APR (%)</label>
+                                <input id="m3-apr" type="number" value="6" step="0.5" class="w-full p-2 border border-slate-300 rounded-lg" oninput="calcAll()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">每年複利次數 $m$</label>
+                                <input id="m3-m" type="number" value="12" class="w-full p-2 border border-slate-300 rounded-lg" oninput="calcAll()">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">預期通貨膨脹率 $i$ (%)</label>
+                            <input id="m3-i" type="number" value="2.5" step="0.1" class="w-full p-2 border border-slate-300 rounded-lg" oninput="calcAll()">
+                        </div>
+                        <div class="bg-slate-900 text-white p-4 rounded-lg space-y-1.5 mt-2">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">有效年利率 ($EAR$)：</span>
+                                <span id="o3-ear" class="font-bold text-sky-400 text-sm">6.17 %</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">費雪實質利率 (精確)：</span>
+                                <span id="o3-real" class="font-bold text-amber-400 text-sm">3.58 %</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">近似實質利率 ($EAR - i$)：</span>
+                                <span id="o3-approx" class="text-slate-300">3.67 %</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 5: 隨堂練習與討論解析 -->
+        <section id="tab-quiz" class="tab-content hidden space-y-8">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <span class="text-sky-600"><i class="fa-solid fa-pen-to-square"></i></span> 投影片隨堂練習題與完整解析
+                </h2>
+                <p class="text-sm text-slate-500 mb-6">點擊各題下方按鈕展開詳解，自我檢核第五章計算與觀念掌握度</p>
+
+                <div class="space-y-4 text-xs">
+                    <!-- Question 1 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                        <div class="font-bold text-slate-900 text-sm">問題 1（終值與複利計算）</div>
+                        <p class="text-slate-700">如果你現在有 $5,000$ 元，年利率 $8\%$，請問 $5$ 年後會變成多少？</p>
+                        <button onclick="toggleAns('ans-1')" class="bg-sky-600 hover:bg-sky-700 text-white px-3 py-1.5 rounded-lg font-medium transition-colors">
+                            顯示 / 隱藏詳解
+                        </button>
+                        <div id="ans-1" class="hidden bg-white p-4 rounded-lg border border-sky-200 text-slate-700 space-y-1">
+                            <div><strong>計算公式：</strong> $FV = C_0 \times (1 + r)^t$</div>
+                            <div><strong>代入數值：</strong> $FV = 5,000 \times (1 + 0.08)^5 = 5,000 \times 1.469328 = \mathbf{7,346.64\text{ 元}}$</div>
+                            <div class="text-slate-500">（解析：本金 $5,000$ 元之外，總共賺得 $2,346.64$ 元複利利息，比單利的 $2,000$ 元多出 $346.64$ 元的「利滾利」。）</div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                        <div class="font-bold text-slate-900 text-sm">問題 2（現值與債權定價）</div>
+                        <p class="text-slate-700">你的朋友欠你 $1,210$ 元，說好兩年後還。如果折現率是 $10\%$，你現在應該用多少錢把這筆債權賣掉？</p>
+                        <button onclick="toggleAns('ans-2')" class="bg-sky-600 hover:bg-sky-700 text-white px-3 py-1.5 rounded-lg font-medium transition-colors">
+                            顯示 / 隱藏詳解
+                        </button>
+                        <div id="ans-2" class="hidden bg-white p-4 rounded-lg border border-sky-200 text-slate-700 space-y-1">
+                            <div><strong>計算公式：</strong> $PV = \frac{C_t}{(1 + r)^t}$</div>
+                            <div><strong>代入數值：</strong> $PV = \frac{1,210}{(1 + 0.10)^2} = \frac{1,210}{1.21} = \mathbf{1,000\text{ 元}}$</div>
+                            <div class="text-slate-500">（解析：這筆兩年後到期的 $1,210$ 元債權，合理市價為 $1,000$ 元。只要買家出價 $\ge 1,000$ 元就值得出售。）</div>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                        <div class="font-bold text-slate-900 text-sm">問題 3（通膨與實質利率思考題）</div>
+                        <p class="text-slate-700">為什麼在通膨嚴重的國家，人們更傾向於「現在花錢」而不是「存錢」？</p>
+                        <button onclick="toggleAns('ans-3')" class="bg-sky-600 hover:bg-sky-700 text-white px-3 py-1.5 rounded-lg font-medium transition-colors">
+                            顯示 / 隱藏詳解
+                        </button>
+                        <div id="ans-3" class="hidden bg-white p-4 rounded-lg border border-sky-200 text-slate-700 space-y-1.5">
+                            <div><strong>核心機制（負實質利率效應）：</strong> 根據費雪方程式 $r_{\text{real}} = \frac{1 + r_{\text{nominal}}}{1 + i} - 1$，當高通膨國家物價上漲率 $i$ 遠高於銀行存款名目利率 $r_{\text{nominal}}$ 時，<strong>實質利率為負值</strong>。</div>
+                            <div><strong>行為經濟學結果：</strong> 把錢存在銀行雖然帳面數字增加，但未來的「實際購買力」卻不斷縮水（今天能買一輛車，明年可能只買得起一輛機車）。因此理性的消費者會加速將現金轉換成實體商品、房地產或抗通膨資產，形成「搶購保值」的現象。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs border-t border-slate-800">
+        財務經濟學第五章：貨幣的時間價值 &bull; 互動式教學講義網頁
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('active');
+
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function toggleAns(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function calcAll() {
+            // Module 1: FV & Rule of 72
+            const c0 = parseFloat(document.getElementById('m1-c0').value) || 0;
+            const r1 = (parseFloat(document.getElementById('m1-r').value) || 0) / 100;
+            const t1 = parseFloat(document.getElementById('m1-t').value) || 0;
+
+            const fv = c0 * Math.pow(1 + r1, t1);
+            const simple = c0 * (1 + r1 * t1);
+            const rule72 = r1 > 0 ? (72 / (r1 * 100)) : 0;
+
+            document.getElementById('o1-fv').innerText = fv.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' 元';
+            document.getElementById('o1-simple').innerText = simple.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' 元';
+            document.getElementById('o1-72').innerText = r1 > 0 ? ('約 ' + rule72.toFixed(1) + ' 年') : '無法翻倍';
+
+            // Module 2: Annuity & Perpetuity
+            const c = parseFloat(document.getElementById('m2-c').value) || 0;
+            const r2 = (parseFloat(document.getElementById('m2-r').value) || 0) / 100;
+            const t2 = parseFloat(document.getElementById('m2-t').value) || 0;
+
+            let pva = 0;
+            if (r2 > 0) {
+                pva = c * (1 / r2 - 1 / (r2 * Math.pow(1 + r2, t2)));
+            } else {
+                pva = c * t2;
+            }
+            const due = pva * (1 + r2);
+            const pvp = r2 > 0 ? (c / r2) : 0;
+
+            document.getElementById('o2-pva').innerText = pva.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' 元';
+            document.getElementById('o2-due').innerText = due.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' 元';
+            document.getElementById('o2-pvp').innerText = r2 > 0 ? (pvp.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' 元') : '無限大';
+
+            // Module 3: EAR & Fisher
+            const apr = (parseFloat(document.getElementById('m3-apr').value) || 0) / 100;
+            const m = Math.max(1, parseFloat(document.getElementById('m3-m').value) || 1);
+            const inf = (parseFloat(document.getElementById('m3-i').value) || 0) / 100;
+
+            const ear = Math.pow(1 + apr / m, m) - 1;
+            const realExact = ((1 + ear) / (1 + inf)) - 1;
+            const realApprox = ear - inf;
+
+            document.getElementById('o3-ear').innerText = (ear * 100).toFixed(2) + ' %';
+            document.getElementById('o3-real').innerText = (realExact * 100).toFixed(2) + ' %';
+            document.getElementById('o3-approx').innerText = (realApprox * 100).toFixed(2) + ' %';
+        }
+
+        window.onload = function() {
+            calcAll();
+        };
+    </script>
+</body>
+</html>
