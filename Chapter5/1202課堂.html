@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>財務經濟學第五章：貨幣的時間價值與各組深度財務診斷</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- MathJax for LaTeX Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0c4a6e 100%);
+        }
+        .tab-btn.active {
+            border-bottom: 3px solid #0284c7;
+            color: #0284c7;
+            font-weight: 700;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+
+    <!-- Header Section -->
+    <header class="gradient-bg text-white py-10 px-4 sm:px-6 lg:px-8 shadow-xl">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-sky-500/20 text-sky-300 text-xs font-semibold px-3 py-1 rounded-full border border-sky-400/30 mb-3">
+                        <i class="fa-solid fa-graduation-cap"></i> 淡江大學財務經濟學 &bull; 本週課堂實錄與深度財務診斷
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">第五章：貨幣的時間價值與課堂實例演練</h1>
+                    <p class="mt-2 text-slate-300 text-base sm:text-lg max-w-3xl">
+                        涵蓋單利與複利終值、曼哈頓島 400 年複利驗證、折現現金流 (DCF)、袋鼠 vs. 烏龜汽車購車決策、義大利公債反推利率、多期現金流與第 1–5 組 CFO 深度診斷
+                    </p>
+                </div>
+                <div class="bg-slate-800/90 p-4 rounded-xl border border-slate-700 text-right min-w-[240px]">
+                    <span class="block text-xs text-slate-400 font-medium">跨時間價值的橋梁</span>
+                    <span class="text-sm font-bold text-sky-400">利率 / 折現率 (Discount Rate)</span>
+                    <span class="block text-xs text-slate-400 font-medium mt-2">課堂重要公告</span>
+                    <span class="text-sm font-bold text-emerald-400">財務驗證頁與影片上傳期限延長</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-6 overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('tab-fv')" id="btn-tab-fv" class="tab-btn active py-4 px-2 text-sm font-medium text-slate-600 hover:text-sky-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line"></i> 5.1 終值 (FV) 與複利威力
+                </button>
+                <button onclick="switchTab('tab-pv')" id="btn-tab-pv" class="tab-btn py-4 px-2 text-sm font-medium text-slate-600 hover:text-sky-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-scale-balanced"></i> 5.2 現值 (PV) 與購車/公債實例
+                </button>
+                <button onclick="switchTab('tab-multi')" id="btn-tab-multi" class="tab-btn py-4 px-2 text-sm font-medium text-slate-600 hover:text-sky-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group"></i> 5.3 多期現金流與永續年金
+                </button>
+                <button onclick="switchTab('tab-calc')" id="btn-tab-calc" class="tab-btn py-4 px-2 text-sm font-medium text-slate-600 hover:text-sky-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-calculator"></i> 課堂實例互動模擬器
+                </button>
+                <button onclick="switchTab('tab-groups')" id="btn-tab-groups" class="tab-btn py-4 px-2 text-sm font-medium text-slate-600 hover:text-sky-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-check"></i> 第 1–5 組深度財務診斷與建議
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Tab 1: 5.1 終值 (FV) 與複利威力 -->
+        <section id="tab-fv" class="tab-content space-y-8">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b border-slate-100 pb-4 gap-2">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                            <span class="text-sky-600"><i class="fa-solid fa-chart-line"></i></span> 5.1 終值 (Future Value, FV)：單利 vs. 複利的指數成長
+                        </h2>
+                        <p class="text-sm text-slate-500">連接「今天的一塊錢」與「未來的一塊錢」的共同橋梁就是利率</p>
+                    </div>
+                    <span class="text-xs font-bold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">利滾利效應</span>
+                </div>
+
+                <!-- Simple vs Compound Interest -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-slate-100 p-6 rounded-xl border border-slate-300 space-y-3">
+                        <div class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-stairs text-slate-600"></i> 單利 (Simple Interest) — 線性成長
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            只有<strong>原始投入的本金</strong>才會賺取利息，每年領出來的利息不會再加入本金生息。
+                        </p>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 text-xs font-mono">
+                            <div>公式：$FV_{\text{單利}} = C_0 \times (1 + r \times t)$</div>
+                            <div class="text-slate-600 mt-1">課堂範例（本金 $100$ 元、利率 $6\%$、$5$ 年）：<br>每年固定賺 $6$ 元 &rarr; $100 \rightarrow 106 \rightarrow 112 \rightarrow 118 \rightarrow 124 \rightarrow \mathbf{130\text{ 元}}$</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50/80 p-6 rounded-xl border border-emerald-200 space-y-3">
+                        <div class="font-bold text-emerald-950 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-trend-up text-emerald-600"></i> 複利 (Compound Interest) — 指數成長
+                        </div>
+                        <p class="text-xs text-emerald-900 leading-relaxed">
+                            每一期生出來的利息都會滾入下一期的本金中繼續生息，也就是<strong>「以利息賺利息」</strong>。當利率達到 $15\%$ 時，成長曲線會呈陡峭的指數型噴發！
+                        </p>
+                        <div class="bg-white p-3 rounded-lg border border-emerald-200 text-xs font-mono">
+                            <div>公式：$FV_{\text{複利}} = C_0 \times (1 + r)^t$</div>
+                            <div class="text-emerald-900 mt-1">課堂範例（本金 $100$ 元、利率 $6\%$、$5$ 年）：<br>第 2 年利息變成 $6.36$ 元 &rarr; $5$ 年後變成 $100 \times (1.06)^5 = \mathbf{133.82\text{ 元}}$</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manhattan Island Case -->
+                <div class="bg-slate-900 text-white p-6 rounded-xl space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-700 pb-3 gap-2">
+                        <span class="text-sm font-bold text-amber-400"><i class="fa-solid fa-landmark mr-1"></i> 經典歷史案例：1626 年 24 美元買下紐約曼哈頓島划算嗎？</span>
+                        <span class="text-xs text-slate-400">Peter Minuit 交易案（至 2026 年剛好滿 400 年）</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6 text-xs">
+                        <div class="space-y-2 text-slate-300">
+                            <p>• <strong>歷史背景：</strong> 1626 年荷蘭總督 Peter Minuit 僅用價值 <strong>$24$ 美元</strong>的物品就買下了整座紐約曼哈頓島。</p>
+                            <p>• <strong>複利驗證（假設年報酬率 $8\%$）：</strong><br>
+                            至 2016 年（經過 $390$ 年）：$24 \times (1.08)^{390} \approx \mathbf{260\text{ 兆美元}}$（$2.6 \times 10^{14}$ 美元）。<br>
+                            至今年 <strong>2026 年（滿 $400$ 年）</strong>：$24 \times (1.08)^{400} \approx \mathbf{561.4\text{ 兆美元}}$！</p>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700 space-y-1.5 text-slate-200">
+                            <div class="font-bold text-sky-400">老師的財務洞察：</div>
+                            <p>在時間與 $8\%$ 複利的威力下，當初不起眼的 $24$ 美元在 400 年後竟能滾出數百兆美元的驚人數字，甚至超越現今整個曼哈頓島的房地產總估值！這證明了長期複利的時間價值遠超乎人類直覺的想像。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: 5.2 現值 (PV) 與購車/公債實例 -->
+        <section id="tab-pv" class="tab-content hidden space-y-8">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <span class="text-sky-600"><i class="fa-solid fa-scale-balanced"></i></span> 5.2 現值 (PV)、折現現金流 (DCF) 與三大課堂實例
+                </h2>
+                <p class="text-sm text-slate-500 mb-6">折現率越高，未來的錢折算回今天就越不值錢；學會用圖法煉鋼與 Excel 規劃求解找出決策門檻</p>
+
+                <!-- PV Formula & Laptop Case -->
+                <div class="grid lg:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-slate-900 text-white p-6 rounded-xl border border-slate-800 space-y-3 font-mono text-xs">
+                        <div class="text-emerald-400 font-bold text-sm font-sans">現值公式與折現因子 (Discount Factor)</div>
+                        <div class="py-2 text-center text-base">
+                            $$PV = \frac{FV_t}{(1 + r)^t} = FV_t \times \underbrace{\frac{1}{(1 + r)^t}}_{\text{折現因子}}$$
+                        </div>
+                        <p class="text-slate-300 font-sans text-xs leading-relaxed">
+                            將未來現金流量折算為今日價值的過程稱為<strong>折現現金流 (DCF, Discounted Cash Flow)</strong>。當利率 $r$ 越高、期數 $t$ 越長，分母 $(1+r)^t$ 越大，未來的錢在今天就越便宜。
+                        </p>
+                    </div>
+
+                    <div class="bg-sky-50 p-6 rounded-xl border border-sky-200 space-y-2.5 text-xs">
+                        <div class="font-bold text-sky-950 text-base">實例 1：購買 $3,000$ 元電腦（兩年後付款）</div>
+                        <p class="text-slate-700">廠商允許你兩年後再付 $3,000$ 元現金，若你目前的投資機會成本為年利率 $8\%$，今天只需準備多少錢？</p>
+                        <div class="bg-white p-3 rounded-lg border border-sky-200 font-mono text-sky-900">
+                            $$PV = \frac{3,000}{(1 + 0.08)^2} = \frac{3,000}{1.1664} = \mathbf{2,572.02\text{ 元}}$$
+                        </div>
+                        <p class="text-slate-600"><strong>決策直覺：</strong> 延後兩年付款相當於直接幫這台電腦打了約 <strong>85 折</strong>！你今天只需拿 $2,572$ 元去投資賺 $8\%$，兩年後自然會滾成 $3,000$ 元來付清貨款。</p>
+                    </div>
+                </div>
+
+                <!-- Kangaroo vs Turtle Car Case -->
+                <div class="bg-amber-50/80 p-6 rounded-xl border border-amber-200 space-y-4 mb-8 text-xs">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-amber-200 pb-2">
+                        <h3 class="font-bold text-amber-950 text-base">實例 2（課本例 5.4）：袋鼠汽車 (Kangaroo) vs. 烏龜汽車 (Turtle) 購車方案決策</h3>
+                        <span class="bg-amber-600 text-white px-2.5 py-0.5 rounded font-bold">損益兩平折現率 = 4.45%</span>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg border border-amber-200 space-y-1.5">
+                            <div class="font-bold text-slate-900 text-sm">方案 A：袋鼠汽車（免息分期方案）</div>
+                            <p class="text-slate-600">車價 $20,000$ 元，頭期款先付 $8,000$ 元，兩年後再付尾款 $12,000$ 元。<br>
+                            • <strong>若市場利率為 $10\%$：</strong> 總現值 $= 8,000 + \frac{12,000}{(1.10)^2} = 8,000 + 9,917.36 = \mathbf{17,917.36\text{ 元}}$（比烏龜汽車更便宜 $1,082.64$ 元！）。</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg border border-amber-200 space-y-1.5">
+                            <div class="font-bold text-slate-900 text-sm">方案 B：烏龜汽車（現金折扣方案）</div>
+                            <p class="text-slate-600">不提供信用分期，但直接給 $1,000$ 元現金折扣，現在一次付清 <strong>$19,000$ 元</strong>。<br>
+                            • <strong>無差異門檻利率（Excel 規劃求解 / 圖法煉鋼）：</strong><br>
+                            令 $8,000 + \frac{12,000}{(1+r)^2} = 19,000 \Rightarrow (1+r)^2 = \frac{12,000}{11,000} \Rightarrow r = \mathbf{4.4466\%}$。<br>
+                            <strong>結論：</strong> 當你能賺取的投資報酬率 $r &gt; 4.45\%$ 時選袋鼠汽車；若 $r &lt; 4.45\%$（如定存低利時代）則選烏龜汽車直接折 $1,000$ 元更划算！</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Italian Government Bond Case -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-2 text-xs">
+                    <div class="font-bold text-slate-900 text-base">實例 3：義大利政府兩年期零息公債 — 反推隱含殖利率</div>
+                    <p class="text-slate-700">義大利政府發行一張兩年後到期償還 <strong>$1,000$ 歐元</strong>的公債，目前市價賣 <strong>$992.34$ 歐元</strong>，請問隱含年利率是多少？</p>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 font-mono text-slate-800">
+                        $$992.34 = \frac{1,000}{(1 + r)^2} \implies r = \sqrt{\frac{1,000}{992.34}} - 1 \approx \mathbf{0.3852\%} \text{（千分之 } 3.852 \text{）}$$
+                    </div>
+                    <p class="text-slate-500">（課堂提醒：債券價格越高，代表投資人願意接受的折現率／殖利率越低；歐元幣值大，小數點後的 $0.34$ 歐元也會影響千分之幾的利差精度。）</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: 5.3 多期現金流與永續年金 -->
+        <section id="tab-multi" class="tab-content hidden space-y-8">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <span class="text-sky-600"><i class="fa-solid fa-layer-group"></i></span> 5.3 多期現金流量計算與永續年金推導
+                </h2>
+                <p class="text-sm text-slate-500 mb-6">不同時間點存入或領取的現金流，必須各自計算複利或折現後再加總</p>
+
+                <div class="grid lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Multi-period FV -->
+                    <div class="bg-sky-50/70 p-6 rounded-xl border border-sky-200 space-y-3 text-xs">
+                        <div class="font-bold text-sky-950 text-base">1. 多期現金流算終值（分筆複利加總）</div>
+                        <p class="text-slate-700"><strong>課堂範例：</strong> 假設年利率為 $8\%$，你<strong>現在</strong>存入銀行 $1,200$ 元，<strong>一年後</strong>再存入一筆 $1,400$ 元，請問<strong>兩年後</strong>帳戶共有多少錢可以買電腦？</p>
+                        <div class="bg-white p-4 rounded-lg border border-sky-200 font-mono space-y-1 text-slate-800">
+                            <div>• 第 1 筆（存滿 2 年）：$1,200 \times (1.08)^2 = 1,399.68\text{ 元}$</div>
+                            <div>• 第 2 筆（存滿 1 年）：$1,400 \times (1.08)^1 = 1,512.00\text{ 元}$</div>
+                            <div class="text-sky-800 font-bold pt-1 border-t border-slate-100">兩年後總終值 $= 1,399.68 + 1,512.00 = \mathbf{2,911.68\text{ 元}}$</div>
+                        </div>
+                    </div>
+
+                    <!-- Multi-period PV & Perpetuity -->
+                    <div class="bg-slate-900 text-white p-6 rounded-xl border border-slate-800 space-y-3 font-mono text-xs">
+                        <div class="text-emerald-400 font-bold text-base font-sans">2. 多期現金流算現值 &rarr; 永續年金極限公式</div>
+                        <div class="py-1 text-center text-xs sm:text-sm">
+                            $$PV = \frac{C_1}{(1+r)^1} + \frac{C_2}{(1+r)^2} + \frac{C_3}{(1+r)^3} + \cdots$$
+                        </div>
+                        <p class="text-slate-300 font-sans text-xs leading-relaxed">
+                            • 若各期現金流 $C_1, C_2, C_3$ 不相等，必須逐期折現再相加。<br>
+                            • 若每期現金流固定為 $C$ 且持續到<strong>無限多期（永續年金 Perpetuity）</strong>，利用無窮等比級數求和極限，可簡化為極簡公式：
+                        </p>
+                        <div class="py-1 text-center text-base text-amber-400">
+                            $$PV_{\text{永續年金}} = \frac{C}{r}$$
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: 課堂實例互動模擬器 -->
+        <section id="tab-calc" class="tab-content hidden space-y-8">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <span class="text-sky-600"><i class="fa-solid fa-calculator"></i></span> 課堂三大經典案例即時互動演算器
+                </h2>
+                <p class="text-sm text-slate-500 mb-6">親自調整利率與年數，驗證曼哈頓島 400 年複利與袋鼠/烏龜購車門檻</p>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Simulator 1: Manhattan Island -->
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+                        <div class="font-bold text-slate-900 text-base border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-city text-sky-600 mr-1"></i> 模擬器 A：曼哈頓島 1626 年交易複利演算
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">初始金額 ($)</label>
+                                <input id="sim-m-c0" type="number" value="24" class="w-full p-2 border border-slate-300 rounded-lg" oninput="runSim()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">年報酬率 (%)</label>
+                                <input id="sim-m-r" type="number" value="8" step="0.5" class="w-full p-2 border border-slate-300 rounded-lg" oninput="runSim()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">經過年數</label>
+                                <input id="sim-m-t" type="number" value="400" class="w-full p-2 border border-slate-300 rounded-lg" oninput="runSim()">
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 text-white p-4 rounded-lg space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-400">複利終值 (美元)：</span>
+                                <span id="out-m-fv" class="text-lg font-bold text-emerald-400">561.42 兆美元</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-400">單利終值對照：</span>
+                                <span id="out-m-simple" class="text-slate-300">792.00 美元</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator 2: Kangaroo vs Turtle -->
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4 text-xs">
+                        <div class="font-bold text-slate-900 text-base border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-car text-amber-600 mr-1"></i> 模擬器 B：袋鼠汽車 vs. 烏龜汽車方案比較
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">市場折現率 (%)</label>
+                                <input id="sim-car-r" type="number" value="10" step="0.5" class="w-full p-2 border border-slate-300 rounded-lg" oninput="runSim()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">袋鼠頭期款 ($)</label>
+                                <input id="sim-car-down" type="number" value="8000" class="w-full p-2 border border-slate-300 rounded-lg" oninput="runSim()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">2年後尾款 ($)</label>
+                                <input id="sim-car-bal" type="number" value="12000" class="w-full p-2 border border-slate-300 rounded-lg" oninput="runSim()">
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 text-white p-4 rounded-lg space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-400">袋鼠汽車總現值：</span>
+                                <span id="out-car-k" class="text-lg font-bold text-sky-400">17,917.36 元</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-400">烏龜汽車現付價：</span>
+                                <span class="text-slate-300">19,000.00 元</span>
+                            </div>
+                            <div id="out-car-verdict" class="text-emerald-400 font-bold pt-1 border-t border-slate-700">
+                                建議選擇：袋鼠汽車（現值省下 1,082.64 元，高於 4.45% 門檻利率）
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 5: 第 1-5 組深度財務診斷與建議 -->
+        <section id="tab-groups" class="tab-content hidden space-y-8">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <span class="text-sky-600"><i class="fa-solid fa-clipboard-check"></i></span> 第 1–5 組深度財務診斷與課堂公告
+                </h2>
+                <p class="text-sm text-slate-500 mb-6">從公司治理、金融市場機構、會計現金流區隔與貨幣時間價值四大構面解析各組提案</p>
+
+                <!-- Announcement Banner -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-emerald-50 p-5 rounded-xl border border-emerald-200 space-y-1.5 text-xs">
+                        <div class="font-bold text-emerald-950 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-clock text-emerald-600"></i> 檔案與影片修改期限延長公告
+                        </div>
+                        <p class="text-emerald-900 leading-relaxed">
+                            各組的「一頁 CFO 財務驗證資料」與「3 分鐘宣傳影片」<strong>不設截止期限</strong>，開放同學根據老師的診斷建議持續優化、重新上傳替換（尤其第 2 組已轉型為服裝設計平台，請重新更新資料與影片）。尚未輪到報告的小組可先至 iClass 查閱完整診斷網頁。
+                        </p>
+                    </div>
+
+                    <div class="bg-amber-50 p-5 rounded-xl border border-amber-200 space-y-1.5 text-xs">
+                        <div class="font-bold text-amber-950 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-trend-up text-amber-600"></i> 虛擬預測市場交易提示
+                        </div>
+                        <p class="text-amber-900 leading-relaxed">
+                            市場已有小組合約價格衝上 <strong>$100$ 元</strong>（代表市場定價 $100\%$ 可行）。老師提醒：若你認為該提案並非零風險、不可能百分之百成功，當有人出價 $100$ 元買進時，就是絕佳的<strong>賣出（做空）套利機會</strong>！尚未查密碼的同學請掃描課堂 QR Code 登入交易。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Detailed Group Diagnosis -->
+                <div class="space-y-4 text-xs">
+                    <!-- Group 1 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-slate-900 text-sm">第 1 組：學生共享家電租借平台</span>
+                            <span class="bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded font-bold">建議轉型輕資產 C2C 媒合</span>
+                        </div>
+                        <ul class="text-slate-700 space-y-1">
+                            <li><strong>• 公司治理與代理風險：</strong> 租客容易不當使用家電，或第一次媒合後雙方私下交易繞過平台。建議歸還時強制上傳「運作測試影片」才退押金，並綁定履約保障防止私下交易。</li>
+                            <li><strong>• 金融資產與折舊風險：</strong> 自購家電屬高折舊實體資產且有期末暑假閒置風險，建議初期採<strong>輕資產 C2C 媒合模式</strong>（讓有家電的同學自行出租），平台專賺無風險手續費與周邊搬家保潔廣告費。</li>
+                            <li><strong>• 會計與現金流區隔：</strong> 向租客收取的 <strong>$500$ 元代收押金在會計上屬於「流動負債」</strong>，絕不可拿來支付行銷或開發費，應設獨立信託專戶；單筆租金 $150$ 元抽成 $15\%$（$22.5$ 元）扣金流費 $4$ 元後，淨賺 $18.5$ 元。</li>
+                            <li><strong>• 時間價值驗證：</strong> 若自購 $30,000$ 元家電（折現率 $12\%$），每學期淨租金 $6,000$ 元（3 年共 6 學期），需用<strong>年金現值公式</strong>檢驗折現總現值是否大於 $30,000$ 元。</li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 3 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-slate-900 text-sm">第 3 組：校園語言交換平台</span>
+                            <span class="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded font-bold">需計入隱含機會成本與客戶流失率</span>
+                        </div>
+                        <ul class="text-slate-700 space-y-1">
+                            <li><strong>• 雙邊市場供需失衡：</strong> 日文、韓文等熱門語種易出現外籍生人數不足導致付費會員退訂。建議對稀缺語種外籍生提供免費 VIP 與活動免費入場權以補貼供給端。</li>
+                            <li><strong>• 隱含機會成本與直接費用：</strong> 團隊成員每週花 $10$ 小時經營社群與辦活動，若以基本時薪 $190$ 元計算，<strong>每月隱含人力機會成本高達 $7,600$ 元</strong>；此外實體活動收費 $6,000$ 元若扣除場地、茶水點心與印刷費 $4,500$ 元，淨利僅剩 $1,500$ 元，需重新編製淨現金流量表。</li>
+                            <li><strong>• 時間價值（客戶終身現值 LTV）：</strong> 每月 $50$ 元訂閱費<strong>並非永續年金</strong>（一旦配對成功找到固定語伴就會退訂）。若假設平均訂閱 $4$ 個月即退訂，單一客戶終身現值約 $200$ 元，要維持 $500$ 名付費會員，<strong>每月必須新招 $125$ 名付費生</strong>。另宣傳影片目前偏像簡報動畫，建議加強對消費者的吸引力。</li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 4 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-slate-900 text-sm">第 4 組：美髮設計師撮合平台</span>
+                            <span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded font-bold">SaaS 訂閱制與成長型年金估值</span>
+                        </div>
+                        <ul class="text-slate-700 space-y-1">
+                            <li><strong>• 防止跳單的治理設計：</strong> 美髮業容易在第一次媒合後變成回頭客私下預約。團隊設計轉向設計師端收取「預約排程與染燙配方雲端管理 SaaS 軟體月費」，大幅提高設計師轉換成本並降低跳單風險。</li>
+                            <li><strong>• 冷啟動補貼 KPI 與預收款負債：</strong> 前三個月補貼 $50$ 位設計師每人 $1,000$ 元拍攝作品集（期初負現金流 $50,000$ 元），應設定「三個月後留存率 $\ge 60\%$」之 KPI；此外客人預付的 $500$ 元訂金在未到店核銷前屬<strong>預收款項（負債）</strong>，扣除 $20\%$ 服務費後其餘 $400$ 元須按週結算撥款給設計師。</li>
+                            <li><strong>• 時間價值（成長型年金評估 LTV）：</strong> 若設計師月費 $699$ 元、平均留存 $24$ 個月（月折現率 $1\%$），單一設計師終身現值 $\text{LTV} \approx \mathbf{14,849\text{ 元}}$，遠高於獲客補貼成本，具備良好財務效益。</li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 5 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-slate-900 text-sm">第 5 組：高峰期校園共乘平台</span>
+                            <span class="bg-red-100 text-red-800 px-2.5 py-0.5 rounded font-bold">法規合規與季節性現金流調整</span>
+                        </div>
+                        <ul class="text-slate-700 space-y-1">
+                            <li><strong>• 致命法規與保險風險：</strong> 台灣私家白牌車若以營利為目的收取車資載客，違反《公路法》且強制險與一般車險不理賠營業載客事故！營運模式必須嚴格限定為<strong>「非營利油資與折舊成本分攤」</strong>或媒合合法多元化計程車隊，平台僅收取資訊系統使用費。</li>
+                            <li><strong>• 實質選擇權思維：</strong> 初期用 LINE 社群接單（投入僅 $1,500$ 元）在財務上屬於<strong>「實質選擇權（Real Option）」</strong>，能以最低成本測試市場需求；待單學期穩定達 $200$ 趟後再開發自動化 App。</li>
+                            <li><strong>• 季節性營收與高風險折現率：</strong> 切勿將雨天尖峰營收直接乘以 $365$ 天！應依氣象署資料拆分為「晴天上課日（$135$ 天、單趟 $50$ 元抽 $10\%$）」與「雨天上課日（$45$ 天、動態定價 $80$ 元抽 $15\%$）」，寒暑假與週末幾乎零收入；且因現金流高度看天吃飯波動大，評估專案時應採用較高折現率（如 <strong>$15\% \sim 18\%$</strong>）。</li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 2 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-slate-900 text-sm">第 2 組（已轉型）：衣服設計平台</span>
+                            <span class="bg-slate-200 text-slate-800 px-2.5 py-0.5 rounded font-bold">待更新財務驗證頁與影片</span>
+                        </div>
+                        <p class="text-slate-600">因題目已正式變更為「衣服設計」，原穿搭建議報告已不適用，請團隊重新製作一頁 CFO 財務驗證資料與宣傳影片後上傳分享。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs border-t border-slate-800">
+        財務經濟學第五章課堂實錄與各組財務診斷 &bull; 互動式教學講義網頁
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('active');
+
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function runSim() {
+            // Simulator A: Manhattan Island
+            const mc0 = parseFloat(document.getElementById('sim-m-c0').value) || 0;
+            const mr = (parseFloat(document.getElementById('sim-m-r').value) || 0) / 100;
+            const mt = parseFloat(document.getElementById('sim-m-t').value) || 0;
+
+            const mfv = mc0 * Math.pow(1 + mr, mt);
+            const msimple = mc0 * (1 + mr * mt);
+
+            let fvText = '';
+            if (mfv >= 1e12) {
+                fvText = (mfv / 1e12).toFixed(2) + ' 兆美元';
+            } else if (mfv >= 1e8) {
+                fvText = (mfv / 1e8).toFixed(2) + ' 億美元';
+            } else {
+                fvText = mfv.toLocaleString('en-US', {maximumFractionDigits: 2}) + ' 美元';
+            }
+
+            document.getElementById('out-m-fv').innerText = fvText;
+            document.getElementById('out-m-simple').innerText = msimple.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' 美元';
+
+            // Simulator B: Kangaroo vs Turtle
+            const cr = (parseFloat(document.getElementById('sim-car-r').value) || 0) / 100;
+            const cdown = parseFloat(document.getElementById('sim-car-down').value) || 0;
+            const cbal = parseFloat(document.getElementById('sim-car-bal').value) || 0;
+            const turtlePrice = 19000;
+
+            const kangarooPV = cdown + (cbal / Math.pow(1 + cr, 2));
+            document.getElementById('out-car-k').innerText = kangarooPV.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' 元';
+
+            const diff = turtlePrice - kangarooPV;
+            const verdictEl = document.getElementById('out-car-verdict');
+            if (diff > 0.01) {
+                verdictEl.innerText = '建議選擇：袋鼠汽車（現值省下 ' + diff.toFixed(2) + ' 元）';
+                verdictEl.className = 'text-emerald-400 font-bold pt-1 border-t border-slate-700';
+            } else if (diff < -0.01) {
+                verdictEl.innerText = '建議選擇：烏龜汽車（現付 19,000 元更划算，省下 ' + Math.abs(diff).toFixed(2) + ' 元）';
+                verdictEl.className = 'text-amber-400 font-bold pt-1 border-t border-slate-700';
+            } else {
+                verdictEl.innerText = '兩者現值完全無差異！';
+                verdictEl.className = 'text-sky-400 font-bold pt-1 border-t border-slate-700';
+            }
+        }
+
+        window.onload = function() {
+            runSim();
+        };
+    </script>
+</body>
+</html>
