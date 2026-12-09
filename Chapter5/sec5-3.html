@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-3 年金（Annuity）與永續年金（Perpetuity） | 第5章 貨幣的時間價值</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">財務管理 / 財務經濟學 · Brealey, Myers &amp; Marcus 第9版 第5章</div>
+      <h1>5-3 年金（Annuity）與永續年金（Perpetuity）</h1>
+      <p>掌握固定週期現金流的快速折現與終值累積，比較普通年金與到期年金差異</p>
+    </div>
+  </header>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="">課程總覽</a>
+<a href="sec5-1.html" class="">5-1 終值與複利</a>
+<a href="sec5-2.html" class="">5-2 現值與折現</a>
+<a href="sec5-3.html" class="active">5-3 年金與永續年金</a>
+<a href="sec5-4.html" class="">5-4 有效年利率 EAR</a>
+<a href="sec5-5.html" class="">5-5 通膨與實質利率</a>
+    </div>
+  </nav>
+  <main>
+    
+<div class="card">
+  <h2>5-3 求算一系列均等現金支付的現值和終值</h2>
+  <p>當投資或貸款產生一系列「相等時間間隔、固定金額 $C$」的現金流量時，我們可以使用年金公式快速加總：</p>
+  <div class="grid-2">
+    <div class="formula-box">
+      <strong>1. 永續年金（Perpetuity）現值</strong><br>
+      永無止期、每期期末支付 $C$：<br>
+      $$PV_{\text{perpetuity}} = \frac{C}{r}$$
+      <span style="font-size:0.88rem; color:var(--muted);">* 若首筆支付發生在距離今天 $k$ 年後，則須再折現 $(1+r)^{k-1}$ 期。</span>
+    </div>
+    <div class="formula-box">
+      <strong>2. 普通年金（Ordinary Annuity）現值</strong><br>
+      為期 $t$ 年、每期期末支付 $C$（可視為兩筆永續年金之差）：<br>
+      $$PV_{\text{annuity}} = C \times \left[\frac{1}{r} - \frac{1}{r(1+r)^t}\right] = C \times PVAF(r, t)$$
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="formula-box">
+      <strong>3. 普通年金終值（FV of Annuity）</strong><br>
+      $$FV_{\text{annuity}} = PV_{\text{annuity}} \times (1+r)^t = C \times \frac{(1+r)^t - 1}{r}$$
+    </div>
+    <div class="formula-box">
+      <strong>4. 到期年金（Annuity Due, 期初年金）</strong><br>
+      每期「期初」立即支付，每筆現金流多賺（或少折現）一期：<br>
+      $$PV_{\text{AD}} = PV_{\text{annuity}} \times (1 + r), \quad FV_{\text{AD}} = FV_{\text{annuity}} \times (1 + r)$$
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Desmos 互動實驗室：當期數 $t$ 增加時，年金如何逼近永續年金？</h2>
+  <p>圖中紅色水平虛線為<strong>永續年金上限 $C/r$</strong>，藍色曲線為<strong>普通年金現值隨期數 $t$ 的累積軌跡</strong>。你可以看到：前 20～30 年貢獻了絕大部分的現值，越遠期的支付折現後貢獻越微弱！</p>
+  <div class="desmos-wrapper">
+    <div class="desmos-header">
+      <span>Desmos 動態圖形：普通年金現值漸近收斂至永續年金 $C/r$</span>
+      <span>調整參數：每期支付 $C$、利率 $r$、期數 $t$</span>
+    </div>
+    <div id="calc53" class="calculator-box"></div>
+    <div class="control-panel">
+      <div class="control-group">
+        <label for="ann_c">每期支付 C ($)</label>
+        <input type="number" id="ann_c" value="8000" step="500">
+      </div>
+      <div class="control-group">
+        <label for="ann_r">年利率 r (%)</label>
+        <input type="number" id="ann_r" value="10" step="0.5">
+      </div>
+      <div class="control-group">
+        <label for="ann_t">期數 t (年)</label>
+        <input type="number" id="ann_t" value="3" step="1">
+      </div>
+      <div class="result-badge" id="ann_output">普通年金 PV: $19,894.82 ｜ 永續年金 PV: $80,000.00</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>課本經典範例解析</h2>
+  <div class="grid-2">
+    <div class="example-box">
+      <div class="example-title">購車分期付款現值（3 年、每年底 $8,000、r = 10%）</div>
+      $$PV = \$8,000 \times \left[\frac{1}{0.10} - \frac{1}{0.10(1.10)^3}\right] = \$8,000 \times 2.48685 = \mathbf{\$19,894.82}$$
+      <p style="font-size:0.9rem; margin-top:0.4rem;">若改為<strong>每年年初</strong>付款（到期年金）：$\$19,894.82 \times 1.10 = \mathbf{\$21,884.30}$。</p>
+    </div>
+    <div class="example-box">
+      <div class="example-title">自我測驗 5.9：退休複利儲蓄（到期年金終值）</div>
+      <p>每年年初投資 $429.59，利率 10%，持續 50 年：</p>
+      $$FV_{\text{AD}} = \$429.59 \times \frac{(1.10)^{50} - 1}{0.10} \times 1.10 = \mathbf{\$550,003.81}$$
+    </div>
+  </div>
+</div>
+
+    <div class="page-footer-nav"><a href="sec5-2.html" class="btn btn-outline">← 5-2 現值與折現</a><a href="sec5-4.html" class="btn">5-4 有效年利率 EAR →</a></div>
+  </main>
+  <footer class="site-footer">
+    第5章 貨幣的時間價值（Time Value of Money）互動式教學教材 · 支援 MathJax 公式渲染與 Desmos 動態函數圖形
+  </footer>
+  
+<script>
+  const elt53 = document.getElementById('calc53');
+  const calc53 = Desmos.GraphingCalculator(elt53, { expressions: true, settingsMenu: false });
+  calc53.setMathBounds({ left: -2, right: 52, bottom: -5000, top: 95000 });
+  calc53.setExpressions([
+    { id: 'C', latex: 'C = 8000', sliderBounds: { min: 1000, max: 20000, step: 500 } },
+    { id: 'r', latex: 'r = 0.10', sliderBounds: { min: 0.01, max: 0.25, step: 0.01 } },
+    { id: 't0', latex: 't_0 = 3', sliderBounds: { min: 1, max: 50, step: 1 } },
+    { id: 'perp', latex: 'y = \frac{C}{r} \{x \ge 0\}', color: '#dc2626', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
+    { id: 'ann', latex: 'y = C\left(\frac{1}{r} - \frac{1}{r(1+r)^x}\right) \{x \ge 0\}', color: '#2563eb', lineWidth: 3 },
+    { id: 'pt', latex: '(t_0, C(\frac{1}{r} - \frac{1}{r(1+r)^{t_0}}))', color: '#2563eb', showLabel: true, label: '普通年金 PV' }
+  ]);
+
+  function updateAnn() {
+    const c = parseFloat(document.getElementById('ann_c').value) || 0;
+    const r = (parseFloat(document.getElementById('ann_r').value) || 0.1) / 100;
+    const t = parseFloat(document.getElementById('ann_t').value) || 1;
+    const perp = c / r;
+    const pv = perp * (1 - Math.pow(1 + r, -t));
+    document.getElementById('ann_output').textContent =
+      `普通年金 PV: $${pv.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})} ｜ 永續年金 PV: $${perp.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+    calc53.setExpression({ id: 'C', latex: `C = ${c}` });
+    calc53.setExpression({ id: 'r', latex: `r = ${r}` });
+    calc53.setExpression({ id: 't0', latex: `t_0 = ${t}` });
+    calc53.setMathBounds({ left: -2, right: Math.max(52, t + 5), bottom: -perp * 0.08, top: perp * 1.2 });
+  }
+  ['ann_c', 'ann_r', 'ann_t'].forEach(id => document.getElementById(id).addEventListener('input', updateAnn));
+</script>
+
+</body>
+</html>

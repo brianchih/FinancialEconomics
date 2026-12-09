@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-4 比較不同計息期間的利率報價（APR vs. EAR） | 第5章 貨幣的時間價值</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">財務管理 / 財務經濟學 · Brealey, Myers &amp; Marcus 第9版 第5章</div>
+      <h1>5-4 比較不同計息期間的利率報價（APR vs. EAR）</h1>
+      <p>穿透金融機構的名目報價迷思，將不同計息頻率統一換算為真實年化成本</p>
+    </div>
+  </header>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="">課程總覽</a>
+<a href="sec5-1.html" class="">5-1 終值與複利</a>
+<a href="sec5-2.html" class="">5-2 現值與折現</a>
+<a href="sec5-3.html" class="">5-3 年金與永續年金</a>
+<a href="sec5-4.html" class="active">5-4 有效年利率 EAR</a>
+<a href="sec5-5.html" class="">5-5 通膨與實質利率</a>
+    </div>
+  </nav>
+  <main>
+    
+<div class="card">
+  <h2>5-4 比較不同計息期間的利率報價：APR vs. EAR</h2>
+  <p>銀行或信用卡公司常以「年化利率」報價，但實際上可能按月、按季或按日計息。比較不同金融商品時，必須統一換算為<strong>有效年利率（EAR）</strong>：</p>
+  <div class="grid-2">
+    <div class="formula-box">
+      <strong>年百分率（APR, Annual Percentage Rate）</strong><br>
+      依「單利」概念年化的報價利率（$m$ 為每年計息次數）：<br>
+      $$APR = \text{每期利率} \times m$$
+    </div>
+    <div class="formula-box">
+      <strong>有效年利率（EAR, Effective Annual Rate）</strong><br>
+      依「複利」計算一年實際賺取或負擔的真實年化報酬率：<br>
+      $$EAR = \left(1 + \frac{APR}{m}\right)^m - 1$$
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="example-title">課本範例：月利率 1% 的信用卡 / 貸款</div>
+    <ul style="margin-left:1.2rem; margin-top:0.3rem;">
+      <li><strong>年百分率（APR）：</strong>$1\% \times 12 = \mathbf{12.00\%}$</li>
+      <li><strong>有效年利率（EAR）：</strong>$(1 + 0.01)^{12} - 1 = 1.126825 - 1 = \mathbf{12.68\%}$</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Desmos 互動實驗室：計息頻率 $m$ 對有效年利率 EAR 的影響</h2>
+  <p>觀察橫軸為 <strong>APR</strong> 時，不同計息頻率（年複利 $m=1$、月複利 $m=12$、日複利 $m=365$、連續複利 $e^{APR}-1$）下 EAR 的拉升幅度。當 APR 越高、計息越頻繁，EAR 與 APR 的差距就越大。</p>
+  <div class="desmos-wrapper">
+    <div class="desmos-header">
+      <span>Desmos 動態圖形：EAR 隨 APR 與每年計息次數 $m$ 的變化</span>
+      <span>紅虛線為基準線 $EAR = APR$（年複利 $m=1$）</span>
+    </div>
+    <div id="calc54" class="calculator-box"></div>
+    <div class="control-panel">
+      <div class="control-group">
+        <label for="ear_apr">名目年報價 APR (%)</label>
+        <input type="number" id="ear_apr" value="12" step="1">
+      </div>
+      <div class="control-group">
+        <label for="ear_m">每年計息次數 m</label>
+        <input type="number" id="ear_m" value="12" step="1" min="1">
+      </div>
+      <div class="result-badge" id="ear_output">有效年利率 EAR: 12.68% ｜ 連續複利 EAR: 12.75%</div>
+    </div>
+  </div>
+</div>
+
+    <div class="page-footer-nav"><a href="sec5-3.html" class="btn btn-outline">← 5-3 年金與永續年金</a><a href="sec5-5.html" class="btn">5-5 通膨與實質利率 →</a></div>
+  </main>
+  <footer class="site-footer">
+    第5章 貨幣的時間價值（Time Value of Money）互動式教學教材 · 支援 MathJax 公式渲染與 Desmos 動態函數圖形
+  </footer>
+  
+<script>
+  const elt54 = document.getElementById('calc54');
+  const calc54 = Desmos.GraphingCalculator(elt54, { expressions: true, settingsMenu: false });
+  calc54.setMathBounds({ left: -0.02, right: 0.42, bottom: -0.02, top: 0.52 });
+  calc54.setExpressions([
+    { id: 'm', latex: 'm = 12', sliderBounds: { min: 1, max: 365, step: 1 } },
+    { id: 'apr0', latex: 'a_0 = 0.12', sliderBounds: { min: 0.01, max: 0.40, step: 0.01 } },
+    { id: 'base', latex: 'y = x \{x \ge 0\}', color: '#dc2626', lineStyle: Desmos.Styles.DASHED, lineWidth: 2 },
+    { id: 'earCurve', latex: 'y = (1 + \frac{x}{m})^m - 1 \{x \ge 0\}', color: '#2563eb', lineWidth: 3 },
+    { id: 'contCurve', latex: 'y = e^x - 1 \{x \ge 0\}', color: '#059669', lineStyle: Desmos.Styles.DOTTED, lineWidth: 2.5 },
+    { id: 'pt', latex: '(a_0, (1 + \frac{a_0}{m})^m - 1)', color: '#2563eb', showLabel: true, label: '目前 EAR' }
+  ]);
+
+  function updateEAR() {
+    const apr = (parseFloat(document.getElementById('ear_apr').value) || 0) / 100;
+    const m = Math.max(1, parseInt(document.getElementById('ear_m').value) || 1);
+    const ear = (Math.pow(1 + apr / m, m) - 1) * 100;
+    const contEar = (Math.exp(apr) - 1) * 100;
+    document.getElementById('ear_output').textContent =
+      `有效年利率 EAR: ${ear.toFixed(2)}% ｜ 連續複利 EAR: ${contEar.toFixed(2)}%`;
+    calc54.setExpression({ id: 'm', latex: `m = ${m}` });
+    calc54.setExpression({ id: 'apr0', latex: `a_0 = ${apr}` });
+  }
+  ['ear_apr', 'ear_m'].forEach(id => document.getElementById(id).addEventListener('input', updateEAR));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-1 終值（Future Value）與複利計息 | 第5章 貨幣的時間價值</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">財務管理 / 財務經濟學 · Brealey, Myers &amp; Marcus 第9版 第5章</div>
+      <h1>5-1 終值（Future Value）與複利計息</h1>
+      <p>比較單利與複利的成長軌跡，理解時間與報酬率如何驅動財富倍增</p>
+    </div>
+  </header>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="">課程總覽</a>
+<a href="sec5-1.html" class="active">5-1 終值與複利</a>
+<a href="sec5-2.html" class="">5-2 現值與折現</a>
+<a href="sec5-3.html" class="">5-3 年金與永續年金</a>
+<a href="sec5-4.html" class="">5-4 有效年利率 EAR</a>
+<a href="sec5-5.html" class="">5-5 通膨與實質利率</a>
+    </div>
+  </nav>
+  <main>
+    
+<div class="card">
+  <h2>5-1 在既定的利率下，求算一項投資的終值（Future Value）</h2>
+  <p><strong>終值（FV）</strong>是指一項投資在賺得利息之後，於未來某個時間點將會成長的總金額。計算方式分為兩種：</p>
+  <div class="grid-2">
+    <div class="formula-box">
+      <strong>單利計息（Simple Interest）</strong><br>
+      僅以「原始本金」賺取利息，每期利息金額固定：<br>
+      $$FV_{\text{simple}} = PV \times (1 + r \cdot t)$$
+    </div>
+    <div class="formula-box">
+      <strong>複利計息（Compound Interest）</strong><br>
+      「以利息賺取利息」，前一期累積的本利和成為下一期計息基礎：<br>
+      $$FV_{\text{compound}} = PV \times (1 + r)^t$$
+    </div>
+  </div>
+
+  <h3>課本範例對照：本金 $100、年利率 6%、為期 5 年</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>年數 ($t$)</th>
+        <th>單利每年利息</th>
+        <th>單利帳戶價值</th>
+        <th>複利當年利息</th>
+        <th>複利帳戶價值</th>
+        <th>利滾利多賺金額</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>0</td><td>—</td><td>$100.00</td><td>—</td><td>$100.00</td><td>$0.00</td></tr>
+      <tr><td>1</td><td>$6.00</td><td>$106.00</td><td>$6.00</td><td>$106.00</td><td>$0.00</td></tr>
+      <tr><td>2</td><td>$6.00</td><td>$112.00</td><td>$6.36</td><td>$112.36</td><td>$0.36</td></tr>
+      <tr><td>3</td><td>$6.00</td><td>$118.00</td><td>$6.74</td><td>$119.10</td><td>$1.10</td></tr>
+      <tr><td>4</td><td>$6.00</td><td>$124.00</td><td>$7.15</td><td>$126.25</td><td>$2.25</td></tr>
+      <tr><td>5</td><td>$6.00</td><td><strong>$130.00</strong></td><td>$7.57</td><td><strong>$133.82</strong></td><td><strong>$3.82</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Desmos 互動實驗室：單利 vs. 複利的長期指數爆發</h2>
+  <p>請拖曳下方 Desmos 圖形中的滑桿 <strong>$r$（利率）</strong> 與 <strong>$t_0$（檢視年份）</strong>，觀察藍線（複利）與橘色虛線（單利）隨時間拉長後產生的巨大鴻溝，並對照課本圖 5.1（$r=0\%, 5\%, 10\%, 15\%$）。</p>
+  <div class="desmos-wrapper">
+    <div class="desmos-header">
+      <span>Desmos 動態圖形：本金 $P=100$ 的複利與單利成長曲線</span>
+      <span>提示：可直接在左側清單調整參數 $r$ 與 $t_0$</span>
+    </div>
+    <div id="calc51" class="calculator-box"></div>
+    <div class="control-panel">
+      <div class="control-group">
+        <label for="fv_pv">原始本金 PV ($)</label>
+        <input type="number" id="fv_pv" value="100" step="10">
+      </div>
+      <div class="control-group">
+        <label for="fv_r">年利率 r (%)</label>
+        <input type="number" id="fv_r" value="8" step="0.5">
+      </div>
+      <div class="control-group">
+        <label for="fv_t">投資年數 t (年)</label>
+        <input type="number" id="fv_t" value="20" step="1">
+      </div>
+      <div class="result-badge" id="fv_output">複利 FV: $466.10 ｜ 單利 FV: $260.00</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>經典案例：例 5.1 曼哈頓島的交易（時間的複利威力）</h2>
+  <div class="example-box">
+    <div class="example-title">情境問題</div>
+    1626 年 Peter Minuit 先生以價值 <strong>$24</strong> 的物品買下曼哈頓島。若將這 $24 投資於年報酬率 <strong>8%</strong> 的資產並複利計息，經過 390 年（至 2016 年）後價值多少？
+    <div style="margin-top:0.6rem;">
+      $$FV = \$24 \times (1 + 0.08)^{390} = \$260,301,027,018,004 \approx \$260\text{ 兆美元}$$
+    </div>
+    <p style="margin-top:0.5rem; font-size:0.92rem; color:#78350f;">結論：即使在 390 年後，曼哈頓全島的土地總價值也僅約 $260 兆的零頭，說明長期複利報酬率一旦達到 8%，時間將創造驚人的財富累積。</p>
+  </div>
+</div>
+
+    <div class="page-footer-nav"><a href="index.html" class="btn btn-outline">← 課程總覽</a><a href="sec5-2.html" class="btn">5-2 現值與折現 →</a></div>
+  </main>
+  <footer class="site-footer">
+    第5章 貨幣的時間價值（Time Value of Money）互動式教學教材 · 支援 MathJax 公式渲染與 Desmos 動態函數圖形
+  </footer>
+  
+<script>
+  const elt51 = document.getElementById('calc51');
+  const calc51 = Desmos.GraphingCalculator(elt51, { expressions: true, settingsMenu: false });
+  calc51.setMathBounds({ left: -1, right: 22, bottom: -50, top: 1750 });
+  calc51.setExpressions([
+    { id: 'P', latex: 'P = 100', sliderBounds: { min: 10, max: 500, step: 10 } },
+    { id: 'r', latex: 'r = 0.08', sliderBounds: { min: 0, max: 0.20, step: 0.01 } },
+    { id: 't0', latex: 't_0 = 20', sliderBounds: { min: 1, max: 20, step: 1 } },
+    { id: 'comp', latex: 'y = P(1+r)^x \{x \ge 0\}', color: '#1d4ed8', lineWidth: 3 },
+    { id: 'simp', latex: 'y = P(1+r \cdot x) \{x \ge 0\}', color: '#ea580c', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
+    { id: 'ref15', latex: 'y = 100(1.15)^x \{x \ge 0\}', color: '#94a3b8', lineStyle: Desmos.Styles.DOTTED },
+    { id: 'ptC', latex: '(t_0, P(1+r)^{t_0})', color: '#1d4ed8', showLabel: true, label: '複利終值' },
+    { id: 'ptS', latex: '(t_0, P(1+r \cdot t_0))', color: '#ea580c', showLabel: true, label: '單利終值' }
+  ]);
+
+  function updateFV() {
+    const pv = parseFloat(document.getElementById('fv_pv').value) || 0;
+    const r = (parseFloat(document.getElementById('fv_r').value) || 0) / 100;
+    const t = parseFloat(document.getElementById('fv_t').value) || 0;
+    const fvC = pv * Math.pow(1 + r, t);
+    const fvS = pv * (1 + r * t);
+    document.getElementById('fv_output').textContent =
+      `複利 FV: $${fvC.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})} ｜ 單利 FV: $${fvS.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+    calc51.setExpression({ id: 'P', latex: `P = ${pv}` });
+    calc51.setExpression({ id: 'r', latex: `r = ${r}` });
+    calc51.setExpression({ id: 't0', latex: `t_0 = ${t}` });
+    calc51.setMathBounds({ left: -1, right: Math.max(22, t + 2), bottom: -50, top: Math.max(500, fvC * 1.15) });
+  }
+  ['fv_pv', 'fv_r', 'fv_t'].forEach(id => document.getElementById(id).addEventListener('input', updateFV));
+</script>
+
+</body>
+</html>

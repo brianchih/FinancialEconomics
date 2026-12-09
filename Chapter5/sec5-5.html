@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-5 通貨膨脹與實質利率（Fisher Equation） | 第5章 貨幣的時間價值</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">財務管理 / 財務經濟學 · Brealey, Myers &amp; Marcus 第9版 第5章</div>
+      <h1>5-5 通貨膨脹與實質利率（Fisher Equation）</h1>
+      <p>區分名目與實質現金流量，掌握精確費雪方程式與折現一致性原則</p>
+    </div>
+  </header>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="">課程總覽</a>
+<a href="sec5-1.html" class="">5-1 終值與複利</a>
+<a href="sec5-2.html" class="">5-2 現值與折現</a>
+<a href="sec5-3.html" class="">5-3 年金與永續年金</a>
+<a href="sec5-4.html" class="">5-4 有效年利率 EAR</a>
+<a href="sec5-5.html" class="active">5-5 通膨與實質利率</a>
+    </div>
+  </nav>
+  <main>
+    
+<div class="card">
+  <h2>5-5 實質現金流量與名目現金流量、實質利率與名目利率</h2>
+  <p>通貨膨脹會侵蝕貨幣的購買力。因此我們必須區分<strong>帳面金額（名目）</strong>與<strong>購買力（實質）</strong>：</p>
+  <ul style="margin-left:1.3rem; margin-bottom:1rem;">
+    <li><strong>名目利率（Nominal Interest Rate, $r_{\text{nom}}$）：</strong>貨幣金額的成長率。</li>
+    <li><strong>實質利率（Real Interest Rate, $r_{\text{real}}$）：</strong>實質購買力的成長率。</li>
+    <li><strong>通貨膨脹率（Inflation Rate, $i$）：</strong>一般物價水準的上升率。</li>
+  </ul>
+
+  <div class="grid-2">
+    <div class="formula-box">
+      <strong>精確費雪方程式（Exact Fisher Equation）</strong><br>
+      $$1 + r_{\text{real}} = \frac{1 + r_{\text{nom}}}{1 + i} \implies r_{\text{real}} = \frac{r_{\text{nom}} - i}{1 + i}$$
+    </div>
+    <div class="formula-box">
+      <strong>近似公式（僅適用低通膨時期）</strong><br>
+      $$r_{\text{real}} \approx r_{\text{nom}} - i$$
+      <span style="font-size:0.88rem; color:#b45309;">⚠️ 當通膨率 $i$ 極高（如 1922–1923 德國超級通膨，月通膨超過 100%）時，近似誤差極大，絕不可使用！</span>
+    </div>
+  </div>
+
+  <div class="formula-box" style="background:#fef2f2; border-left-color:#dc2626;">
+    <strong>黃金折現一致性原則（Consistency Principle）：</strong><br>
+    ✅ <strong>名目現金流量</strong>（當前幣值）必須使用 <strong>名目利率</strong> 折現。<br>
+    ✅ <strong>實質現金流量</strong>（固定購買力）必須使用 <strong>實質利率</strong> 折現。<br>
+    ❌ 嚴禁混用（例如用實質利率折現名目現金流），否則會嚴重高估或低估專案現值！
+  </div>
+</div>
+
+<div class="card">
+  <h2>Desmos 互動實驗室：費雪精確解 vs. 近似公式的誤差分析</h2>
+  <p>圖中藍線為<strong>精確實質利率 $r_{\text{real}} = \frac{r_{\text{nom}} - x}{1 + x}$</strong>，橘色虛線為<strong>近似公式 $r_{\text{nom}} - x$</strong>（橫軸 $x$ 為通膨率 $i$）。請試著調高通膨率 $i$，觀察兩條線在高通膨區間如何分道揚鑣！</p>
+  <div class="desmos-wrapper">
+    <div class="desmos-header">
+      <span>Desmos 動態圖形：隨通膨率 $i$ 上升，近似解與精確解的偏離程度</span>
+      <span>預設為例題 5.15（名目債券殖利率 2.66%，預期通膨 1.00%）</span>
+    </div>
+    <div id="calc55" class="calculator-box"></div>
+    <div class="control-panel">
+      <div class="control-group">
+        <label for="inf_nom">名目利率 r_nom (%)</label>
+        <input type="number" id="inf_nom" value="2.66" step="0.1">
+      </div>
+      <div class="control-group">
+        <label for="inf_i">通貨膨脹率 i (%)</label>
+        <input type="number" id="inf_i" value="1.00" step="0.5">
+      </div>
+      <div class="result-badge" id="inf_output">精確實質利率: 1.64% ｜ 近似值: 1.66% (誤差 0.02%)</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>例題 5.15 解析：高評等 Aa 級公司債的實質收益率</h2>
+  <div class="example-box">
+    <div class="example-title">計算對照</div>
+    2015 年底美國長期 Aa 級公司債名目殖利率為 <strong>2.66%</strong>，預期通膨率為 <strong>1.00%</strong>：
+    <ul style="margin-left:1.2rem; margin-top:0.4rem;">
+      <li><strong>精確計算：</strong>$1 + r_{\text{real}} = \dfrac{1.0266}{1.01} = 1.016436 \implies r_{\text{real}} = \mathbf{1.64\%}$</li>
+      <li><strong>近似計算：</strong>$2.66\% - 1.00\% = \mathbf{1.66\%}$（低通膨下誤差僅 0.02%）</li>
+    </ul>
+  </div>
+</div>
+
+    <div class="page-footer-nav"><a href="sec5-4.html" class="btn btn-outline">← 5-4 有效年利率 EAR</a><a href="index.html" class="btn">回到課程總覽 →</a></div>
+  </main>
+  <footer class="site-footer">
+    第5章 貨幣的時間價值（Time Value of Money）互動式教學教材 · 支援 MathJax 公式渲染與 Desmos 動態函數圖形
+  </footer>
+  
+<script>
+  const elt55 = document.getElementById('calc55');
+  const calc55 = Desmos.GraphingCalculator(elt55, { expressions: true, settingsMenu: false });
+  calc55.setMathBounds({ left: -0.02, right: 0.55, bottom: -0.35, top: 0.15 });
+  calc55.setExpressions([
+    { id: 'rn', latex: 'r_n = 0.0266', sliderBounds: { min: 0, max: 0.50, step: 0.01 } },
+    { id: 'i0', latex: 'i_0 = 0.01', sliderBounds: { min: 0, max: 0.50, step: 0.01 } },
+    { id: 'exact', latex: 'y = \frac{r_n - x}{1 + x} \{x > -0.99\}', color: '#2563eb', lineWidth: 3 },
+    { id: 'approx', latex: 'y = r_n - x', color: '#ea580c', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
+    { id: 'zero', latex: 'y = 0', color: '#94a3b8', lineWidth: 1 },
+    { id: 'ptE', latex: '(i_0, \frac{r_n - i_0}{1 + i_0})', color: '#2563eb', showLabel: true, label: '精確解' },
+    { id: 'ptA', latex: '(i_0, r_n - i_0)', color: '#ea580c', showLabel: true, label: '近似解' }
+  ]);
+
+  function updateInf() {
+    const rn = (parseFloat(document.getElementById('inf_nom').value) || 0) / 100;
+    const inf = (parseFloat(document.getElementById('inf_i').value) || 0) / 100;
+    const exact = ((1 + rn) / (1 + inf) - 1) * 100;
+    const approx = (rn - inf) * 100;
+    const diff = Math.abs(approx - exact);
+    document.getElementById('inf_output').textContent =
+      `精確實質利率: ${exact.toFixed(2)}% ｜ 近似值: ${approx.toFixed(2)}% (誤差 ${diff.toFixed(2)}%)`;
+    calc55.setExpression({ id: 'rn', latex: `r_n = ${rn}` });
+    calc55.setExpression({ id: 'i0', latex: `i_0 = ${inf}` });
+    calc55.setMathBounds({
+      left: -0.02,
+      right: Math.max(0.25, inf + 0.1),
+      bottom: Math.min(-0.15, (approx/100) - 0.08),
+      top: Math.max(0.12, (rn) + 0.05)
+    });
+  }
+  ['inf_nom', 'inf_i'].forEach(id => document.getElementById(id).addEventListener('input', updateInf));
+</script>
+
+</body>
+</html>

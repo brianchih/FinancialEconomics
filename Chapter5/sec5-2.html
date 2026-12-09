@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-2 現值（Present Value）與折現現金流量 | 第5章 貨幣的時間價值</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">財務管理 / 財務經濟學 · Brealey, Myers &amp; Marcus 第9版 第5章</div>
+      <h1>5-2 現值（Present Value）與折現現金流量</h1>
+      <p>將未來現金流量折算為今日價值，建立跨期財務決策的共同基準</p>
+    </div>
+  </header>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="">課程總覽</a>
+<a href="sec5-1.html" class="">5-1 終值與複利</a>
+<a href="sec5-2.html" class="active">5-2 現值與折現</a>
+<a href="sec5-3.html" class="">5-3 年金與永續年金</a>
+<a href="sec5-4.html" class="">5-4 有效年利率 EAR</a>
+<a href="sec5-5.html" class="">5-5 通膨與實質利率</a>
+    </div>
+  </nav>
+  <main>
+    
+<div class="card">
+  <h2>5-2 求算一筆未來支付的現值（Present Value）</h2>
+  <p><strong>現值（PV）</strong>是未來現金流量在「今天」的價值。求算現值的過程稱為<strong>折現現金流量（Discounted Cash Flow, DCF）</strong>，所使用的利率 $r$ 稱為<strong>折現率（Discount Rate）</strong>或資金機會成本。</p>
+  <div class="formula-box">
+    $$PV = \frac{FV_t}{(1 + r)^t} = FV_t \times \underbrace{\frac{1}{(1 + r)^t}}_{\text{折現因子 (DF)}}$$
+  </div>
+  <p><strong>核心直覺：</strong>距離現在越遠（$t$ 越大），或折現率越高（$r$ 越大），折現因子越小，未來現金流量在今天的價值就越低。</p>
+</div>
+
+<div class="card">
+  <h2>Desmos 互動實驗室：現值折現衰減曲線（課本圖 5.2）</h2>
+  <p>觀察未來 $100 在不同折現率 $r$ 下的現值變化。調整 $r$ 滑桿，體驗高利率環境如何大幅壓低遠期現金流量的現值。</p>
+  <div class="desmos-wrapper">
+    <div class="desmos-header">
+      <span>Desmos 動態圖形：未來金額 $FV=100$ 的現值折現曲線</span>
+      <span>對照線：灰虛線為 $r=5\%$ 與 $r=15\%$</span>
+    </div>
+    <div id="calc52" class="calculator-box"></div>
+    <div class="control-panel">
+      <div class="control-group">
+        <label for="pv_fv">未來金額 FV ($)</label>
+        <input type="number" id="pv_fv" value="3000" step="100">
+      </div>
+      <div class="control-group">
+        <label for="pv_r">折現率 r (%)</label>
+        <input type="number" id="pv_r" value="8" step="0.5">
+      </div>
+      <div class="control-group">
+        <label for="pv_t">距離年數 t (年)</label>
+        <input type="number" id="pv_t" value="2" step="1">
+      </div>
+      <div class="result-badge" id="pv_output">現值 PV: $2,572.02 ｜ 折現因子: 0.8573</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>多期現金流量的現值與方案決策（例 5.4 與 例 5.7）</h2>
+  <div class="grid-2">
+    <div class="example-box">
+      <div class="example-title">例 5.4：Kangaroo vs. Turtle 汽車公司（利率 10%）</div>
+      <p>車價 $20,000：</p>
+      <ul style="margin-left:1.2rem; margin-top:0.4rem;">
+        <li><strong>Kangaroo 方案：</strong>今日付頭期款 $8,000，2 年後付尾款 $12,000。<br>
+        $$PV = \$8,000 + \frac{\$12,000}{(1.10)^2} = \$8,000 + \$9,917.36 = \mathbf{\$17,917.36}$$</li>
+        <li><strong>Turtle 方案：</strong>今日一次付清折扣價 $\mathbf{\$19,000}$。</li>
+      </ul>
+      <p style="margin-top:0.5rem;"><strong>決策：</strong>選擇 Kangaroo 方案，現值總成本省下 $1,082.64。</p>
+    </div>
+    <div class="example-box">
+      <div class="example-title">隱含報酬率反推：義大利政府 2 年期零息債券</div>
+      <p>面額 €1,000 的 2 年期 IOU 以 €992.34 出售，隱含年利率為何？</p>
+      <div style="margin-top:0.5rem;">
+        $$€992.34 \times (1 + r)^2 = €1,000$$
+        $$1 + r = \left(\frac{1,000}{992.34}\right)^{1/2} = 1.00385 \implies r = \mathbf{0.385\%}$$
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="page-footer-nav"><a href="sec5-1.html" class="btn btn-outline">← 5-1 終值與複利</a><a href="sec5-3.html" class="btn">5-3 年金與永續年金 →</a></div>
+  </main>
+  <footer class="site-footer">
+    第5章 貨幣的時間價值（Time Value of Money）互動式教學教材 · 支援 MathJax 公式渲染與 Desmos 動態函數圖形
+  </footer>
+  
+<script>
+  const elt52 = document.getElementById('calc52');
+  const calc52 = Desmos.GraphingCalculator(elt52, { expressions: true, settingsMenu: false });
+  calc52.setMathBounds({ left: -1, right: 21, bottom: -5, top: 115 });
+  calc52.setExpressions([
+    { id: 'r', latex: 'r = 0.08', sliderBounds: { min: 0, max: 0.25, step: 0.01 } },
+    { id: 't0', latex: 't_0 = 2', sliderBounds: { min: 0, max: 20, step: 1 } },
+    { id: 'curve', latex: 'y = \frac{100}{(1+r)^x} \{x \ge 0\}', color: '#0d9488', lineWidth: 3 },
+    { id: 'ref5', latex: 'y = \frac{100}{(1.05)^x} \{x \ge 0\}', color: '#94a3b8', lineStyle: Desmos.Styles.DASHED },
+    { id: 'ref15', latex: 'y = \frac{100}{(1.15)^x} \{x \ge 0\}', color: '#94a3b8', lineStyle: Desmos.Styles.DOTTED },
+    { id: 'pt', latex: '(t_0, \frac{100}{(1+r)^{t_0}})', color: '#0d9488', showLabel: true, label: '$100 現值' }
+  ]);
+
+  function updatePV() {
+    const fv = parseFloat(document.getElementById('pv_fv').value) || 0;
+    const r = (parseFloat(document.getElementById('pv_r').value) || 0) / 100;
+    const t = parseFloat(document.getElementById('pv_t').value) || 0;
+    const df = 1 / Math.pow(1 + r, t);
+    const pv = fv * df;
+    document.getElementById('pv_output').textContent =
+      `現值 PV: $${pv.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})} ｜ 折現因子: ${df.toFixed(4)}`;
+    calc52.setExpression({ id: 'r', latex: `r = ${r}` });
+    calc52.setExpression({ id: 't0', latex: `t_0 = ${t}` });
+  }
+  ['pv_fv', 'pv_r', 'pv_t'].forEach(id => document.getElementById(id).addEventListener('input', updatePV));
+</script>
+
+</body>
+</html>
