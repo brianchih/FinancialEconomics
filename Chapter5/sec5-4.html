@@ -92,12 +92,12 @@
   const calc54 = Desmos.GraphingCalculator(elt54, { expressions: true, settingsMenu: false });
   calc54.setMathBounds({ left: -0.02, right: 0.42, bottom: -0.02, top: 0.52 });
   calc54.setExpressions([
-    { id: 'm', latex: 'm = 12', sliderBounds: { min: 1, max: 365, step: 1 } },
-    { id: 'apr0', latex: 'a_0 = 0.12', sliderBounds: { min: 0.01, max: 0.40, step: 0.01 } },
-    { id: 'base', latex: 'y = x \{x \ge 0\}', color: '#dc2626', lineStyle: Desmos.Styles.DASHED, lineWidth: 2 },
-    { id: 'earCurve', latex: 'y = (1 + \frac{x}{m})^m - 1 \{x \ge 0\}', color: '#2563eb', lineWidth: 3 },
-    { id: 'contCurve', latex: 'y = e^x - 1 \{x \ge 0\}', color: '#059669', lineStyle: Desmos.Styles.DOTTED, lineWidth: 2.5 },
-    { id: 'pt', latex: '(a_0, (1 + \frac{a_0}{m})^m - 1)', color: '#2563eb', showLabel: true, label: '目前 EAR' }
+    { id: 'm', latex: String.raw`m = 12`, sliderBounds: { min: 1, max: 365, step: 1 } },
+    { id: 'apr0', latex: String.raw`a_0 = 0.12`, sliderBounds: { min: 0.01, max: 0.40, step: 0.01 } },
+    { id: 'base', latex: String.raw`y = x \left\{x \ge 0\right\}`, color: '#dc2626', lineStyle: Desmos.Styles.DASHED, lineWidth: 2 },
+    { id: 'earCurve', latex: String.raw`y = \left(1 + \frac{x}{m}\right)^m - 1 \left\{x \ge 0\right\}`, color: '#2563eb', lineWidth: 3 },
+    { id: 'contCurve', latex: String.raw`y = e^x - 1 \left\{x \ge 0\right\}`, color: '#059669', lineStyle: Desmos.Styles.DOTTED, lineWidth: 2.5 },
+    { id: 'pt', latex: String.raw`\left(a_0, \left(1 + \frac{a_0}{m}\right)^m - 1\right)`, color: '#2563eb', showLabel: true, label: '目前 EAR' }
   ]);
 
   function updateEAR() {

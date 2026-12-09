@@ -104,12 +104,12 @@
   const calc52 = Desmos.GraphingCalculator(elt52, { expressions: true, settingsMenu: false });
   calc52.setMathBounds({ left: -1, right: 21, bottom: -5, top: 115 });
   calc52.setExpressions([
-    { id: 'r', latex: 'r = 0.08', sliderBounds: { min: 0, max: 0.25, step: 0.01 } },
-    { id: 't0', latex: 't_0 = 2', sliderBounds: { min: 0, max: 20, step: 1 } },
-    { id: 'curve', latex: 'y = \frac{100}{(1+r)^x} \{x \ge 0\}', color: '#0d9488', lineWidth: 3 },
-    { id: 'ref5', latex: 'y = \frac{100}{(1.05)^x} \{x \ge 0\}', color: '#94a3b8', lineStyle: Desmos.Styles.DASHED },
-    { id: 'ref15', latex: 'y = \frac{100}{(1.15)^x} \{x \ge 0\}', color: '#94a3b8', lineStyle: Desmos.Styles.DOTTED },
-    { id: 'pt', latex: '(t_0, \frac{100}{(1+r)^{t_0}})', color: '#0d9488', showLabel: true, label: '$100 現值' }
+    { id: 'r', latex: String.raw`r = 0.08`, sliderBounds: { min: 0, max: 0.25, step: 0.01 } },
+    { id: 't0', latex: String.raw`t_0 = 2`, sliderBounds: { min: 0, max: 20, step: 1 } },
+    { id: 'curve', latex: String.raw`y = \frac{100}{(1+r)^x} \left\{x \ge 0\right\}`, color: '#0d9488', lineWidth: 3 },
+    { id: 'ref5', latex: String.raw`y = \frac{100}{(1.05)^x} \left\{x \ge 0\right\}`, color: '#94a3b8', lineStyle: Desmos.Styles.DASHED },
+    { id: 'ref15', latex: String.raw`y = \frac{100}{(1.15)^x} \left\{x \ge 0\right\}`, color: '#94a3b8', lineStyle: Desmos.Styles.DOTTED },
+    { id: 'pt', latex: String.raw`(t_0, \frac{100}{(1+r)^{t_0}})`, color: '#0d9488', showLabel: true, label: '$100 現值' }
   ]);
 
   function updatePV() {

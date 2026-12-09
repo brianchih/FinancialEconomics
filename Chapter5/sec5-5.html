@@ -108,13 +108,13 @@
   const calc55 = Desmos.GraphingCalculator(elt55, { expressions: true, settingsMenu: false });
   calc55.setMathBounds({ left: -0.02, right: 0.55, bottom: -0.35, top: 0.15 });
   calc55.setExpressions([
-    { id: 'rn', latex: 'r_n = 0.0266', sliderBounds: { min: 0, max: 0.50, step: 0.01 } },
-    { id: 'i0', latex: 'i_0 = 0.01', sliderBounds: { min: 0, max: 0.50, step: 0.01 } },
-    { id: 'exact', latex: 'y = \frac{r_n - x}{1 + x} \{x > -0.99\}', color: '#2563eb', lineWidth: 3 },
-    { id: 'approx', latex: 'y = r_n - x', color: '#ea580c', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
-    { id: 'zero', latex: 'y = 0', color: '#94a3b8', lineWidth: 1 },
-    { id: 'ptE', latex: '(i_0, \frac{r_n - i_0}{1 + i_0})', color: '#2563eb', showLabel: true, label: '精確解' },
-    { id: 'ptA', latex: '(i_0, r_n - i_0)', color: '#ea580c', showLabel: true, label: '近似解' }
+    { id: 'rn', latex: String.raw`r_n = 0.0266`, sliderBounds: { min: 0, max: 0.50, step: 0.01 } },
+    { id: 'i0', latex: String.raw`i_0 = 0.01`, sliderBounds: { min: 0, max: 0.50, step: 0.01 } },
+    { id: 'exact', latex: String.raw`y = \frac{r_n - x}{1 + x} \left\{x > -0.99\right\}`, color: '#2563eb', lineWidth: 3 },
+    { id: 'approx', latex: String.raw`y = r_n - x`, color: '#ea580c', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
+    { id: 'zero', latex: String.raw`y = 0`, color: '#94a3b8', lineWidth: 1 },
+    { id: 'ptE', latex: String.raw`\left(i_0, \frac{r_n - i_0}{1 + i_0}\right)`, color: '#2563eb', showLabel: true, label: '精確解' },
+    { id: 'ptA', latex: String.raw`(i_0, r_n - i_0)`, color: '#ea580c', showLabel: true, label: '近似解' }
   ]);
 
   function updateInf() {

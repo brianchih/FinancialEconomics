@@ -122,14 +122,14 @@
   const calc51 = Desmos.GraphingCalculator(elt51, { expressions: true, settingsMenu: false });
   calc51.setMathBounds({ left: -1, right: 22, bottom: -50, top: 1750 });
   calc51.setExpressions([
-    { id: 'P', latex: 'P = 100', sliderBounds: { min: 10, max: 500, step: 10 } },
-    { id: 'r', latex: 'r = 0.08', sliderBounds: { min: 0, max: 0.20, step: 0.01 } },
-    { id: 't0', latex: 't_0 = 20', sliderBounds: { min: 1, max: 20, step: 1 } },
-    { id: 'comp', latex: 'y = P(1+r)^x \{x \ge 0\}', color: '#1d4ed8', lineWidth: 3 },
-    { id: 'simp', latex: 'y = P(1+r \cdot x) \{x \ge 0\}', color: '#ea580c', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
-    { id: 'ref15', latex: 'y = 100(1.15)^x \{x \ge 0\}', color: '#94a3b8', lineStyle: Desmos.Styles.DOTTED },
-    { id: 'ptC', latex: '(t_0, P(1+r)^{t_0})', color: '#1d4ed8', showLabel: true, label: '複利終值' },
-    { id: 'ptS', latex: '(t_0, P(1+r \cdot t_0))', color: '#ea580c', showLabel: true, label: '單利終值' }
+    { id: 'P', latex: String.raw`P = 100`, sliderBounds: { min: 10, max: 500, step: 10 } },
+    { id: 'r', latex: String.raw`r = 0.08`, sliderBounds: { min: 0, max: 0.20, step: 0.01 } },
+    { id: 't0', latex: String.raw`t_0 = 20`, sliderBounds: { min: 1, max: 20, step: 1 } },
+    { id: 'comp', latex: String.raw`y = P(1+r)^x \left\{x \ge 0\right\}`, color: '#1d4ed8', lineWidth: 3 },
+    { id: 'simp', latex: String.raw`y = P(1+r \cdot x) \left\{x \ge 0\right\}`, color: '#ea580c', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
+    { id: 'ref15', latex: String.raw`y = 100(1.15)^x \left\{x \ge 0\right\}`, color: '#94a3b8', lineStyle: Desmos.Styles.DOTTED },
+    { id: 'ptC', latex: String.raw`(t_0, P(1+r)^{t_0})`, color: '#1d4ed8', showLabel: true, label: '複利終值' },
+    { id: 'ptS', latex: String.raw`(t_0, P(1+r \cdot t_0))`, color: '#ea580c', showLabel: true, label: '單利終值' }
   ]);
 
   function updateFV() {

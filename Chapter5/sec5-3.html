@@ -116,12 +116,12 @@
   const calc53 = Desmos.GraphingCalculator(elt53, { expressions: true, settingsMenu: false });
   calc53.setMathBounds({ left: -2, right: 52, bottom: -5000, top: 95000 });
   calc53.setExpressions([
-    { id: 'C', latex: 'C = 8000', sliderBounds: { min: 1000, max: 20000, step: 500 } },
-    { id: 'r', latex: 'r = 0.10', sliderBounds: { min: 0.01, max: 0.25, step: 0.01 } },
-    { id: 't0', latex: 't_0 = 3', sliderBounds: { min: 1, max: 50, step: 1 } },
-    { id: 'perp', latex: 'y = \frac{C}{r} \{x \ge 0\}', color: '#dc2626', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
-    { id: 'ann', latex: 'y = C\left(\frac{1}{r} - \frac{1}{r(1+r)^x}\right) \{x \ge 0\}', color: '#2563eb', lineWidth: 3 },
-    { id: 'pt', latex: '(t_0, C(\frac{1}{r} - \frac{1}{r(1+r)^{t_0}}))', color: '#2563eb', showLabel: true, label: '普通年金 PV' }
+    { id: 'C', latex: String.raw`C = 8000`, sliderBounds: { min: 1000, max: 20000, step: 500 } },
+    { id: 'r', latex: String.raw`r = 0.10`, sliderBounds: { min: 0.01, max: 0.25, step: 0.01 } },
+    { id: 't0', latex: String.raw`t_0 = 3`, sliderBounds: { min: 1, max: 50, step: 1 } },
+    { id: 'perp', latex: String.raw`y = \frac{C}{r} \left\{x \ge 0\right\}`, color: '#dc2626', lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
+    { id: 'ann', latex: String.raw`y = C\left(\frac{1}{r} - \frac{1}{r(1+r)^x}\right) \left\{x \ge 0\right\}`, color: '#2563eb', lineWidth: 3 },
+    { id: 'pt', latex: String.raw`(t_0, C\left(\frac{1}{r} - \frac{1}{r(1+r)^{t_0}}\right))`, color: '#2563eb', showLabel: true, label: '普通年金 PV' }
   ]);
 
   function updateAnn() {
