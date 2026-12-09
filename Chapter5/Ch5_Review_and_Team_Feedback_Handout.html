@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>財務經濟學課堂講義：第5章複習與各組商業提案財務診斷</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #0f766e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    header .container { max-width: 1080px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+    }
+    header h1 { font-size: 1.85rem; font-weight: 700; margin-bottom: 0.4rem; }
+    header p { color: #cbd5e1; font-size: 1rem; }
+
+    nav.toc {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    nav.toc .inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.6rem 1.5rem;
+    }
+    nav.toc a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    nav.toc a:hover { background: #eff6ff; color: var(--primary); }
+
+    main {
+      max-width: 1080px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    section.card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.8rem;
+      margin-bottom: 1.8rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #eff6ff;
+    }
+    h3 {
+      font-size: 1.12rem;
+      color: #0f172a;
+      margin: 1.3rem 0 0.6rem;
+    }
+    p { margin-bottom: 0.85rem; }
+    ul, ol { margin-left: 1.4rem; margin-bottom: 0.9rem; }
+    li { margin-bottom: 0.4rem; }
+
+    .formula-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary-light);
+      padding: 1rem 1.3rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+    .example-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.3rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+    .example-title {
+      font-weight: 700;
+      color: #b45309;
+      margin-bottom: 0.35rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.2rem;
+      margin: 0.8rem 0;
+    }
+    .team-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      margin-bottom: 1.3rem;
+      background: #fcfcfd;
+    }
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .team-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .team-tag {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+    }
+    .highlight-note {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      padding: 1rem 1.3rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+    }
+    th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media print {
+      nav.toc { display: none; }
+      body { background: #fff; }
+      section.card, .team-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="badge">財務經濟學 · 課堂重點講義（2026 年 12 月 9 日）</div>
+    <h1>第5章 貨幣的時間價值複習與各組創業提案財務診斷</h1>
+    <p>包含複利折現、年金計算、APR/EAR、費雪方程式，以及第 2、6、7、10、11、12 組提案與課堂市場交易提醒</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <a href="#part1">一、第5章核心複習</a>
+    <a href="#part2">二、各組提案與財務診斷</a>
+    <a href="#part3">三、模擬市場交易提醒</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 第一部分：第5章複習 -->
+  <section id="part1" class="card">
+    <h2>一、第 5 章：貨幣的時間價值（Time Value of Money）核心複習</h2>
+
+    <h3>1. 核心觀念與時間軸法則</h3>
+    <p>「今天的 $1」比「未來的 $1」更有價值，根本原因在於<strong>資金的機會成本（Opportunity Cost）</strong>：持有現金可進行投資並賺取報酬（機會成本即所有替代投資機會中報酬率最高者），若將現金閒置則無任何收益。</p>
+    <div class="formula-box">
+      <strong>時間軸移動法則（Time Travel Rules）：</strong>
+      <ul>
+        <li><strong>同點相加減原則：</strong>唯有位於<strong>同一時間點</strong>的現金流量，才能直接比較或加總。</li>
+        <li><strong>往未來移動（複利 Compounding）：</strong>乘以 $(1 + r)^t$，其中 $r$ 為折現率（機會成本），$t$ 為期數。</li>
+        <li><strong>往現在移動（折現 Discounting）：</strong>除以 $(1 + r)^t$。</li>
+      </ul>
+    </div>
+
+    <h3>2. 5-1 終值（Future Value, FV）與單複利比較</h3>
+    <div class="grid-2">
+      <div class="formula-box">
+        <strong>單利（Simple Interest）：</strong>僅以原始本金計息，呈<strong>線性成長</strong>。<br>
+        $$FV_{\text{simple}} = PV \times (1 + r \cdot t)$$
+      </div>
+      <div class="formula-box">
+        <strong>複利（Compound Interest）：</strong>前期利息併入本金「利滾利」，呈<strong>指數成長</strong>。<br>
+        $$FV_{\text{compound}} = PV \times (1 + r)^t$$
+      </div>
+    </div>
+    <div class="example-box">
+      <div class="example-title">課堂圖形對照與經典案例（曼哈頓島交易）</div>
+      <ul>
+        <li><strong>長期差異：</strong>當本金 $PV = \$100$、年利率 $r = 8\%$、歷經 $t = 20$ 年時，單利終值僅為 $\$260$，複利終值則高達約 $\$466.10$（接近兩倍）；若利率提高至 $15\%$，指數曲線與直線的差距更為懸殊。</li>
+        <li><strong>曼哈頓島案例：</strong>1626 年 Peter Minuit 以價值 $\$24$ 的物品買下曼哈頓島。若以 $8\%$ 年報酬率複利計算，經過 390 年（至 2016 年）價值約 $\$260\text{ 兆美元}$，至 2026 年滿 400 年則更為驚人，展現時間與複利的威力。</li>
+      </ul>
+    </div>
+
+    <h3>3. 5-2 現值（Present Value, PV）與折現現金流量（DCF）</h3>
+    <p>將未來現金流量折算為今日價值的過程稱為<strong>折現現金流量（DCF）</strong>，其中 $\frac{1}{(1+r)^t}$ 稱為<strong>折現因子（Discount Factor）</strong>。距離現在越遠（$t$ 越大）或折現率越高（$r$ 越大），折現因子越小，現值越低。</p>
+    <div class="formula-box">
+      $$PV = \frac{FV_t}{(1 + r)^t} = FV_t \times \frac{1}{(1 + r)^t}$$
+    </div>
+    <div class="example-box">
+      <div class="example-title">案例比較：Kangaroo vs. Turtle 汽車分期方案（車價 $20,000）</div>
+      <ul>
+        <li><strong>Kangaroo 方案：</strong>今日付頭期款 $\$8,000$，兩年後付尾款 $\$12,000$。在折現率 $r = 10\%$ 下，總現值為 $\$8,000 + \frac{\$12,000}{(1.10)^2} = \mathbf{\$17,917.36}$。</li>
+        <li><strong>Turtle 方案：</strong>今日一次付清折扣價 $\mathbf{\$19,000}$。</li>
+        <li><strong>決策與無差異臨界利率：</strong>在 $10\%$ 折現率下，Kangaroo 方案較划算；但若反推兩方案現值相等的臨界折現率，約為 <strong>$3.85\%$</strong>（低於此利率則一次付清較划算）。</li>
+      </ul>
+    </div>
+
+    <h3>4. 5-3 永續年金（Perpetuity）與年金（Annuity）</h3>
+    <p>適用於每隔相等時間支付固定金額 $C$ 的現金流量（如退休金、房貸月付額、公債票息）：</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">年金類型</th>
+          <th style="width:42%;">計算公式</th>
+          <th>特性與重點說明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>永續年金現值</strong><br>（Perpetuity）</td>
+          <td>$$PV = \frac{C}{r}$$</td>
+          <td>每期期末支付 $C$ 直到永遠。若首筆支付在 $k$ 年後發生，需再除以 $(1+r)^{k-1}$。</td>
+        </tr>
+        <tr>
+          <td><strong>普通年金現值</strong><br>（Ordinary Annuity）</td>
+          <td>$$PV = C \times \left[\frac{1}{r} - \frac{1}{r(1+r)^t}\right]$$</td>
+          <td>可視為兩筆永續年金之差。前 20～30 年貢獻絕大部分現值，遠期支付的邊際現值貢獻極小。</td>
+        </tr>
+        <tr>
+          <td><strong>普通年金終值</strong></td>
+          <td>$$FV = C \times \frac{(1+r)^t - 1}{r}$$</td>
+          <td>將普通年金現值乘以 $(1+r)^t$ 即可推得。</td>
+        </tr>
+        <tr>
+          <td><strong>到期年金</strong><br>（Annuity Due）</td>
+          <td>$$PV_{\text{AD}} = PV_{\text{annuity}} \times (1+r)$$<br>$$FV_{\text{AD}} = FV_{\text{annuity}} \times (1+r)$$</td>
+          <td>每期<strong>期初</strong>立即支付，比期末支付多賺（或少折現）一期利息。</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="example-box">
+      <div class="example-title">課堂例題：分期購車與退休儲蓄</div>
+      <ul>
+        <li><strong>購車分期（普通年金現值）：</strong>分 3 年、每年底支付 $\$8,000$、利率 $10\%$，現值為 $\$8,000 \times \left[\frac{1}{0.10} - \frac{1}{0.10(1.10)^3}\right] = \mathbf{\$19,894.82}$（若改為每年年初付款之到期年金，則為 $\$19,894.82 \times 1.10 = \mathbf{\$21,884.30}$）。</li>
+        <li><strong>退休複利儲蓄（到期年金終值）：</strong>每年年初投資 $\$429.59$、利率 $10\%$、持續 50 年，到期終值可累積至 $\mathbf{\$550,003.81}$。</li>
+      </ul>
+    </div>
+
+    <h3>5. 5-4 有效年利率（EAR）與年百分率（APR）</h3>
+    <div class="grid-2">
+      <div class="formula-box">
+        <strong>年百分率（APR）：</strong>依單利概念年化的報價利率。<br>
+        $$APR = \text{每期利率} \times m$$
+      </div>
+      <div class="formula-box">
+        <strong>有效年利率（EAR）：</strong>考慮期內複利後的真實年化報酬率。<br>
+        $$EAR = \left(1 + \frac{APR}{m}\right)^m - 1$$
+      </div>
+    </div>
+    <p><strong>範例：</strong>月利率 $1\%$（$m = 12$），名目報價 $APR = 1\% \times 12 = 12\%$，但有效年利率 $EAR = (1 + 0.01)^{12} - 1 = \mathbf{12.68\%}$。每年計息次數 $m$ 越多（如日複利 $m=365$ 趨近連續複利 $e^{APR}-1$），EAR 高出 APR 的幅度越大。</p>
+
+    <h3>6. 5-5 通貨膨脹與實質利率（費雪方程式 Fisher Equation）</h3>
+    <div class="formula-box">
+      <strong>精確費雪方程式：</strong>
+      $$1 + r_{\text{real}} = \frac{1 + r_{\text{nominal}}}{1 + i} \implies r_{\text{real}} = \frac{r_{\text{nominal}} - i}{1 + i}$$
+      <strong>近似公式（僅限低通膨時期）：</strong> $r_{\text{real}} \approx r_{\text{nominal}} - i$
+    </div>
+    <ul>
+      <li><strong>高通膨失效提醒：</strong>當通貨膨脹率 $i$ 極高（如超級通膨時期）時，精確解與近似解會大幅偏離，必須使用精確費雪方程式。</li>
+      <li><strong>範例（2015 年美國 Aa 級公司債）：</strong>名目殖利率 $2.66\%$、預期通膨率 $1.00\%$，精確實質利率為 $\frac{1.0266}{1.01} - 1 = \mathbf{1.64\%}$，近似值為 $2.66\% - 1.00\% = 1.66\%$（低通膨下誤差僅 $0.02\%$）。</li>
+      <li><strong>折現一致性原則：</strong><strong>名目現金流量</strong>必須用<strong>名目利率</strong>折現；<strong>實質現金流量</strong>必須用<strong>實質利率</strong>折現，嚴禁混用。</li>
+    </ul>
+  </section>
+
+  <!-- 第二部分：各組提案與財務診斷 -->
+  <section id="part2" class="card">
+    <h2>二、各組創業提案發表與第 1–5 章財務診斷建議</h2>
+    <p>本次課堂檢視各組商業模式，並從<strong>(1) 公司目標與治理、(2) 金融市場與機構、(3) 會計與財務報表、(4) 營運資金與杜邦績效、(5) 貨幣時間價值與資本預算</strong>五個維度提供診斷指導：</p>
+
+    <!-- 第2組 -->
+    <div class="team-card">
+      <div class="team-header">
+        <span class="team-title">第 2 組：OutfitAI 智慧穿搭媒合與數位衣櫃平台</span>
+        <span class="team-tag">AI 視覺分析 + 真人造型師</span>
+      </div>
+      <ul>
+        <li><strong>提案核心與商業模式：</strong>結合 AI 衣物辨識、數位衣櫃管理與真人造型師諮詢。收入來源包含造型師媒合抽成、品牌廣告/CPA 導購、以及會員訂閱（定價策略運用心理定價錨點：月費 $\$99$～$\$149$、年費 $\$1,490$；預估月總營收 $\$22,400$）。</li>
+        <li><strong>公司治理與隱私風險（Ch.1）：</strong>使用者上傳全身照與私人衣櫃涉及高度個資外洩風險；且媒合後買賣雙方極易透過 LINE/社群軟體私下聯繫導致「跳單」。<strong>建議：</strong>設計平台專屬數位衣櫃協作工具，強制造型師必須透過系統內建衣櫃進行搭配，提高雙方離開平台的轉換成本。</li>
+        <li><strong>成本結構與定價策略（Ch.2 &amp; Ch.3）：</strong>遠端視覺模型 API 具變動算力成本，若無限制開放免費使用，用戶越多虧損越大。<strong>建議：</strong>限制免費用戶每月最多 3 次體驗，鎖住變動成本上限；財務預估須扣除 AI 算力費、第三方金流手續費與團隊人力機會成本。</li>
+        <li><strong>績效與顧客終身價值（Ch.4 &amp; Ch.5）：</strong>純軟體平台無實體存貨、資產週轉率高，成敗取決於營業淨利率。計算訂閱制顧客終身價值（LTV）時，因大學生需求具明顯季節波動，<strong>不可當作永續年金高估</strong>，應以<strong>有限期年金現值</strong>折算。</li>
+      </ul>
+    </div>
+
+    <!-- 第6組 -->
+    <div class="team-card">
+      <div class="team-header">
+        <span class="team-title">第 6 組：淡江校園周邊店家團購直送與湊單免運平台</span>
+        <span class="team-tag">LINE 官方帳號串接 + 校園兼職外送</span>
+      </div>
+      <ul>
+        <li><strong>提案核心與商業模式：</strong>透過 LINE 官方帳號整合水源街、大田寮、北新路與大學城周邊小店，依系館與宿舍分區自動湊單免運，由具合法駕照的在校生擔任兼職外送員。收入為店家抽成（$6\%\sim12\%$）、消費者服務費（每筆 $\$5$）及首頁廣告月費（$\$3,000$/家）。</li>
+        <li><strong>代理治理與法律合規（Ch.1）：</strong>須解決不同系所學生湊單協調及外送延誤風險，並特別留意<strong>外送專法</strong>對平台與兼職外送員法律關係的規範。<strong>建議：</strong>設定固定午餐/晚餐結單時段與定點交接，提升配送效率。</li>
+        <li><strong>商業模式與單位經濟效益（Ch.2 &amp; Ch.3）：</strong>校園外送客單價低（約 $\$120$），單靠向學生收 $\$5$ 服務費難以覆蓋金流與行銷成本，核心獲利必須放在 B 端店家導流抽成。會計上，學生預付餐費屬<strong>代收代付（流動負債）</strong>，絕不可計入平台營收。</li>
+        <li><strong>營運資金與資本預算回收期（Ch.4 &amp; Ch.5）：</strong>若當天墊付店家貨款但第三方金流數日後才撥款，將產生現金轉換週期缺口，<strong>建議與店家約定「週結」</strong>。此外，大學每年僅約 36 週（扣除週末與寒暑假僅約 165～180 個上課日），若初期投入 $\$40,000\sim\$50,000$、每團淨賺 $\$30$，至少需完成約 <strong>$1,334$ 團</strong>才能回收期初成本並使淨現值（NPV）轉正。</li>
+      </ul>
+    </div>
+
+    <!-- 第7組 -->
+    <div class="team-card">
+      <div class="team-header">
+        <span class="team-title">第 7 組：校園便利智能寄物站</span>
+        <span class="team-tag">學期搬宿行李寄放 + 平日包裹/器材租借</span>
+      </div>
+      <ul>
+        <li><strong>提案核心：</strong>解決大學生寒暑假搬宿行李寄放與臨時置物需求，提供計時、計日與包月方案，結合電子鎖、監視設備與線上預約付款。</li>
+        <li><strong>風險控管與場地租金（Ch.1 &amp; Ch.2）：</strong>必須明訂違禁品管理規範（防範爆裂物或危險物品）並<strong>投保產物與責任險</strong>；高固定建置成本（智能櫃與控制系統初估需十萬至三十萬元）若使用率過低會被租金侵蝕現金流，<strong>建議避開高租金街邊店面，改與宿舍管理室或校內超商合作分潤</strong>。</li>
+        <li><strong>淡旺季財務與杜邦資產週轉（Ch.3 &amp; Ch.4）：</strong>寄物需求高度集中於寒暑假與學期初末，學期中平日易閒置。<strong>建議：</strong>學期中平日推出「社團器材日租」或「網購包裹代收（每次 $\$15$）」以拉高固定資產週轉率。</li>
+        <li><strong>資本預算（Ch.5）：</strong>應以購置智能櫃的期初資本支出，對比未來四年淡旺季分開估算之折現營業淨現金流量，計算專案<strong>淨現值（NPV）</strong>確認投資可行性。</li>
+      </ul>
+    </div>
+
+    <!-- 第10組 -->
+    <div class="team-card">
+      <div class="team-header">
+        <span class="team-title">第 10 組：大學生課業與生活任務外包媒合平台</span>
+        <span class="team-tag">技能變現 + 急件差別定價</span>
+      </div>
+      <ul>
+        <li><strong>提案核心：</strong>媒合時間與技能過剩的學生接案（筆記整理、簡報排版、問卷收集、代買排隊等），抽取 $15\%\sim20\%$ 服務費，並設計急件加價機制（24 小時內加收 $30\%$、6 小時內加收 $50\%$）。</li>
+        <li><strong>學術倫理與跳單防範（Ch.1）：</strong>最大生存紅線在於不得演變為「代寫作業、代寫報告或代考」，否則將遭校規與法律封殺。<strong>建議：</strong>服務條款明確禁止學術作弊，主打生活跑腿與合法資料整理，並採<strong>平台託管報酬（驗收後才撥款）</strong>防範私下交易與品質爭議。</li>
+        <li><strong>經濟學價格歧視與單筆試算（Ch.2 &amp; Ch.3）：</strong>急件加價符合「需求價格彈性」與價格歧視理論（期末考週或暴雨天發案者價格彈性極低），建議將急件溢價大部分回饋給接案同學以激勵快速接單。會計上發案者預付款在驗收前屬<strong>代收款項（流動負債）</strong>，且須提列退款準備。</li>
+        <li><strong>杜邦分析與 VIP 會員現值（Ch.4 &amp; Ch.5）：</strong>輕資產平台應追蹤急件訂單佔比與重複接單率。學生通常僅在期中、期末考月訂閱 VIP，若月費 $\$79$、連續訂閱 3 個月（月折現率 $1\%$），單一考季訂閱年金現值約為 $\$232.34$；若全校有 150 人訂閱，單一考季即可創造約 $\$34,850$ 現金流。</li>
+      </ul>
+    </div>
+
+    <!-- 第11組 -->
+    <div class="team-card">
+      <div class="team-header">
+        <span class="team-title">第 11 組：大學生二手教科書買賣交易平台</span>
+        <span class="team-tag">依系所課程分類 + 開學季集中交易</span>
+      </div>
+      <ul>
+        <li><strong>提案核心：</strong>依系所與課程名稱分類二手教科書，支援校內面交並抽取 $5\%\sim10\%$ 成交費，輔以賣家曝光置頂費與校園書局廣告。</li>
+        <li><strong>面交跳單與雙邊網絡外部性（Ch.1 &amp; Ch.2）：</strong>圖書館面交極易發生「現場取消訂單改付現金」的逃費行為，<strong>建議調整為基本媒合免費以衝大流量，改向賣家收曝光費或向買家收 $\$5$ 履約保障費</strong>。同時為克服新平台書源不足（雞生蛋問題），應於<strong>期末考週發起「舊書預售登記」</strong>，在寒暑假前鎖定下學期流動性。</li>
+        <li><strong>季節性現金流與三年期資本預算（Ch.3 – Ch.5）：</strong>全年約 $85\%$ 交易集中於每年 2 月與 9 月開學前後三週，其餘 10 個月幾乎無交易，財務預估必須按學期編列。若期初網站開發與推廣成本為 $\$150,000$，每半年（每學期）產生淨現金流 $\$40,000$，以半年折現率評估延續經營三年（6 期）的<strong>年金淨現值（NPV）</strong>是否為正。</li>
+      </ul>
+    </div>
+
+    <!-- 第12組 -->
+    <div class="team-card">
+      <div class="team-header">
+        <span class="team-title">第 12 組：高端社區寵物臨時照顧媒合平台</span>
+        <span class="team-tag">到府餵食遛狗 + 高信任安全機制</span>
+      </div>
+      <ul>
+        <li><strong>提案核心：</strong>針對雙北精華區（如大安區）飼主加班或旅遊需求，提供比傳統寵物旅館（日費 $\$880\sim\$1,500$）更低焦慮的到府照顧與遛寵服務，採訂單抽成與保姆進階月費（$\$199$）模式。</li>
+        <li><strong>財務診斷重點建議（Ch.1 – Ch.5）：</strong>
+          <ol>
+            <li><strong>保險與風險轉嫁：</strong>與產險公司合作投保寵物意外與居家責任險，降低飼主信任門檻。</li>
+            <li><strong>保姆專業認證徽章：</strong>建立保姆專業證照審核與認證徽章制度，並給予優先推薦排序。</li>
+            <li><strong>定價與獲利結構微調：</strong>重新核算抽成比例與保姆月費，確保足以覆蓋客服與保險成本並實現穩定獲利。</li>
+            <li><strong>產值與時間價值評估：</strong>評估每單位時間投入能創造的真實經濟附加價值與長期現金流現值。</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+
+    <p style="font-size:0.92rem; color:var(--muted);">* 註：第 8 組（樂齡社會生活服務平台）、第 9 組（智慧二手精品循環平台）及第 13 組將於下週課堂繼續報告。</p>
+  </section>
+
+  <!-- 第三部分：模擬市場交易提醒 -->
+  <section id="part3" class="card">
+    <h2>三、課堂預測市場交易與最終清算提醒</h2>
+    <div class="highlight-note">
+      <strong>⚠️ 投資決策與防範估值泡沫提醒：</strong>
+      <ul>
+        <li><strong>依據真實可行性清算：</strong>期末結算將依據各組提案的<strong>真實可行性與財務合理性</strong>進行清算。</li>
+        <li><strong>持續迭代提案：</strong>各組應根據課堂診斷建議，持續在課程討論版更新修正後的商業模式與財務試算，提升市場投資人信心。</li>
+        <li><strong>審慎判斷切勿盲目追高：</strong>目前盤面部分組別價格漲幅已高，請各位同學在交易時獨立評估各組基本面與執行門檻，避免陷入估值過高的價格泡沫。</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  財務經濟學課程講義 · 第5章貨幣時間價值複習與創業專案財務診斷 · 自動整理自課堂講授內容
+</footer>
+
+</body>
+</html>
