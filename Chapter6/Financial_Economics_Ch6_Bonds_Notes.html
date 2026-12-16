@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>財務經濟學 第六章：債券評價與市場實務筆記</title>
+  <!-- MathJax 設定 -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --accent: #0ea5e9;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --highlight-bg: #eff6ff;
+      --warn-bg: #fefce8;
+      --warn-border: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      padding: 2.25rem 2rem;
+      border-radius: 14px;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.25);
+    }
+
+    header .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.6rem;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 0.98rem;
+      opacity: 0.92;
+    }
+
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      border-left: 4px solid var(--secondary);
+      padding-left: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: #0f172a;
+      margin: 1.35rem 0 0.65rem;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    .callout {
+      background: var(--highlight-bg);
+      border-left: 4px solid var(--secondary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+
+    .formula-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .example-box {
+      border: 1px solid #bfdbfe;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .example-title {
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .prompt-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 1.1rem 1.35rem;
+      margin: 0.9rem 0;
+    }
+
+    .prompt-label {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
+    }
+
+    .prompt-text {
+      font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, monospace;
+      font-size: 0.93rem;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.9rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fafcff;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="tag">財務經濟學 ｜ 課程講義整理</div>
+      <h1>第六章：債券評價（Bond Valuation）與課堂專題實務</h1>
+      <p>延續第五章「貨幣的時間價值」，探討固定收益證券的現金流折現、殖利率計算、利率風險與期貨預測市場機制</p>
+    </header>
+
+    <!-- 一、債券基本概念與專有名詞 -->
+    <section>
+      <h2>一、債券的基本概念與核心專有名詞</h2>
+      <p>
+        <strong>債券（Bond）</strong>是一種<strong>固定收益證券（Fixed-Income Security）</strong>，也是發行人對債券持有者負有特定支付義務的債務憑證。投資人買進債券後，發行人必須依約定期支付利息，並在到期時償還本金。
+      </p>
+      <ul>
+        <li><strong>發行主體與期限：</strong>發行人可以是企業（公司債）或政府（公債）。政府債券依期限長短可分為<strong>國庫券（Treasury Bills，短期）</strong>與<strong>政府公債（Treasury Notes / Bonds，中長期）</strong>；一般債券存續期間短至數個月，長則可達 1 年、3 年、5 年、10 年甚至 100 年。</li>
+        <li><strong>信用評等（Credit Rating）：</strong>反映發行人違約（倒債）的可能性。信用越佳、違約風險越低的債券，其信用評等越高（例如政府債券通常具備最高信用評等）；信用評等較低的債券，發行人必須提供較高的利率（風險溢酬）才能吸引投資人購買。</li>
+      </ul>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">專有名詞</th>
+            <th>經濟意義與定義</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>面值（Face Value / Par Value）</strong></td>
+            <td>又稱「面額」或「本金」，指債券上所載明、於到期日必須償還給持有者的金額（常見基準如 $\$1,000$）。</td>
+          </tr>
+          <tr>
+            <td><strong>票面利息（Coupon Payment, $C$）</strong></td>
+            <td>發行人依約定期支付給債券持有者的固定利息金額。</td>
+          </tr>
+          <tr>
+            <td><strong>票面利率（Coupon Rate）</strong></td>
+            <td>以面值的百分比表示每年支付的利息比率：$\text{票面利率} = \frac{\text{年票面利息}}{\text{面值}}$。若無特別說明，預設為每年付息一次；若為半年付息一次，則每期支付年利息的一半。</td>
+          </tr>
+          <tr>
+            <td><strong>必要報酬率 / 折現率（$r$）</strong></td>
+            <td>反映市場上<strong>資金的機會成本（Opportunity Cost）</strong>，即投資人將資金投入其他同等風險標的所能獲得的最佳報酬率，用來將未來現金流折算為現值。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-warn">
+        <strong>重要觀念辨析：票面利率 $\neq$ 折現率</strong><br />
+        <strong>票面利率</strong>在債券發行時即已固定，其唯一功能是決定債券未來每一期會產生多少現金流量；而用來計算債券現值（價格）的<strong>折現率</strong>，則是隨市場資金供需變動的<strong>必要報酬率（資金機會成本）</strong>，兩者切勿混淆。
+      </div>
+    </section>
+
+    <!-- 二、債券定價模型與折現計算 -->
+    <section>
+      <h2>二、債券定價（Bond Pricing）與現金流折現</h2>
+      <p>
+        延續第五章<strong>貨幣的時間價值（Time Value of Money）</strong>，任何金融資產的合理價值（現值 $PV$），皆等於該資產未來所能產生之一連串預期現金流量，以投資人的<strong>必要報酬率（$r$）</strong>折現後的總和。
+      </p>
+
+      <div class="formula-box">
+        $$PV = \sum_{t=1}^{T} \frac{C}{(1 + r)^t} + \frac{F}{(1 + r)^T} = C \times \left[ \frac{1 - (1 + r)^{-T}}{r} \right] + \frac{F}{(1 + r)^T}$$
+        <div style="font-size: 0.88rem; color: var(--muted); margin-top: 0.4rem;">
+          其中，$C$ 為每期票面利息，$F$ 為到期面值，$r$ 為每期必要報酬率（折現率），$T$ 為總付息期數。
+        </div>
+      </div>
+
+      <div class="example-box">
+        <span class="example-title">課堂範例 1：年付息公債定價（教科書圖 6.1）</span>
+        <p>
+          假設一張 2018 年到期的 3 年期公債於 2015 年發行，面值 $F = \$1,000$，票面利率為 $1.25\%$（每年付息一次），市場必要報酬率（折現率）為 $r = 1.194\%$：
+        </p>
+        <ul>
+          <li>每年票面利息：$C = \$1,000 \times 1.25\% = \$12.5$</li>
+          <li>各期現金流：第 1 年 $\$12.5$、第 2 年 $\$12.5$、第 3 年 $\$1,000 + \$12.5 = \$1,012.5$</li>
+        </ul>
+        <div class="formula-box">
+          $$PV = \frac{12.5}{(1 + 0.01194)^1} + \frac{12.5}{(1 + 0.01194)^2} + \frac{1012.5}{(1 + 0.01194)^3} \approx \$1,001.64$$
+        </div>
+        <p>
+          <strong>經濟解讀：</strong>由於該債券提供的票面利率（$1.25\%$）高於市場資金的機會成本（$1.194\%$），投資人願意以高於面值的<strong>溢價（$\$1,001.64$，即面值的 $100.164\%$）</strong>買入。
+        </p>
+      </div>
+
+      <div class="example-box">
+        <span class="example-title">課堂範例 2：半年付息一次的債券定價</span>
+        <p>
+          承上例，若該 3 年期債券改為<strong>每半年付息一次</strong>，則總期數變為 $T = 3 \times 2 = 6$ 期，每期利息為 $C / 2 = \$6.25$，每期折現率為 $r / 2 = 1.194\% / 2 = 0.597\%$：
+        </p>
+        <div class="formula-box">
+          $$PV = \sum_{t=1}^{6} \frac{6.25}{(1 + 0.00597)^t} + \frac{1000}{(1 + 0.00597)^6} \approx \$1,001.65$$
+        </div>
+        <p>
+          <strong>經濟解讀：</strong>複利與收息的頻率越高，投資人越早拿回現金流進行再投資，因此債券現值會略高於年付息債券（$\$1,001.65 > \$1,001.64$）。
+        </p>
+      </div>
+
+      <div class="example-box">
+        <span class="example-title">課堂範例 3：市場利率大幅上升時的折價現象</span>
+        <p>
+          若上述面值 $\$1,000$、票面利率 $1.25\%$、年付息一次的 3 年期公債，在市場必要報酬率上升至 $r = 10\%$ 時，其合理價值為：
+        </p>
+        <div class="formula-box">
+          $$PV = \frac{12.5}{(1.10)^1} + \frac{12.5}{(1.10)^2} + \frac{1012.5}{(1.10)^3} \approx \$782.40$$
+        </div>
+        <p>
+          <strong>經濟解讀：</strong>當市場利率高達 $10\%$ 時，票面利率僅 $1.25\%$ 的舊債券必須以<strong>折價（$\$782.40$，即面值的 $78.24\%$）</strong>出售，才能讓買方獲得相當於 $10\%$ 的市場必要報酬率。
+        </p>
+      </div>
+    </section>
+
+    <!-- 三、債券價格、殖利率與利率風險 -->
+    <section>
+      <h2>三、債券價格與利率的反向關係（利率風險）</h2>
+      <p>
+        債券價格與市場利率（必要報酬率）之間呈現<strong>嚴格的反向變動關係</strong>，這也是債券投資人面臨<strong>利率風險（Interest Rate Risk）</strong>的核心來源：
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>利率條件比較</th>
+            <th>債券交易價格狀態</th>
+            <th>經濟直覺</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>$\text{必要報酬率 } (r) < \text{票面利率}$</td>
+            <td><strong>溢價發行 / 交易</strong> ($PV > F$)</td>
+            <td>債券配息優於市場機會成本，買方願出高於面值的價格搶購。</td>
+          </tr>
+          <tr>
+            <td>$\text{必要報酬率 } (r) = \text{票面利率}$</td>
+            <td><strong>平價發行 / 交易</strong> ($PV = F$)</td>
+            <td>債券配息恰等於市場機會成本，面值即為公平市價。</td>
+          </tr>
+          <tr>
+            <td>$\text{必要報酬率 } (r) > \text{票面利率}$</td>
+            <td><strong>折價發行 / 交易</strong> ($PV < F$)</td>
+            <td>債券配息低於市場機會成本，必須降價出售以補償買方。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>存續期間與利率敏感度（教科書圖 6.5）：</strong><br />
+        比較<strong>3 年期</strong>與<strong>30 年期</strong>（票面利率同為 $1.25\%$）的債券價格曲線：兩條曲線會在市場必要報酬率等於票面利率（$1.25\%$）處相交於面值 $\$1,000$。一旦市場利率偏離 $1.25\%$，<strong>長期債券因為未來現金流折現的期數更長，其價格對利率變動的敏感度（波動幅度）遠大於短期債券</strong>，因此長期債券承擔較高的利率風險。
+      </div>
+    </section>
+
+    <!-- 四、債券收益率：當期收益率 vs. 到期收益率 -->
+    <section>
+      <h2>四、債券收益率指標：當期收益率與到期收益率（YTM）</h2>
+      <p>
+        實務上評估債券投資報酬時，必須區分<strong>當期收益率</strong>與<strong>到期收益率</strong>：
+      </p>
+      <ul>
+        <li>
+          <strong>當期收益率（Current Yield）：</strong>僅衡量每年領取的票面利息相對於目前買入市價的比率，未考量到期時的資本利得或損失。
+          <div class="formula-box">
+            $$\text{當期收益率} = \frac{\text{年票面利息 } (C)}{\text{債券市價 } (P_0)}$$
+          </div>
+        </li>
+        <li>
+          <strong>到期收益率（Yield to Maturity, YTM）：</strong>指使債券未來所有現金流（每期利息與到期面值）的折現值，恰好等於當前債券市價（$P_0$）的內部報酬率（$r$），也是衡量債券持有至到期之真實年化報酬率。
+          <div class="formula-box">
+            $$P_0 = \sum_{t=1}^{T} \frac{C}{(1 + \text{YTM})^t} + \frac{F}{(1 + \text{YTM})^T}$$
+          </div>
+        </li>
+      </ul>
+
+      <div class="example-box">
+        <span class="example-title">課堂範例 4：計算當期收益率與到期收益率（YTM）</span>
+        <p>
+          假設一張 3 年期債券，面值 $F = \$1,000$，票面利率為 $10\%$（年付息 $C = \$100$），目前市場交易價格為 $P_0 = \$1,200$：
+        </p>
+        <ol>
+          <li>
+            <strong>當期收益率：</strong>
+            $$\text{當期收益率} = \frac{\$100}{\$1,200} \approx 8.33\%$$
+          </li>
+          <li>
+            <strong>到期收益率（YTM）：</strong>求解滿足下列方程式的折現率 $r$（可透過 Excel 財務函數 <code>RATE</code> 或「規劃求解 Solver」反推）：
+            $$1200 = \frac{100}{(1 + r)^1} + \frac{100}{(1 + r)^2} + \frac{1100}{(1 + r)^3} \implies \text{YTM} \approx 2.94\%$$
+          </li>
+        </ol>
+        <p>
+          <strong>經濟解讀：</strong>投資人以 $\$1,200$ 溢價買入，雖然每年領取 $\$100$ 利息（當期收益率 $8.33\%$），但 3 年後到期僅能拿回面值 $\$1,000$，產生 $\$200$ 的到期資本損失，因此整體持有至到期的真實報酬率（YTM）僅為 $2.94\%$。
+        </p>
+      </div>
+    </section>
+
+    <!-- 五、課程專題：CFO 創新提案與預測市場實務 -->
+    <section>
+      <h2>五、課程專題實務：期貨預測市場機制與 AI 產品原型開發</h2>
+      <h3>1. 預測市場多空交易與零和結算機制</h3>
+      <ul>
+        <li><strong>合約價格的經濟意義：</strong>各組提案合約價格介於 $0$ 至 $100$ 元，反映全班市場對該商業模式「可行性機率（$0\% \sim 100\%$）」的集體預期。</li>
+        <li><strong>多空雙向交易（無需先持有即可賣空）：</strong>
+          <ul>
+            <li><strong>做空（Short）：</strong>若認為某提案可行性被高估（例如市價炒高至 $\$100$），投資人可直接賣出 $1$ 口（部位為 $-1$ 口）。若期末結算均價為 $\$50$，投資人以 $\$50$ 買回平倉，每股獲利 $\$100 - \$50 = \$50$。</li>
+            <li><strong>做多（Long）：</strong>若以 $\$100$ 買進 $1$ 口（部位為 $+1$ 口），期末結算價若為 $\$50$，平倉後每股虧損 $\$50 - \$100 = -\$50$。</li>
+          </ul>
+        </li>
+        <li><strong>零和賽局（Zero-Sum Game）：</strong>期貨市場中一方的獲利即為另一方的虧損，交易者應依據財務可行性與風控嚴謹度進行理性定價，而非盲目追高。</li>
+      </ul>
+
+      <h3>2. 商業簡報溝通與 AI 互動式網頁原型（MVP）作業規範</h3>
+      <ul>
+        <li><strong>明確區分溝通對象（Stakeholders）：</strong>製作宣傳影片或簡報時，需針對不同受眾區隔訴求——<strong>投資人／加盟主</strong>關注固定成本、損益兩平點（BEP）與獲利模式；<strong>供給端合作夥伴</strong>（如設計師、外送員）關注接單效率與抽成；<strong>終端消費者</strong>關注痛點解決、價格與安全保障。</li>
+        <li><strong>財務驗證與 AI 網站原型製作：</strong>各組需依據財務診斷建議優化 $300$ 字提案內容，並利用生成式 AI 工具（如 Gemini、ChatGPT、Claude）根據財務驗證文件生成<strong>「互動式入口網站原型（HTML 單一檔案）」</strong>，具體呈現服務預約流程、定價方案、財務試算邏輯與風險控管機制，於下週上傳至課程討論版進行展示與評估。</li>
+      </ul>
+
+      <h3>3. 給同學的 AI 網站原型開發參考提示詞（Prompts）</h3>
+      <p>
+        同學在操作 Gemini、ChatGPT 或 Claude 時，建議先<strong>上傳該組的「財務驗證 PDF／Word 檔」</strong>，再依據開發階段選用以下提示詞（將 <code>[ ]</code> 內的文字替換為各組實際內容即可）：
+      </p>
+
+      <div class="prompt-card">
+        <span class="prompt-label">階段一：財務模型診斷與 MVP 架構規劃（先確認邏輯再寫程式）</span>
+        <div class="prompt-text">請閱讀我上傳的提案與財務驗證文件。我們的目標客群是【淡江大學學生及教職員】，產品／服務名稱為【填寫專案名稱】。
+請以創投分析師與產品經理的角度完成兩件事：
+1. 檢視我們的定價方案、固定成本與損益兩平點（BEP）假設是否合理，並提出具體的財務優化建議。
+2. 為我們規劃一個「第一階段最小可行性產品（MVP）」的互動式入口網站架構，說明網站應該包含哪些分頁與互動功能，才能同時讓【使用者】體驗核心服務，並讓【投資人】看懂我們的獲利模式與風險控管。</div>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-label">階段二：生成單一 HTML 互動式網站原型（可直接下載上傳討論版）</span>
+        <div class="prompt-text">請根據上述規劃與附件中的財務數據，直接幫我撰寫一個完整的「單一 HTML 檔案（包含內嵌 CSS 與 JavaScript）」，作為我們向投資人簡報的互動式網站原型（Mockup）。
+
+網站需具備以下四個互動區塊（可用頂部導覽列切換）：
+1. 【核心服務與即時狀態體驗】：模擬使用者實際操作流程（例如：【選擇校區／地點、方案預約、模擬付款方式如 LINE Pay／Apple Pay，並即時產生預約編號或狀態更新】）。
+2. 【收費標準與方案比較】：清楚列出各層級方案價格與權益，並提供「互動式費用試算器」，讓使用者勾選條件後即時算出應付金額。
+3. 【投資人專區：財務驗證與損益兩平試算】：將我們附件中的固定成本、變動成本、客單價與抽成比例做成「互動拉桿（Slider）」，讓投資人現場調整每日訂單量或轉換率時，網頁能即時計算並顯示每月淨利與損益兩平點（BEP）。
+4. 【營運規範與風險控管】：條列平台如何處理安全驗證、糾紛機制與初期推廣風險對策。
+
+設計要求：介面請採用現代化、乾淨專業的商業風格（支援手機與電腦版面自適應），所有按鈕與試算功能都必須能實際點擊互動，不要只放靜態文字。完成後請提供完整程式碼，讓我能直接儲存為 .html 檔案並用瀏覽器開啟。</div>
+      </div>
+
+      <div class="prompt-card">
+        <span class="prompt-label">階段三：針對多邊平台（雙邊市場）的視角切換進階提示詞</span>
+        <div class="prompt-text">因為我們的商業模式屬於多邊平台（同時包含【消費者端】與【供給端夥伴／加盟主】，以及【投資人】），請幫我在剛剛的 HTML 網站上方增加一個「檢視視角切換器（Switch View）」：
+- 切換到【消費者視角】時：強調痛點解決、操作便利性、安全保障與透明價格。
+- 切換到【合作夥伴／加盟主視角】時：強調接單收益試算、平台抽成比例與客源導流效益。
+- 切換到【投資人視角】時：顯示單位經濟效益（LTV / CAC）、固定成本結構、每日保本單量與擴張規劃。
+請幫我修改並輸出更新後的完整單一 HTML 程式碼。</div>
+      </div>
+    </section>
+
+    <footer>
+      財務經濟學課程筆記 ｜ 內容依據課堂講授與財務定價理論整理
+    </footer>
+  </div>
+</body>
+</html>
