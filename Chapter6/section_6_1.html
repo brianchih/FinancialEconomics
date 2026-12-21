@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6-1 債券專有名詞與收益率 | 第6章 債券評價</title>
+    <style>
+:root {
+    --primary-navy: #0F172A;
+    --accent-blue: #0284C7;
+    --accent-teal: #0D9488;
+    --accent-amber: #D97706;
+    --accent-purple: #7C3AED;
+    --accent-rose: #E11D48;
+    --bg-light: #F8FAFC;
+    --card-border: #E2E8F0;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+    line-height: 1.8;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary-navy), #1E293B);
+    color: white;
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+header p {
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: #94A3B8;
+    max-width: 820px;
+}
+
+.navbar {
+    background: white;
+    border-bottom: 1px solid var(--card-border);
+    padding: 0.75rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.navbar a:hover {
+    background-color: #E0F2FE;
+    color: var(--accent-blue);
+}
+
+.navbar a.active {
+    background-color: var(--primary-navy);
+    color: white;
+}
+
+.container {
+    max-width: 1040px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.section-badge {
+    display: inline-block;
+    background-color: var(--accent-blue);
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.section-badge.teal { background-color: var(--accent-teal); }
+.section-badge.amber { background-color: var(--accent-amber); }
+.section-badge.purple { background-color: var(--accent-purple); }
+.section-badge.rose { background-color: var(--accent-rose); }
+
+.card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    padding: 2.2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.card h2 {
+    color: var(--primary-navy);
+    margin-top: 0;
+    border-bottom: 2px solid #F1F5F9;
+    padding-bottom: 12px;
+    font-size: 1.55rem;
+}
+
+.topic-question {
+    background-color: #F0F9FF;
+    border-left: 5px solid var(--accent-blue);
+    padding: 1.1rem 1.4rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--primary-navy);
+    margin-bottom: 1.5rem;
+}
+
+.warning-box {
+    background-color: #FFF1F2;
+    border-left: 5px solid var(--accent-rose);
+    padding: 1.1rem 1.4rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+}
+
+.life-case-box {
+    background-color: #FFFBEB;
+    border-left: 5px solid var(--accent-amber);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+}
+
+.life-case-box h3 {
+    margin-top: 0;
+    color: #92400E;
+    font-size: 1.15rem;
+}
+
+.math-box {
+    background-color: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 1.12rem;
+    color: var(--primary-navy);
+}
+
+.fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+    font-size: 0.95em;
+}
+.fraction .num {
+    border-bottom: 1.5px solid var(--primary-navy);
+    padding: 0 6px 2px;
+}
+.fraction .den {
+    padding: 2px 6px 0;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+}
+
+.box {
+    background-color: #F8FAFC;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 1.4rem;
+}
+
+.box h3 {
+    margin-top: 0;
+    color: var(--primary-navy);
+    font-size: 1.18rem;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 6px;
+}
+
+.nav-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: all 0.25s ease;
+}
+
+.nav-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    border-color: var(--accent-blue);
+}
+
+.nav-card-footer {
+    margin-top: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    font-size: 0.92rem;
+}
+
+.arrow {
+    display: inline-block;
+    margin: 0 6px;
+    color: var(--accent-blue);
+    font-weight: bold;
+}
+.arrow::after { content: "➔"; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.2rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+th, td {
+    border: 1px solid var(--card-border);
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+th {
+    background-color: var(--primary-navy);
+    color: white;
+}
+
+tr:nth-child(even) { background-color: #F8FAFC; }
+
+.page-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--card-border);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-navy);
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.btn:hover { background-color: var(--accent-blue); }
+
+.btn.secondary {
+    background-color: white;
+    color: var(--primary-navy);
+    border: 1px solid var(--card-border);
+}
+.btn.secondary:hover {
+    background-color: #F1F5F9;
+}
+
+.calc-panel {
+    background-color: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 1.2rem;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.calc-panel label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--primary-navy);
+}
+
+.calc-panel input, .calc-panel select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #94A3B8;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.calc-result {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-blue);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-navy);
+}
+
+footer {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    border-top: 1px solid var(--card-border);
+    margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.7rem; }
+}
+</style>
+</head>
+<body>
+    <header>
+        <h1>6-1 債券專有名詞與收益率</h1>
+        <p>分辨票面利率、當期收益率（Current Yield）與到期收益率（YTM）</p>
+    </header>
+    <nav class="navbar"><a href="./index.html">主目錄</a><a href="./section_6_1.html" class="active">6-1 專有名詞與收益率</a><a href="./section_6_2.html">6-2 債券訂價與反向變動</a><a href="./section_6_3.html">6-3 利率風險與價格路徑</a><a href="./section_6_4.html">6-4 收益曲線與通膨TIPS</a><a href="./section_6_5.html">6-5 債券評等與公司債</a></nav>
+    <div class="container">
+        
+<div class="card">
+    <span class="section-badge">節次 6-1 學習目標</span>
+    <h2>分辨票面利率、當期收益率和到期收益率的不同</h2>
+    <div class="grid-2">
+        <div class="box">
+            <h3>核心債券專有名詞</h3>
+            <ul>
+                <li><strong>債券（Bond）：</strong>發行人有義務對債券持有者做特定支付的一種債務證券。</li>
+                <li><strong>面值（Face Value / Par Value）：</strong>又稱面額或本金，指於債券到期日償還的金額（課本範例常為 $1,000）。</li>
+                <li><strong>票面利息（Coupon）：</strong>定期支付給債券持有者的固定利息金額。</li>
+                <li><strong>票面利率（Coupon Rate）：</strong>以面值百分比表示的每年利息支付比例。</li>
+            </ul>
+        </div>
+        <div class="box">
+            <h3>三種「利率／收益率」大對決</h3>
+            <ul>
+                <li><strong>票面利率：</strong>決定「每年領多少利息錢」，發行時即固定。</li>
+                <li><strong>當期收益率（Current Yield）：</strong>每年票面利息支付除以當前債券市價。</li>
+                <li><strong>到期收益率（YTM, Yield to Maturity）：</strong>使債券未來所有現金流現值等於當前市價的折現率 <i>r</i>。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <strong>嚴重提示（最常見的考試陷阱）：</strong><br>
+        <strong>票面利率並不是用來求算現值的折現率！</strong>票面利率只是告訴我們債券未來將會產生的現金流量。由於票面利率也是以百分比（%）表示，初學者非常容易把它誤當成折現率使用。
+    </div>
+</div>
+
+<div class="card">
+    <span class="section-badge teal">課本範例解析</span>
+    <h2>範例：3 年期 10% 債券之當期收益率與 YTM</h2>
+    <p>一張每年支付票面利息 <strong>10%</strong> 的債券，面值是 <strong>$1,000</strong>，<strong>3 年</strong>到期，目前債券市價為 <strong>$1,200</strong>（溢價交易）。</p>
+    <ul>
+        <li><strong>每年票面利息：</strong> $1,000 × 10% = <strong>$100</strong></li>
+        <li><strong>當期收益率（Current Yield）：</strong></li>
+    </ul>
+    <div class="math-box">
+        Current Yield = <span class="fraction"><span class="num">$100</span><span class="den">$1,200</span></span> = 0.083 = <strong>8.3%</strong>
+    </div>
+    <p><strong>到期收益率（YTM = <i>r</i>）：</strong>尋找能讓未來現金流現值等於市價 $1,200 的折現率：</p>
+    <div class="math-box">
+        PV(2.94%) =
+        <span class="fraction"><span class="num">$100</span><span class="den">1.0294</span></span> +
+        <span class="fraction"><span class="num">$100</span><span class="den">(1.0294)<sup>2</sup></span></span> +
+        <span class="fraction"><span class="num">$1,100</span><span class="den">(1.0294)<sup>3</sup></span></span>
+        = <strong>$1,200</strong>
+    </div>
+    <p>因此，如果你以 $1,200 買入這張 3 年期債券，<strong>到期收益率（YTM）便只有 2.94%</strong>（低於當期收益率 8.3% 與票面利率 10%），因為到期時你只能拿回 $1,000 本金，會承受 $200 的資本損失。</p>
+
+    <div class="life-case-box">
+        <h3>生活案例：買台灣人瘋搶的「美債 ETF」或高配息公司債</h3>
+        <p>假設你在銀行看到一張「<strong>年配息 6%</strong>」的知名企業債券，但因為市場搶購，申購價格漲到了 <strong>面值的 110%</strong>。很多長輩會以為：「太棒了，我有 6% 收益！」但實際上：</p>
+        <ul>
+            <li>你的<strong>當期收益率</strong>只有 6 ÷ 110 = <strong>5.45%</strong>。</li>
+            <li>更關鍵的是，如果你抱到到期，只能拿回 100% 的本金，代表這幾年要倒貼 10% 的價差！你真正鎖定的報酬率是<strong>到期收益率（YTM）</strong>，可能只剩 <strong>3%～4%</strong>，絕不是DM上印的「票面利率 6%」。</li>
+        </ul>
+    </div>
+
+    <div class="page-nav">
+        <a href="./index.html" class="btn secondary">← 返回主目錄</a>
+        <a href="./section_6_2.html" class="btn">下一節：6-2 債券訂價與反向變動 →</a>
+    </div>
+</div>
+
+    </div>
+    <footer>
+        <p>參考教材：Brealey, Myers, Allen &amp; Edmans — <i>Fundamentals of Corporate Finance</i> (9th Edition, Chapter 6 債券評價)</p>
+        <p>製作：財務經濟學數位教學教材庫</p>
+    </footer>
+</body>
+</html>

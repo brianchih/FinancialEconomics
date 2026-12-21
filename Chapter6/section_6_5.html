@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6-5 債券評等與公司債 | 第6章 債券評價</title>
+    <style>
+:root {
+    --primary-navy: #0F172A;
+    --accent-blue: #0284C7;
+    --accent-teal: #0D9488;
+    --accent-amber: #D97706;
+    --accent-purple: #7C3AED;
+    --accent-rose: #E11D48;
+    --bg-light: #F8FAFC;
+    --card-border: #E2E8F0;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+    line-height: 1.8;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary-navy), #1E293B);
+    color: white;
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+header p {
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: #94A3B8;
+    max-width: 820px;
+}
+
+.navbar {
+    background: white;
+    border-bottom: 1px solid var(--card-border);
+    padding: 0.75rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.navbar a:hover {
+    background-color: #E0F2FE;
+    color: var(--accent-blue);
+}
+
+.navbar a.active {
+    background-color: var(--primary-navy);
+    color: white;
+}
+
+.container {
+    max-width: 1040px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.section-badge {
+    display: inline-block;
+    background-color: var(--accent-blue);
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.section-badge.teal { background-color: var(--accent-teal); }
+.section-badge.amber { background-color: var(--accent-amber); }
+.section-badge.purple { background-color: var(--accent-purple); }
+.section-badge.rose { background-color: var(--accent-rose); }
+
+.card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    padding: 2.2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.card h2 {
+    color: var(--primary-navy);
+    margin-top: 0;
+    border-bottom: 2px solid #F1F5F9;
+    padding-bottom: 12px;
+    font-size: 1.55rem;
+}
+
+.topic-question {
+    background-color: #F0F9FF;
+    border-left: 5px solid var(--accent-blue);
+    padding: 1.1rem 1.4rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--primary-navy);
+    margin-bottom: 1.5rem;
+}
+
+.warning-box {
+    background-color: #FFF1F2;
+    border-left: 5px solid var(--accent-rose);
+    padding: 1.1rem 1.4rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+}
+
+.life-case-box {
+    background-color: #FFFBEB;
+    border-left: 5px solid var(--accent-amber);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+}
+
+.life-case-box h3 {
+    margin-top: 0;
+    color: #92400E;
+    font-size: 1.15rem;
+}
+
+.math-box {
+    background-color: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 1.12rem;
+    color: var(--primary-navy);
+}
+
+.fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+    font-size: 0.95em;
+}
+.fraction .num {
+    border-bottom: 1.5px solid var(--primary-navy);
+    padding: 0 6px 2px;
+}
+.fraction .den {
+    padding: 2px 6px 0;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+}
+
+.box {
+    background-color: #F8FAFC;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 1.4rem;
+}
+
+.box h3 {
+    margin-top: 0;
+    color: var(--primary-navy);
+    font-size: 1.18rem;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 6px;
+}
+
+.nav-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: all 0.25s ease;
+}
+
+.nav-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    border-color: var(--accent-blue);
+}
+
+.nav-card-footer {
+    margin-top: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    font-size: 0.92rem;
+}
+
+.arrow {
+    display: inline-block;
+    margin: 0 6px;
+    color: var(--accent-blue);
+    font-weight: bold;
+}
+.arrow::after { content: "➔"; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.2rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+th, td {
+    border: 1px solid var(--card-border);
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+th {
+    background-color: var(--primary-navy);
+    color: white;
+}
+
+tr:nth-child(even) { background-color: #F8FAFC; }
+
+.page-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--card-border);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-navy);
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.btn:hover { background-color: var(--accent-blue); }
+
+.btn.secondary {
+    background-color: white;
+    color: var(--primary-navy);
+    border: 1px solid var(--card-border);
+}
+.btn.secondary:hover {
+    background-color: #F1F5F9;
+}
+
+.calc-panel {
+    background-color: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 1.2rem;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.calc-panel label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--primary-navy);
+}
+
+.calc-panel input, .calc-panel select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #94A3B8;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.calc-result {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-blue);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-navy);
+}
+
+footer {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    border-top: 1px solid var(--card-border);
+    margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.7rem; }
+}
+</style>
+</head>
+<body>
+    <header>
+        <h1>6-5 債券評等與公司債</h1>
+        <p>Moody's / S&P 評等、違約溢酬、FDX 查詢與三大特殊公司債</p>
+    </header>
+    <nav class="navbar"><a href="./index.html">主目錄</a><a href="./section_6_1.html">6-1 專有名詞與收益率</a><a href="./section_6_2.html">6-2 債券訂價與反向變動</a><a href="./section_6_3.html">6-3 利率風險與價格路徑</a><a href="./section_6_4.html">6-4 收益曲線與通膨TIPS</a><a href="./section_6_5.html" class="active">6-5 債券評等與公司債</a></nav>
+    <div class="container">
+        
+<div class="card">
+    <span class="section-badge amber">節次 6-5 學習目標</span>
+    <h2>知道為何投資人重視債券評等，並對低評等債券要求較高利率</h2>
+    <p><strong>違約風險（Default Risk / 信用風險）：</strong>債券發行人可能無法依約支付利息或本金的風險。為了補償承擔這個風險，投資人會要求額外的收益率，稱為<strong>違約溢酬（Default Premium）</strong>或信用利差（圖 6.9）。</p>
+
+    <h3>表 6.2：Moody's 與 Standard &amp; Poor's 債券信用評等對照表</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>評等分類</th>
+                <th>Moody's</th>
+                <th>S&amp;P</th>
+                <th>發行後 10 年內違約比率</th>
+                <th>償債能力與安全性說明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td rowspan="4"><strong>投資等級債券</strong><br>(Investment Grade)</td>
+                <td>Aaa</td>
+                <td>AAA</td>
+                <td>0.8%</td>
+                <td>最高評等等級；償還利息和本金的能力非常強。</td>
+            </tr>
+            <tr>
+                <td>Aa</td>
+                <td>AA</td>
+                <td>2.4%</td>
+                <td>利息和本金被償還的可能性非常高。</td>
+            </tr>
+            <tr>
+                <td>A</td>
+                <td>A</td>
+                <td>3.6%</td>
+                <td>有強的償還能力，但有時會因環境變動而無法償還。</td>
+            </tr>
+            <tr>
+                <td>Baa</td>
+                <td>BBB</td>
+                <td>6.5%</td>
+                <td>有相當的償還能力；因經濟環境變動而無法償還的可能性變大。</td>
+            </tr>
+            <tr>
+                <td rowspan="3"><strong>高收益／垃圾債券</strong><br>(Junk Bonds)</td>
+                <td>Ba</td>
+                <td>BB</td>
+                <td>18.1%</td>
+                <td>有關償還能力的不確定性應予以考量。</td>
+            </tr>
+            <tr>
+                <td>B</td>
+                <td>B</td>
+                <td>33.5%</td>
+                <td>在債務持續期間內，利息和本金償還的可能性受到懷疑。</td>
+            </tr>
+            <tr>
+                <td>Caa / Ca / C</td>
+                <td>CCC / CC / C</td>
+                <td>52.4%（C 級無資料）</td>
+                <td>已經違約或近乎違約的危險；或僅有一絲償還希望。</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <span class="section-badge">實務專欄與特殊公司債</span>
+    <h2>FINRA 查詢聯邦快遞（FDX）債券 &amp; 公司債三大類型</h2>
+    <p>課本介紹投資人可至 <code>finra-markets.morningstar.com/BondCenter</code> 搜尋公司代碼（如聯邦快遞 <strong>FDX</strong>）。以 <strong>FDX.GD</strong> 為例，2097 年到期、票面利率 <strong>7.600%</strong>、評等 <strong>Moody's Baa1 / S&amp;P BBB</strong>，當時最近交易價格為 <strong>$129.42</strong>、殖利率 <strong>5.860%</strong>（溢價交易）。</p>
+
+    <div class="grid-3">
+        <div class="box">
+            <h3>零息債券 (Zero-Coupon)</h3>
+            <p>平時<strong>不支付任何利息</strong>，以大幅折價發行，只在到期時一次償還面值本金。</p>
+        </div>
+        <div class="box">
+            <h3>浮動利率債券 (Floating-Rate)</h3>
+            <p>票面利息並非固定不變，而是隨著市場<strong>短期利率指標</strong>（如基準利率）定期調整。</p>
+        </div>
+        <div class="box">
+            <h3>可轉換公司債 (Convertible)</h3>
+            <p>允許債券持有人在特定條件下，將債券<strong>交換成發行公司特定數量的普通股股票</strong>（進可攻、退可守）。</p>
+        </div>
+    </div>
+
+    <div class="life-case-box">
+        <h3>生活案例：信用評等就像「個人聯徵分數」&amp; 台股熱門的「可轉債」</h3>
+        <ul>
+            <li><strong>信用評等 = 聯徵紀錄：</strong>你跟銀行借信貸時，信用極佳的人（類似 AAA）銀行給 2% 利率；曾經遲繳卡費的人（類似 B 或 CCC）銀行會要求 10%～15% 的利率。這就是「違約溢酬」最生活化的體現！</li>
+            <li><strong>非投資等級債基金（高收益債）：</strong>許多銀行理專會推銷「年化配息 8%～10% 的債券基金」，其成分股大多是評等 BB 以下的垃圾債，景氣好時領高息，但遇到金融海嘯時違約率會飆升（圖 6.9 中 Baa 利差在 2008 年一度飆破 6%）。</li>
+            <li><strong>台灣上市櫃公司「可轉債（CB）」：</strong>許多台灣成長型科技公司發行可轉債籌資；若未來股價大漲，投資人可轉換成股票大賺價差；若股價表現普通，公司到期仍須還本付息，因此利率通常比一般公司債更低。</li>
+        </ul>
+    </div>
+
+    <div class="page-nav">
+        <a href="./section_6_4.html" class="btn secondary">← 上一節：6-4 收益曲線與通膨 TIPS</a>
+        <a href="./index.html" class="btn">回到本章主目錄</a>
+    </div>
+</div>
+
+    </div>
+    <footer>
+        <p>參考教材：Brealey, Myers, Allen &amp; Edmans — <i>Fundamentals of Corporate Finance</i> (9th Edition, Chapter 6 債券評價)</p>
+        <p>製作：財務經濟學數位教學教材庫</p>
+    </footer>
+</body>
+</html>

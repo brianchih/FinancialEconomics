@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第 6 章：債券評價 教學主目錄 | 第6章 債券評價</title>
+    <style>
+:root {
+    --primary-navy: #0F172A;
+    --accent-blue: #0284C7;
+    --accent-teal: #0D9488;
+    --accent-amber: #D97706;
+    --accent-purple: #7C3AED;
+    --accent-rose: #E11D48;
+    --bg-light: #F8FAFC;
+    --card-border: #E2E8F0;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+    line-height: 1.8;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary-navy), #1E293B);
+    color: white;
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+header p {
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: #94A3B8;
+    max-width: 820px;
+}
+
+.navbar {
+    background: white;
+    border-bottom: 1px solid var(--card-border);
+    padding: 0.75rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.navbar a:hover {
+    background-color: #E0F2FE;
+    color: var(--accent-blue);
+}
+
+.navbar a.active {
+    background-color: var(--primary-navy);
+    color: white;
+}
+
+.container {
+    max-width: 1040px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.section-badge {
+    display: inline-block;
+    background-color: var(--accent-blue);
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.section-badge.teal { background-color: var(--accent-teal); }
+.section-badge.amber { background-color: var(--accent-amber); }
+.section-badge.purple { background-color: var(--accent-purple); }
+.section-badge.rose { background-color: var(--accent-rose); }
+
+.card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    padding: 2.2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.card h2 {
+    color: var(--primary-navy);
+    margin-top: 0;
+    border-bottom: 2px solid #F1F5F9;
+    padding-bottom: 12px;
+    font-size: 1.55rem;
+}
+
+.topic-question {
+    background-color: #F0F9FF;
+    border-left: 5px solid var(--accent-blue);
+    padding: 1.1rem 1.4rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--primary-navy);
+    margin-bottom: 1.5rem;
+}
+
+.warning-box {
+    background-color: #FFF1F2;
+    border-left: 5px solid var(--accent-rose);
+    padding: 1.1rem 1.4rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+}
+
+.life-case-box {
+    background-color: #FFFBEB;
+    border-left: 5px solid var(--accent-amber);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.2rem 0;
+}
+
+.life-case-box h3 {
+    margin-top: 0;
+    color: #92400E;
+    font-size: 1.15rem;
+}
+
+.math-box {
+    background-color: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 1.12rem;
+    color: var(--primary-navy);
+}
+
+.fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+    font-size: 0.95em;
+}
+.fraction .num {
+    border-bottom: 1.5px solid var(--primary-navy);
+    padding: 0 6px 2px;
+}
+.fraction .den {
+    padding: 2px 6px 0;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+}
+
+.box {
+    background-color: #F8FAFC;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 1.4rem;
+}
+
+.box h3 {
+    margin-top: 0;
+    color: var(--primary-navy);
+    font-size: 1.18rem;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 6px;
+}
+
+.nav-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: all 0.25s ease;
+}
+
+.nav-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    border-color: var(--accent-blue);
+}
+
+.nav-card-footer {
+    margin-top: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    font-size: 0.92rem;
+}
+
+.arrow {
+    display: inline-block;
+    margin: 0 6px;
+    color: var(--accent-blue);
+    font-weight: bold;
+}
+.arrow::after { content: "➔"; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.2rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+th, td {
+    border: 1px solid var(--card-border);
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+th {
+    background-color: var(--primary-navy);
+    color: white;
+}
+
+tr:nth-child(even) { background-color: #F8FAFC; }
+
+.page-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--card-border);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-navy);
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.btn:hover { background-color: var(--accent-blue); }
+
+.btn.secondary {
+    background-color: white;
+    color: var(--primary-navy);
+    border: 1px solid var(--card-border);
+}
+.btn.secondary:hover {
+    background-color: #F1F5F9;
+}
+
+.calc-panel {
+    background-color: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 1.2rem;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.calc-panel label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--primary-navy);
+}
+
+.calc-panel input, .calc-panel select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #94A3B8;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.calc-result {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-blue);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-navy);
+}
+
+footer {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    border-top: 1px solid var(--card-border);
+    margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.7rem; }
+}
+</style>
+</head>
+<body>
+    <header>
+        <h1>第 6 章：債券評價 教學主目錄</h1>
+        <p>各節獨立子頁面 × 課本核心範例 × 生活實務案例</p>
+    </header>
+    <nav class="navbar"><a href="./index.html" class="active">主目錄</a><a href="./section_6_1.html">6-1 專有名詞與收益率</a><a href="./section_6_2.html">6-2 債券訂價與反向變動</a><a href="./section_6_3.html">6-3 利率風險與價格路徑</a><a href="./section_6_4.html">6-4 收益曲線與通膨TIPS</a><a href="./section_6_5.html">6-5 債券評等與公司債</a></nav>
+    <div class="container">
+        
+<div class="card">
+    <span class="section-badge">本章學習地圖</span>
+    <h2>第 6 章：債券評價（Bond Valuation）</h2>
+    <div class="topic-question">
+        本章將帶你從基礎的債券專有名詞與收益率出發，理解市價與殖利率的反向關係、利率風險、收益曲線、抗通膨債券（TIPS）以及信用評等，並結合台灣與全球生活中的真實金融案例。
+    </div>
+    <div class="grid-3">
+        <a href="./section_6_1.html" class="nav-card">
+            <div>
+                <span class="section-badge">節次 6-1</span>
+                <h3>專有名詞、當期收益率與到期收益率</h3>
+                <p>分辨票面利率、當期收益率（Current Yield）與到期收益率（YTM），並釐清常見的「票面利率誤區」。</p>
+            </div>
+            <div class="nav-card-footer">進入 6-1 教學頁 <span class="arrow"></span></div>
+        </a>
+        <a href="./section_6_2.html" class="nav-card">
+            <div>
+                <span class="section-badge teal">節次 6-2</span>
+                <h3>債券訂價、半年付息與反向變動</h3>
+                <p>學習以折現現值公式計算年付息與半年付息債券市價，內建互動式債券訂價計算機，掌握價格與殖利率的翹翹板關係。</p>
+            </div>
+            <div class="nav-card-footer">進入 6-2 教學頁 <span class="arrow"></span></div>
+        </a>
+        <a href="./section_6_3.html" class="nav-card">
+            <div>
+                <span class="section-badge rose">節次 6-3</span>
+                <h3>利率風險、報酬率與價格路徑</h3>
+                <p>探討 3 年期 vs. 30 年期債券對利率的敏感度差異、債券總報酬率，以及溢價與折價債券趨近面值的價格路徑。</p>
+            </div>
+            <div class="nav-card-footer">進入 6-3 教學頁 <span class="arrow"></span></div>
+        </a>
+        <a href="./section_6_4.html" class="nav-card">
+            <div>
+                <span class="section-badge purple">節次 6-4</span>
+                <h3>收益曲線、利率與通貨膨脹 (TIPS)</h3>
+                <p>瞭解利率期限結構與收益曲線，計算名目與實質利率，並解析美國抗通膨國庫券（TIPS）現金流量範例。</p>
+            </div>
+            <div class="nav-card-footer">進入 6-4 教學頁 <span class="arrow"></span></div>
+        </a>
+        <a href="./section_6_5.html" class="nav-card">
+            <div>
+                <span class="section-badge amber">節次 6-5</span>
+                <h3>違約風險、債券評等與公司債種類</h3>
+                <p>解析 Moody's 與 S&amp;P 評等表、投資等級 vs. 垃圾債券利差、FDX 實務查詢，並比較零息、浮動利率與可轉換公司債。</p>
+            </div>
+            <div class="nav-card-footer">進入 6-5 教學頁 <span class="arrow"></span></div>
+        </a>
+    </div>
+</div>
+
+    </div>
+    <footer>
+        <p>參考教材：Brealey, Myers, Allen &amp; Edmans — <i>Fundamentals of Corporate Finance</i> (9th Edition, Chapter 6 債券評價)</p>
+        <p>製作：財務經濟學數位教學教材庫</p>
+    </footer>
+</body>
+</html>
