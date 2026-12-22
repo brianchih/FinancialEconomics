@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第6章：債券評價（Bond Valuation）互動式 Desmos 視覺化教學實驗室</title>
+<style>
+  :root {
+    --navy: #0F172A;
+    --navy-light: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --desmos-blue: #2D70B3;
+    --desmos-green: #388C46;
+    --desmos-red: #C74440;
+    --desmos-orange: #FA7E19;
+    --desmos-purple: #6042A6;
+    --grid-minor: #E2E8F0;
+    --grid-major: #CBD5E1;
+    --axis: #334155;
+    --radius: 12px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.5;
+  }
+
+  /* Header & Tabs */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1E3A5F 100%);
+    color: #fff;
+    padding: 18px 24px 0;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.2);
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .app-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .app-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.88rem;
+    color: #CBD5E1;
+  }
+  .badge {
+    background: rgba(56, 140, 70, 0.25);
+    border: 1px solid rgba(134, 239, 172, 0.4);
+    color: #BBF7D0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: #E2E8F0;
+    padding: 11px 18px;
+    border-radius: 10px 10px 0 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+  .tab-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+  }
+  .tab-btn.active {
+    background: var(--bg);
+    color: var(--navy);
+  }
+
+  /* Main Layout */
+  .container {
+    max-width: 1320px;
+    margin: 20px auto 40px;
+    padding: 0 20px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .lab-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(310px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 980px) {
+    .lab-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+  }
+  .card-title {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  /* SVG Graph */
+  .graph-wrap {
+    position: relative;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    touch-action: none;
+  }
+  .graph-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+  .drag-point {
+    cursor: grab;
+    transition: r 0.12s ease;
+  }
+  .drag-point:active { cursor: grabbing; }
+
+  /* Controls */
+  .control-group {
+    margin-bottom: 13px;
+  }
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--navy-light);
+  }
+  .control-val {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    color: var(--desmos-blue);
+    background: #EFF6FF;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--desmos-blue);
+    cursor: pointer;
+    height: 6px;
+  }
+  input[type="range"].red { accent-color: var(--desmos-red); }
+  input[type="range"].green { accent-color: var(--desmos-green); }
+
+  .seg-group {
+    display: flex;
+    gap: 6px;
+  }
+  .seg-btn {
+    flex: 1;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    background: #F8FAFC;
+    color: var(--slate);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .preset-btn {
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    color: var(--navy-light);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .preset-btn:hover {
+    background: #E0F2FE;
+    border-color: var(--desmos-blue);
+    color: var(--desmos-blue);
+  }
+
+  /* Metrics */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .metric {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .metric-label {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric-value {
+    font-size: 1.18rem;
+    font-weight: 700;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    color: var(--navy);
+  }
+  .status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .status-premium { background: #DCFCE7; color: #166534; }
+  .status-discount { background: #FEE2E2; color: #991B1B; }
+  .status-par { background: #E0F2FE; color: #075985; }
+
+  .formula-box {
+    background: #F8FAFC;
+    border-left: 4px solid var(--desmos-blue);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--navy-light);
+    font-family: "SFMono-Regular", Consolas, monospace;
+    overflow-x: auto;
+  }
+
+  .case-card {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid var(--desmos-orange);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    font-size: 0.86rem;
+    color: #78350F;
+  }
+  .case-card strong { color: #92400E; }
+
+  /* Play button */
+  .play-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .btn-primary {
+    border: none;
+    background: var(--desmos-green);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-secondary {
+    border: 1px solid #CBD5E1;
+    background: #fff;
+    color: var(--navy);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* Bar Chart */
+  .bar-row {
+    margin-bottom: 10px;
+  }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    background: #E2E8F0;
+    border-radius: 999px;
+    height: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-top: 10px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: center;
+  }
+  th {
+    background: #F1F5F9;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  td.num { font-family: "SFMono-Regular", Consolas, monospace; }
+
+  /* Desmos Copy Box */
+  .desmos-copy {
+    margin-top: 18px;
+    background: var(--navy);
+    color: #F8FAFC;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .desmos-copy-left {
+    flex: 1;
+    min-width: 240px;
+  }
+  .desmos-tag {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #86EFAC;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .desmos-code {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.88rem;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 7px 10px;
+    border-radius: 6px;
+    color: #E2E8F0;
+    word-break: break-all;
+  }
+  .copy-btn {
+    border: 1px solid #388C46;
+    background: #388C46;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { background: #2f7a3c; }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    z-index: 999;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.82rem;
+    color: var(--slate);
+    margin-top: 8px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 14px;
+    height: 4px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .sub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+  }
+  @media (max-width: 900px) {
+    .sub-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="title-row">
+      <div>
+        <h1 class="app-title">第6章：債券評價（Bond Valuation）互動式 Desmos 教學實驗室</h1>
+        <p class="app-subtitle">財務經濟學課堂投影專用 ｜ 拖曳座標點 × 即時滑桿 × 動態模擬 × 一鍵複製 Desmos 公式</p>
+      </div>
+      <span class="badge">離線可執行 · 零外部依賴</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab1">6-1 &amp; 6-2 債券訂價與反向變動</button>
+      <button class="tab-btn" data-tab="tab2">6-3 利率風險：長短天期對決</button>
+      <button class="tab-btn" data-tab="tab3">6-3 價格路徑：回歸面值</button>
+      <button class="tab-btn" data-tab="tab4">6-4 收益曲線與 TIPS 抗通膨</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ================= TAB 1 ================= -->
+  <section id="tab1" class="tab-panel active">
+    <div class="lab-grid">
+      <div class="card">
+        <h2 class="card-title">
+          <span>債券價格函數曲線 PV(r)</span>
+          <span class="hint">可直接在圖上拖曳綠點改變 YTM</span>
+        </h2>
+        <div class="graph-wrap">
+          <svg id="svg1" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch" style="background:#2D70B3;"></span> 債券價格曲線 PV(r)</div>
+          <div class="legend-item"><span class="swatch" style="background:#64748B; border-top:2px dashed #64748B; height:0;"></span> 面值參考線 y = F</div>
+          <div class="legend-item"><span class="swatch" style="background:#388C46; height:10px; width:10px; border-radius:50%;"></span> 當前 (YTM, PV)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">參數控制與即時拆解</h2>
+
+        <div class="control-group">
+          <div class="control-label"><span>面值 F（Par Value）</span><span class="control-val" id="t1-F-val">$1,000</span></div>
+          <input type="range" id="t1-F" min="500" max="2000" step="100" value="1000">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>票面利率 c（Coupon Rate）</span><span class="control-val" id="t1-c-val">1.25%</span></div>
+          <input type="range" id="t1-c" min="0" max="12" step="0.05" value="1.25">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>到期年限 n（Years）</span><span class="control-val" id="t1-n-val">3 年</span></div>
+          <input type="range" id="t1-n" min="1" max="30" step="1" value="3">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>必要報酬率 YTM (r)</span><span class="control-val" id="t1-r-val">1.194%</span></div>
+          <input type="range" id="t1-r" min="0.1" max="15" step="0.01" value="1.194" class="green">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>付息頻率 m</span></div>
+          <div class="seg-group">
+            <button class="seg-btn active" data-freq="1" id="t1-m1">每年付息 (m=1)</button>
+            <button class="seg-btn" data-freq="2" id="t1-m2">每半年付息 (m=2)</button>
+          </div>
+        </div>
+
+        <div class="presets">
+          <button class="preset-btn" onclick="applyPreset1(1000,1.25,3,1.194,1)">課本範例 (1.25%, 3年)</button>
+          <button class="preset-btn" onclick="applyPreset1(1000,1.25,3,10,1)">例題 6.2 (YTM 10%)</button>
+          <button class="preset-btn" onclick="applyPreset1(1000,10,3,2.94,1)">高息溢價債 (10%, 3年)</button>
+          <button class="preset-btn" onclick="applyPreset1(1000,1.5,10,4.5,2)">矽谷銀行升息衝擊</button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-label">當前債券市價 PV</div>
+            <div class="metric-value" id="t1-pv">$1,001.64</div>
+            <span class="status-pill status-premium" id="t1-status">溢價交易</span>
+          </div>
+          <div class="metric">
+            <div class="metric-label">面值百分比</div>
+            <div class="metric-value" id="t1-pct">100.16%</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">當期收益率 Current Yield</div>
+            <div class="metric-value" id="t1-cy">1.25%</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">每期票息 C</div>
+            <div class="metric-value" id="t1-coupon">$12.50</div>
+          </div>
+        </div>
+
+        <div class="formula-box" id="t1-formula">
+          PV = PV(利息) + PV(本金)
+        </div>
+      </div>
+    </div>
+
+    <div class="desmos-copy">
+      <div class="desmos-copy-left">
+        <div class="desmos-tag">課堂 Desmos 數學公式複製區（可貼入 desmos.com）</div>
+        <div class="desmos-code" id="desmos-eq-1">P(x) = 12.50 * (1 - (1 + x)^{-3}) / x + 1000 / (1 + x)^{3}</div>
+      </div>
+      <button class="copy-btn" onclick="copyText('desmos-eq-1')">一鍵複製公式</button>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2 ================= -->
+  <section id="tab2" class="tab-panel">
+    <div class="lab-grid">
+      <div class="card">
+        <h2 class="card-title">
+          <span>長短天期敏感度對決：PV(r)</span>
+          <span class="hint">觀察利率變動時，兩條曲線斜率差異</span>
+        </h2>
+        <div class="graph-wrap">
+          <svg id="svg2" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch" style="background:#2D70B3;"></span> <span id="t2-leg-s">短期債券 (3 年)</span></div>
+          <div class="legend-item"><span class="swatch" style="background:#C74440;"></span> <span id="t2-leg-l">長期債券 (30 年)</span></div>
+          <div class="legend-item"><span class="swatch" style="background:#64748B; height:0; border-top:2px dashed #64748B;"></span> 面值 $1,000</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">利率風險控制面板</h2>
+        <div class="control-group">
+          <div class="control-label"><span>市場利率 r</span><span class="control-val" id="t2-r-val">4.00%</span></div>
+          <input type="range" id="t2-r" min="0.1" max="14" step="0.1" value="4">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>共同票面利率 c</span><span class="control-val" id="t2-c-val">1.25%</span></div>
+          <input type="range" id="t2-c" min="0" max="10" step="0.05" value="1.25">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>短期債券年限（藍線）</span><span class="control-val" id="t2-ns-val">3 年</span></div>
+          <input type="range" id="t2-ns" min="1" max="10" step="1" value="3">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>長期債券年限（紅線）</span><span class="control-val" id="t2-nl-val">30 年</span></div>
+          <input type="range" id="t2-nl" min="10" max="40" step="1" value="30" class="red">
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric" style="border-top:3px solid #2D70B3;">
+            <div class="metric-label">短期債券市價</div>
+            <div class="metric-value" id="t2-pvs">$923.69</div>
+            <div style="font-size:0.78rem; color:#475569; margin-top:4px;" id="t2-ds">r +1%: -2.8% ｜ r -1%: +2.9%</div>
+          </div>
+          <div class="metric" style="border-top:3px solid #C74440;">
+            <div class="metric-label">長期債券市價</div>
+            <div class="metric-value" id="t2-pvl">$524.20</div>
+            <div style="font-size:0.78rem; color:#475569; margin-top:4px;" id="t2-dl">r +1%: -18.2% ｜ r -1%: +23.5%</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <strong>生活案例：20 年期美債 ETF 為何波動像股票？</strong><br>
+          許多台灣投資人買進「20 年期美國公債 ETF」想賺降息資本利得。因為到期期限長，當市場預期利率下降 1% 時，長債價格可能大漲 15%~20%；反之若通膨反彈導致升息 1%，長債同樣面臨劇烈跌價風險，這就是「存續期間（Duration）越長，斜率越陡，利率風險越大」的直觀展現。
+        </div>
+      </div>
+    </div>
+
+    <div class="desmos-copy">
+      <div class="desmos-copy-left">
+        <div class="desmos-tag">課堂 Desmos 雙曲線比較公式</div>
+        <div class="desmos-code" id="desmos-eq-2">S(x)=12.5*(1-(1+x)^{-3})/x+1000/(1+x)^{3} ; L(x)=12.5*(1-(1+x)^{-30})/x+1000/(1+x)^{30}</div>
+      </div>
+      <button class="copy-btn" onclick="copyText('desmos-eq-2')">一鍵複製公式</button>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3 ================= -->
+  <section id="tab3" class="tab-panel">
+    <div class="lab-grid">
+      <div class="card">
+        <h2 class="card-title">
+          <span>價格路徑：回歸面值（Pull to Par）</span>
+          <span class="hint">橫軸由 30 年倒數至到期日 0 年</span>
+        </h2>
+        <div class="graph-wrap">
+          <svg id="svg3" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch" style="background:#388C46;"></span> 溢價債券 (票面利率 6%)</div>
+          <div class="legend-item"><span class="swatch" style="background:#C74440;"></span> 折價債券 (票面利率 2%)</div>
+          <div class="legend-item"><span class="swatch" style="background:#64748B; height:0; border-top:2px dashed #64748B;"></span> 面值磁鐵線 $1,000</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">時間軸與市場利率控制</h2>
+        <div class="control-group">
+          <div class="control-label"><span>固定市場殖利率 YTM</span><span class="control-val" id="t3-r-val">4.00%</span></div>
+          <input type="range" id="t3-r" min="1" max="10" step="0.25" value="4">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>剩餘到期年限</span><span class="control-val" id="t3-t-val">30 年</span></div>
+          <input type="range" id="t3-t" min="0" max="30" step="0.5" value="30" class="green">
+        </div>
+        <div class="play-row">
+          <button class="btn-primary" id="t3-play-btn" onclick="togglePlay()">▶ 播放回歸動畫</button>
+          <button class="btn-secondary" onclick="resetPlay()">重設 30 年</button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric" style="border-top:3px solid #388C46;">
+            <div class="metric-label">6% 溢價債當前價格</div>
+            <div class="metric-value" id="t3-p-prem">$1,345.84</div>
+          </div>
+          <div class="metric" style="border-top:3px solid #C74440;">
+            <div class="metric-label">2% 折價債當前價格</div>
+            <div class="metric-value" id="t3-p-disc">$654.16</div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <strong>為什麼像被磁鐵吸回 $1,000？</strong><br>
+          只要不違約，債券到期那天發行人就是固定償還面值 <strong>$1,000</strong>。因此不論當初買在溢價或折價，只要市場殖利率維持不變，隨著剩餘期限越來越短，債券市價必然逐年向 $1,000 收斂。
+        </div>
+      </div>
+    </div>
+
+    <div class="desmos-copy">
+      <div class="desmos-copy-left">
+        <div class="desmos-tag">課堂 Desmos 價格路徑公式（x 為剩餘年限）</div>
+        <div class="desmos-code" id="desmos-eq-3">P_{prem}(x)=60*(1-(1.04)^{-x})/0.04+1000/(1.04)^{x} ; P_{disc}(x)=20*(1-(1.04)^{-x})/0.04+1000/(1.04)^{x}</div>
+      </div>
+      <button class="copy-btn" onclick="copyText('desmos-eq-3')">一鍵複製公式</button>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4 ================= -->
+  <section id="tab4" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">
+        <span>殖利率曲線（Yield Curve）情境模擬</span>
+        <span class="hint">切換三種典型利率期限結構</span>
+      </h2>
+      <div class="seg-group" style="max-width:560px; margin-bottom:14px;">
+        <button class="seg-btn active" onclick="setYC('normal', this)">正常右上傾斜 (2015 美國分割債)</button>
+        <button class="seg-btn" onclick="setYC('flat', this)">平坦曲線</button>
+        <button class="seg-btn" onclick="setYC('inverted', this)">殖利率倒掛 (衰退警訊)</button>
+      </div>
+      <div class="graph-wrap">
+        <svg id="svg4" viewBox="0 0 920 320" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div id="yc-desc" style="margin-top:10px; font-size:0.9rem; color:#334155;"></div>
+    </div>
+
+    <div class="sub-grid">
+      <div class="card">
+        <h2 class="card-title">費雪方程式：名目 vs. 實質購買力</h2>
+        <div class="control-group">
+          <div class="control-label"><span>名目利率 (Nominal Rate)</span><span class="control-val" id="t4-nom-val">8.0%</span></div>
+          <input type="range" id="t4-nom" min="0" max="12" step="0.1" value="8">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>預期通貨膨脹率 (Inflation)</span><span class="control-val" id="t4-inf-val">4.0%</span></div>
+          <input type="range" id="t4-inf" min="0" max="10" step="0.1" value="4" class="red">
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-meta"><span>名目報酬率（帳面數字）</span><span id="t4-bar-nom-txt">8.00%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="t4-bar-nom" style="width:67%; background:#2D70B3;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>通貨膨脹率（物價上漲）</span><span id="t4-bar-inf-txt">4.00%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="t4-bar-inf" style="width:33%; background:#C74440;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>實質利率（真正增加的購買力）</span><span id="t4-bar-real-txt">3.85%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="t4-bar-real" style="width:32%; background:#388C46;"></div></div>
+        </div>
+
+        <div class="formula-box" id="t4-fisher-eq">
+          (1 + 0.08) / (1 + 0.04) - 1 = 3.85%
+        </div>
+
+        <div class="case-card">
+          <strong>生活對照：台灣便當漲價吃掉定存利息</strong><br>
+          假設銀行 1 年期定存利率只有 <strong>1.7%</strong>，但雞腿便當從 100 元漲到 104 元（通膨 <strong>4%</strong>），則你的實質利率為 <strong>-2.21%</strong>——帳面錢變多，卻買不起原本數量的便當！
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">2 年期 3% TIPS 抗通膨國庫券現金流</h2>
+        <p style="font-size:0.88rem; color:#475569; margin-top:0;">
+          假設購買面值 $1,000、票面利率 <strong>3%</strong> 的 2 年期 TIPS，若第 1 年通膨率為 <strong>5%</strong>，第 2 年通膨率為 <strong>4%</strong>，本金與利息將隨 CPI 調整如下：
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>年度</th>
+              <th>調整後本金</th>
+              <th>實質現金流</th>
+              <th>名目現金流</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>第 1 年 (通膨 5%)</td>
+              <td class="num">$1,050.00</td>
+              <td class="num">$30.00</td>
+              <td class="num"><strong>$31.50</strong></td>
+            </tr>
+            <tr>
+              <td>第 2 年 (通膨 4%)</td>
+              <td class="num">$1,092.00</td>
+              <td class="num">$1,030.00</td>
+              <td class="num"><strong>$1,124.76</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="formula-box" style="margin-top:14px;">
+          第 1 年：30 × 1.05 = $31.50<br>
+          第 2 年：1,030 × 1.05 × 1.04 = $1,124.76
+        </div>
+        <p style="font-size:0.85rem; color:#475569; margin-bottom:0;">
+          結論：不論通膨多高，TIPS 都能確保投資人實質購買力鎖定在 <strong>3% 實質報酬率</strong>。
+        </p>
+      </div>
+    </div>
+
+    <div class="desmos-copy">
+      <div class="desmos-copy-left">
+        <div class="desmos-tag">課堂 Desmos 費雪方程式公式（x 為通膨率）</div>
+        <div class="desmos-code" id="desmos-eq-4">R_{real}(x) = (1 + 0.08) / (1 + x) - 1</div>
+      </div>
+      <button class="copy-btn" onclick="copyText('desmos-eq-4')">一鍵複製公式</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast">已複製到剪貼簿！</div>
+
+<script>
+  // ---------------- Utilities ----------------
+  function bondPrice(F, cRate, nYears, ytm, freq = 1) {
+    const N = nYears * freq;
+    const r = ytm / freq;
+    const C = F * cRate / freq;
+    if (r === 0) return C * N + F;
+    return C * (1 - Math.pow(1 + r, -N)) / r + F / Math.pow(1 + r, N);
+  }
+
+  function el(tag, attrs = {}, text = '') {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function drawGrid(svg, W, H, pad, xMin, xMax, yMin, yMax, xStep, yStep, xLabel, yLabel, xFmt, yFmt) {
+    svg.innerHTML = '';
+    const mapX = x => pad.l + (x - xMin) / (xMax - xMin) * (W - pad.l - pad.r);
+    const mapY = y => H - pad.b - (y - yMin) / (yMax - yMin) * (H - pad.t - pad.b);
+
+    // Background
+    svg.appendChild(el('rect', { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: '#FFFFFF' }));
+
+    // Minor/Major X grid
+    for (let x = xMin; x <= xMax + 1e-6; x += xStep) {
+      const px = mapX(x);
+      svg.appendChild(el('line', { x1: px, y1: pad.t, x2: px, y2: H - pad.b, stroke: '#E2E8F0', 'stroke-width': 1 }));
+      svg.appendChild(el('text', { x: px, y: H - pad.b + 18, 'text-anchor': 'middle', 'font-size': 11, fill: '#475569' }, xFmt(x)));
+    }
+    // Y grid
+    for (let y = yMin; y <= yMax + 1e-6; y += yStep) {
+      const py = mapY(y);
+      svg.appendChild(el('line', { x1: pad.l, y1: py, x2: W - pad.r, y2: py, stroke: '#E2E8F0', 'stroke-width': 1 }));
+      svg.appendChild(el('text', { x: pad.l - 8, y: py + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#475569' }, yFmt(y)));
+    }
+
+    // Axes
+    svg.appendChild(el('line', { x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: '#334155', 'stroke-width': 1.8 }));
+    svg.appendChild(el('line', { x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: '#334155', 'stroke-width': 1.8 }));
+
+    // Axis titles
+    svg.appendChild(el('text', { x: (pad.l + W - pad.r) / 2, y: H - 10, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#0F172A' }, xLabel));
+    svg.appendChild(el('text', { x: 18, y: (pad.t + H - pad.b) / 2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#0F172A', transform: `rotate(-90 18 ${(pad.t + H - pad.b) / 2})` }, yLabel));
+
+    return { mapX, mapY, invX: px => xMin + (px - pad.l) / (W - pad.l - pad.r) * (xMax - xMin) };
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  function copyText(id) {
+    const text = document.getElementById(id).textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('已複製 Desmos 公式！')).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('已複製 Desmos 公式！');
+  }
+
+  // ---------------- Tabs ----------------
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ---------------- TAB 1: Bond Pricing ----------------
+  let t1Freq = 1;
+  let dragging1 = false;
+
+  function applyPreset1(F, c, n, r, m) {
+    document.getElementById('t1-F').value = F;
+    document.getElementById('t1-c').value = c;
+    document.getElementById('t1-n').value = n;
+    document.getElementById('t1-r').value = r;
+    t1Freq = m;
+    document.getElementById('t1-m1').classList.toggle('active', m === 1);
+    document.getElementById('t1-m2').classList.toggle('active', m === 2);
+    renderTab1();
+  }
+
+  function renderTab1() {
+    const F = +document.getElementById('t1-F').value;
+    const cPct = +document.getElementById('t1-c').value;
+    const n = +document.getElementById('t1-n').value;
+    const rPct = +document.getElementById('t1-r').value;
+    const c = cPct / 100, r = rPct / 100;
+
+    document.getElementById('t1-F-val').textContent = '$' + F.toLocaleString();
+    document.getElementById('t1-c-val').textContent = cPct.toFixed(2) + '%';
+    document.getElementById('t1-n-val').textContent = n + ' 年';
+    document.getElementById('t1-r-val').textContent = rPct.toFixed(3) + '%';
+
+    const pv = bondPrice(F, c, n, r, t1Freq);
+    const annualC = F * c;
+    const periodC = annualC / t1Freq;
+    const N = n * t1Freq;
+    const pr = r / t1Freq;
+    const pvC = pr === 0 ? periodC * N : periodC * (1 - Math.pow(1 + pr, -N)) / pr;
+    const pvF = F / Math.pow(1 + pr, N);
+    const cy = pv > 0 ? (annualC / pv) * 100 : 0;
+
+    document.getElementById('t1-pv').textContent = '$' + pv.toFixed(2);
+    document.getElementById('t1-pct').textContent = ((pv / F) * 100).toFixed(2) + '%';
+    document.getElementById('t1-cy').textContent = cy.toFixed(2) + '%';
+    document.getElementById('t1-coupon').textContent = '$' + periodC.toFixed(2);
+
+    const st = document.getElementById('t1-status');
+    if (pv > F * 1.0005) { st.textContent = '溢價交易'; st.className = 'status-pill status-premium'; }
+    else if (pv < F * 0.9995) { st.textContent = '折價交易'; st.className = 'status-pill status-discount'; }
+    else { st.textContent = '平價交易'; st.className = 'status-pill status-par'; }
+
+    document.getElementById('t1-formula').innerHTML =
+      `PV = PV(利息) + PV(本金)<br>PV = $${pvC.toFixed(2)} + $${pvF.toFixed(2)} = <strong>$${pv.toFixed(2)}</strong>`;
+
+    document.getElementById('desmos-eq-1').textContent = t1Freq === 1
+      ? `P(x) = ${periodC.toFixed(2)}*(1 - (1 + x)^{-${n}})/x + ${F}/(1 + x)^{${n}}`
+      : `P(x) = ${periodC.toFixed(2)}*(1 - (1 + x/2)^{-${N}})/(x/2) + ${F}/(1 + x/2)^{${N}}`;
+
+    // Graph
+    const svg = document.getElementById('svg1');
+    const yMax = Math.max(F * 2.2, pv * 1.15, 2200);
+    const yMaxRound = Math.ceil(yMax / 400) * 400;
+    const g = drawGrid(svg, 720, 440, { l: 64, r: 24, t: 24, b: 48 }, 0, 15, 0, yMaxRound, 3, yMaxRound / 5,
+      '必要報酬率 YTM (%)', '債券價格 PV ($)', v => v + '%', v => '$' + Math.round(v));
+
+    // Par dashed line
+    const pyPar = g.mapY(F);
+    svg.appendChild(el('line', { x1: 64, y1: pyPar, x2: 696, y2: pyPar, stroke: '#64748B', 'stroke-width': 1.5, 'stroke-dasharray': '6,5' }));
+    svg.appendChild(el('text', { x: 690, y: pyPar - 6, 'text-anchor': 'end', 'font-size': 11, fill: '#475569' }, `面值 y = $${F}`));
+
+    // Curve
+    let d = '';
+    for (let x = 0.1; x <= 15; x += 0.15) {
+      const y = Math.min(yMaxRound, bondPrice(F, c, n, x / 100, t1Freq));
+      d += (x === 0.1 ? 'M' : 'L') + g.mapX(x).toFixed(1) + ',' + g.mapY(y).toFixed(1) + ' ';
+    }
+    svg.appendChild(el('path', { d, fill: 'none', stroke: '#2D70B3', 'stroke-width': 3 }));
+
+    // Current crosshair + point
+    const cx = g.mapX(rPct), cyPx = g.mapY(Math.min(yMaxRound, pv));
+    svg.appendChild(el('line', { x1: cx, y1: cyPx, x2: cx, y2: 392, stroke: '#388C46', 'stroke-width': 1.2, 'stroke-dasharray': '4,4' }));
+    svg.appendChild(el('line', { x1: 64, y1: cyPx, x2: cx, y2: cyPx, stroke: '#388C46', 'stroke-width': 1.2, 'stroke-dasharray': '4,4' }));
+
+    const labelX = cx > 540 ? cx - 12 : cx + 12;
+    const anchor = cx > 540 ? 'end' : 'start';
+    svg.appendChild(el('rect', { x: anchor === 'start' ? labelX - 4 : labelX - 134, y: Math.max(28, cyPx - 28), width: 138, height: 24, rx: 6, fill: '#0F172A', opacity: 0.9 }));
+    svg.appendChild(el('text', { x: anchor === 'start' ? labelX + 2 : labelX - 6, y: Math.max(44, cyPx - 12), 'text-anchor': anchor, 'font-size': 11, 'font-weight': 700, fill: '#fff' }, `(${rPct.toFixed(2)}%, $${pv.toFixed(1)})`));
+
+    const pt = el('circle', { cx, cy: cyPx, r: 8, fill: '#388C46', stroke: '#fff', 'stroke-width': 2.5, class: 'drag-point' });
+    svg.appendChild(pt);
+
+    svg._invX = g.invX;
+  }
+
+  // Drag handler for svg1
+  const svg1 = document.getElementById('svg1');
+  function updateFromPointer1(e) {
+    const rect = svg1.getBoundingClientRect();
+    const xSvg = (e.clientX - rect.left) / rect.width * 720;
+    const rNew = Math.max(0.1, Math.min(15, svg1._invX(xSvg)));
+    document.getElementById('t1-r').value = rNew.toFixed(3);
+    renderTab1();
+  }
+  svg1.addEventListener('pointerdown', e => { dragging1 = true; svg1.setPointerCapture(e.pointerId); updateFromPointer1(e); });
+  svg1.addEventListener('pointermove', e => { if (dragging1) updateFromPointer1(e); });
+  svg1.addEventListener('pointerup', () => { dragging1 = false; });
+
+  ['t1-F', 't1-c', 't1-n', 't1-r'].forEach(id => document.getElementById(id).addEventListener('input', renderTab1));
+  document.getElementById('t1-m1').addEventListener('click', () => { t1Freq = 1; document.getElementById('t1-m1').classList.add('active'); document.getElementById('t1-m2').classList.remove('active'); renderTab1(); });
+  document.getElementById('t1-m2').addEventListener('click', () => { t1Freq = 2; document.getElementById('t1-m2').classList.add('active'); document.getElementById('t1-m1').classList.remove('active'); renderTab1(); });
+
+  // ---------------- TAB 2: Duration / Sensitivity ----------------
+  function renderTab2() {
+    const rPct = +document.getElementById('t2-r').value;
+    const cPct = +document.getElementById('t2-c').value;
+    const ns = +document.getElementById('t2-ns').value;
+    const nl = +document.getElementById('t2-nl').value;
+    const F = 1000, r = rPct / 100, c = cPct / 100;
+
+    document.getElementById('t2-r-val').textContent = rPct.toFixed(2) + '%';
+    document.getElementById('t2-c-val').textContent = cPct.toFixed(2) + '%';
+    document.getElementById('t2-ns-val').textContent = ns + ' 年';
+    document.getElementById('t2-nl-val').textContent = nl + ' 年';
+    document.getElementById('t2-leg-s').textContent = `短期債券 (${ns} 年)`;
+    document.getElementById('t2-leg-l').textContent = `長期債券 (${nl} 年)`;
+
+    const pvs = bondPrice(F, c, ns, r, 1);
+    const pvl = bondPrice(F, c, nl, r, 1);
+    const dsUp = ((bondPrice(F, c, ns, r + 0.01, 1) - pvs) / pvs * 100).toFixed(1);
+    const dsDn = ((bondPrice(F, c, ns, Math.max(0.001, r - 0.01), 1) - pvs) / pvs * 100).toFixed(1);
+    const dlUp = ((bondPrice(F, c, nl, r + 0.01, 1) - pvl) / pvl * 100).toFixed(1);
+    const dlDn = ((bondPrice(F, c, nl, Math.max(0.001, r - 0.01), 1) - pvl) / pvl * 100).toFixed(1);
+
+    document.getElementById('t2-pvs').textContent = '$' + pvs.toFixed(2);
+    document.getElementById('t2-pvl').textContent = '$' + pvl.toFixed(2);
+    document.getElementById('t2-ds').textContent = `r+1%: ${dsUp}% ｜ r-1%: +${dsDn}%`;
+    document.getElementById('t2-dl').textContent = `r+1%: ${dlUp}% ｜ r-1%: +${dlDn}%`;
+
+    const C = F * c;
+    document.getElementById('desmos-eq-2').textContent =
+      `S(x)=${C.toFixed(2)}*(1-(1+x)^{-${ns}})/x+1000/(1+x)^{${ns}} ; L(x)=${C.toFixed(2)}*(1-(1+x)^{-${nl}})/x+1000/(1+x)^{${nl}}`;
+
+    const svg = document.getElementById('svg2');
+    const yMax = 1600;
+    const g = drawGrid(svg, 720, 440, { l: 64, r: 24, t: 24, b: 48 }, 0, 14, 0, yMax, 2, 400,
+      '市場利率 r (%)', '債券價格 ($)', v => v + '%', v => '$' + v);
+
+    svg.appendChild(el('line', { x1: 64, y1: g.mapY(1000), x2: 696, y2: g.mapY(1000), stroke: '#64748B', 'stroke-width': 1.4, 'stroke-dasharray': '6,5' }));
+
+    let ds = '', dl = '';
+    for (let x = 0.1; x <= 14; x += 0.15) {
+      const ys = Math.min(yMax, bondPrice(F, c, ns, x / 100, 1));
+      const yl = Math.min(yMax, bondPrice(F, c, nl, x / 100, 1));
+      ds += (x === 0.1 ? 'M' : 'L') + g.mapX(x).toFixed(1) + ',' + g.mapY(ys).toFixed(1) + ' ';
+      dl += (x === 0.1 ? 'M' : 'L') + g.mapX(x).toFixed(1) + ',' + g.mapY(yl).toFixed(1) + ' ';
+    }
+    svg.appendChild(el('path', { d: ds, fill: 'none', stroke: '#2D70B3', 'stroke-width': 3 }));
+    svg.appendChild(el('path', { d: dl, fill: 'none', stroke: '#C74440', 'stroke-width': 3 }));
+
+    const cx = g.mapX(rPct);
+    svg.appendChild(el('line', { x1: cx, y1: 24, x2: cx, y2: 392, stroke: '#94A3B8', 'stroke-width': 1.2, 'stroke-dasharray': '4,4' }));
+    svg.appendChild(el('circle', { cx, cy: g.mapY(Math.min(yMax, pvs)), r: 7, fill: '#2D70B3', stroke: '#fff', 'stroke-width': 2 }));
+    svg.appendChild(el('circle', { cx, cy: g.mapY(Math.min(yMax, pvl)), r: 7, fill: '#C74440', stroke: '#fff', 'stroke-width': 2 }));
+  }
+  ['t2-r', 't2-c', 't2-ns', 't2-nl'].forEach(id => document.getElementById(id).addEventListener('input', renderTab2));
+
+  // ---------------- TAB 3: Pull to Par ----------------
+  let playTimer = null;
+  function renderTab3() {
+    const rPct = +document.getElementById('t3-r').value;
+    const tRem = +document.getElementById('t3-t').value;
+    const r = rPct / 100;
+
+    document.getElementById('t3-r-val').textContent = rPct.toFixed(2) + '%';
+    document.getElementById('t3-t-val').textContent = tRem.toFixed(1) + ' 年';
+
+    const pPrem = bondPrice(1000, 0.06, tRem, r, 1);
+    const pDisc = bondPrice(1000, 0.02, tRem, r, 1);
+    document.getElementById('t3-p-prem').textContent = '$' + pPrem.toFixed(2);
+    document.getElementById('t3-p-disc').textContent = '$' + pDisc.toFixed(2);
+
+    document.getElementById('desmos-eq-3').textContent =
+      `P_{prem}(x)=60*(1-(1+${r.toFixed(4)})^{-x})/${r.toFixed(4)}+1000/(1+${r.toFixed(4)})^{x} ; P_{disc}(x)=20*(1-(1+${r.toFixed(4)})^{-x})/${r.toFixed(4)}+1000/(1+${r.toFixed(4)})^{x}`;
+
+    const svg = document.getElementById('svg3');
+    const yMin = 300, yMax = 1800;
+    const mapX = rem => 64 + (30 - rem) / 30 * (720 - 64 - 24);
+    const g = drawGrid(svg, 720, 440, { l: 64, r: 24, t: 24, b: 48 }, 0, 30, yMin, yMax, 5, 300,
+      '剩餘到期年限（30 年 → 0 年到期日）', '債券價格 ($)', v => (30 - v) + '年', v => '$' + v);
+
+    svg.appendChild(el('line', { x1: 64, y1: g.mapY(1000), x2: 696, y2: g.mapY(1000), stroke: '#64748B', 'stroke-width': 1.8, 'stroke-dasharray': '6,5' }));
+
+    let dp = '', dd = '';
+    for (let rem = 30; rem >= 0; rem -= 0.5) {
+      const yp = Math.max(yMin, Math.min(yMax, bondPrice(1000, 0.06, rem, r, 1)));
+      const yd = Math.max(yMin, Math.min(yMax, bondPrice(1000, 0.02, rem, r, 1)));
+      dp += (rem === 30 ? 'M' : 'L') + mapX(rem).toFixed(1) + ',' + g.mapY(yp).toFixed(1) + ' ';
+      dd += (rem === 30 ? 'M' : 'L') + mapX(rem).toFixed(1) + ',' + g.mapY(yd).toFixed(1) + ' ';
+    }
+    svg.appendChild(el('path', { d: dp, fill: 'none', stroke: '#388C46', 'stroke-width': 3 }));
+    svg.appendChild(el('path', { d: dd, fill: 'none', stroke: '#C74440', 'stroke-width': 3 }));
+
+    const cx = mapX(tRem);
+    svg.appendChild(el('line', { x1: cx, y1: 24, x2: cx, y2: 392, stroke: '#94A3B8', 'stroke-width': 1.2, 'stroke-dasharray': '4,4' }));
+    svg.appendChild(el('circle', { cx, cy: g.mapY(Math.max(yMin, Math.min(yMax, pPrem))), r: 7.5, fill: '#388C46', stroke: '#fff', 'stroke-width': 2 }));
+    svg.appendChild(el('circle', { cx, cy: g.mapY(Math.max(yMin, Math.min(yMax, pDisc))), r: 7.5, fill: '#C74440', stroke: '#fff', 'stroke-width': 2 }));
+  }
+
+  function togglePlay() {
+    const btn = document.getElementById('t3-play-btn');
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+      btn.textContent = '▶ 播放回歸動畫';
+      return;
+    }
+    const slider = document.getElementById('t3-t');
+    if (+slider.value <= 0) slider.value = 30;
+    btn.textContent = '⏸ 暫停動畫';
+    playTimer = setInterval(() => {
+      let v = +slider.value - 0.5;
+      if (v <= 0) {
+        slider.value = 0;
+        renderTab3();
+        clearInterval(playTimer);
+        playTimer = null;
+        btn.textContent = '▶ 播放回歸動畫';
+        return;
+      }
+      slider.value = v;
+      renderTab3();
+    }, 60);
+  }
+  function resetPlay() {
+    if (playTimer) { clearInterval(playTimer); playTimer = null; document.getElementById('t3-play-btn').textContent = '▶ 播放回歸動畫'; }
+    document.getElementById('t3-t').value = 30;
+    renderTab3();
+  }
+  ['t3-r', 't3-t'].forEach(id => document.getElementById(id).addEventListener('input', renderTab3));
+
+  // ---------------- TAB 4: Yield Curve & Fisher ----------------
+  const ycScenarios = {
+    normal: {
+      pts: [[1,0.5],[2,0.9],[5,1.65],[10,2.25],[20,2.75],[30,3.0]],
+      color: '#2D70B3',
+      desc: '<strong>正常右上傾斜：</strong>長期殖利率高於短期殖利率（如 2015 年美國分割債）。投資人要求較長天期提供更高的流動性與利率風險補償。'
+    },
+    flat: {
+      pts: [[1,3.2],[2,3.25],[5,3.2],[10,3.22],[20,3.18],[30,3.2]],
+      color: '#FA7E19',
+      desc: '<strong>平坦曲線：</strong>長短天期殖利率幾乎相同，通常出現在景氣轉折期或央行升息尾聲，市場對未來經濟成長抱持觀望。'
+    },
+    inverted: {
+      pts: [[1,5.1],[2,4.8],[5,4.25],[10,3.9],[20,4.05],[30,4.0]],
+      color: '#C74440',
+      desc: '<strong>殖利率倒掛（衰退警訊）：</strong>短期殖利率高於長期殖利率！通常代表央行過度緊縮、市場預期未來經濟放緩並將被迫降息。'
+    }
+  };
+
+  function setYC(key, btn) {
+    btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const sc = ycScenarios[key];
+    document.getElementById('yc-desc').innerHTML = sc.desc;
+    const svg = document.getElementById('svg4');
+    const g = drawGrid(svg, 920, 320, { l: 64, r: 28, t: 24, b: 48 }, 0, 30, 0, 6, 5, 1,
+      '到期期限 (年)', '殖利率 (%)', v => v + '年', v => v + '%');
+    let d = '';
+    sc.pts.forEach((p, i) => {
+      d += (i === 0 ? 'M' : 'L') + g.mapX(p[0]).toFixed(1) + ',' + g.mapY(p[1]).toFixed(1) + ' ';
+    });
+    svg.appendChild(el('path', { d, fill: 'none', stroke: sc.color, 'stroke-width': 3.5 }));
+    sc.pts.forEach(p => {
+      const cx = g.mapX(p[0]), cy = g.mapY(p[1]);
+      svg.appendChild(el('circle', { cx, cy, r: 5.5, fill: sc.color, stroke: '#fff', 'stroke-width': 2 }));
+      svg.appendChild(el('text', { x: cx, y: cy - 12, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#0F172A' }, p[1].toFixed(2) + '%'));
+    });
+  }
+
+  function renderFisher() {
+    const nomPct = +document.getElementById('t4-nom').value;
+    const infPct = +document.getElementById('t4-inf').value;
+    const real = ((1 + nomPct / 100) / (1 + infPct / 100) - 1) * 100;
+
+    document.getElementById('t4-nom-val').textContent = nomPct.toFixed(1) + '%';
+    document.getElementById('t4-inf-val').textContent = infPct.toFixed(1) + '%';
+    document.getElementById('t4-bar-nom-txt').textContent = nomPct.toFixed(2) + '%';
+    document.getElementById('t4-bar-inf-txt').textContent = infPct.toFixed(2) + '%';
+    document.getElementById('t4-bar-real-txt').textContent = real.toFixed(2) + '%';
+
+    document.getElementById('t4-bar-nom').style.width = Math.min(100, Math.max(0, nomPct / 12 * 100)) + '%';
+    document.getElementById('t4-bar-inf').style.width = Math.min(100, Math.max(0, infPct / 12 * 100)) + '%';
+    const rFill = document.getElementById('t4-bar-real');
+    rFill.style.width = Math.min(100, Math.max(2, Math.abs(real) / 12 * 100)) + '%';
+    rFill.style.background = real >= 0 ? '#388C46' : '#C74440';
+
+    document.getElementById('t4-fisher-eq').textContent =
+      `(1 + ${(nomPct/100).toFixed(3)}) / (1 + ${(infPct/100).toFixed(3)}) - 1 = ${real.toFixed(2)}%`;
+    document.getElementById('desmos-eq-4').textContent =
+      `R_{real}(x) = (1 + ${(nomPct/100).toFixed(3)}) / (1 + x) - 1`;
+  }
+  ['t4-nom', 't4-inf'].forEach(id => document.getElementById(id).addEventListener('input', renderFisher));
+
+  // Initial render
+  window.onload = function () {
+    renderTab1();
+    renderTab2();
+    renderTab3();
+    setYC('normal', document.querySelector('#tab4 .seg-btn'));
+    renderFisher();
+  };
+</script>
+</body>
+</html>
