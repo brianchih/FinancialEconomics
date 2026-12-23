@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>財務經濟學｜第 6 章債券評價完整教材與各組提案講評綜合講義</title>
+<style>
+  :root {
+    --navy: #0B192C;
+    --navy-mid: #162A45;
+    --teal: #0D9488;
+    --teal-light: #CCFBF1;
+    --blue: #0284C7;
+    --blue-light: #E0F2FE;
+    --amber: #D97706;
+    --amber-bg: #FFFBEB;
+    --amber-border: #FDE68A;
+    --rose: #E11D48;
+    --rose-bg: #FFF1F2;
+    --rose-border: #FECDD3;
+    --green: #16A34A;
+    --green-bg: #F0FDF4;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #1E293B;
+    --muted: #64748B;
+    --radius: 12px;
+    --shadow: 0 4px 16px rgba(11, 25, 44, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15.5px;
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1E3A5F 60%, #0F4C5C 100%);
+    color: #fff;
+    padding: 36px 20px 28px;
+    box-shadow: 0 4px 18px rgba(11, 25, 44, 0.2);
+  }
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .hero-meta {
+    display: inline-block;
+    background: rgba(13, 148, 136, 0.25);
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    color: #99F6E4;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 1.95rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .hero p {
+    margin: 0;
+    color: #CBD5E1;
+    font-size: 0.98rem;
+  }
+
+  /* Sticky Top Nav */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.15s;
+  }
+  .nav-links a:hover {
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+  .print-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .print-btn:hover { background: #F1F5F9; }
+
+  /* Container */
+  .container {
+    max-width: 1180px;
+    margin: 24px auto 60px;
+    padding: 0 20px;
+  }
+
+  /* Exam Alert Box */
+  .exam-alert {
+    background: var(--rose-bg);
+    border: 1.5px solid var(--rose-border);
+    border-left: 6px solid var(--rose);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+  }
+  .exam-alert h2 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    color: #9F1239;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .exam-alert ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #881337;
+    font-size: 0.95rem;
+  }
+
+  /* Section Headings */
+  .part-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 34px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--teal);
+  }
+  .part-num {
+    background: var(--teal);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+  }
+  .part-banner h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    color: var(--navy);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  .card h3 {
+    margin: 0 0 12px;
+    font-size: 1.18rem;
+    color: var(--navy);
+    border-bottom: 1.5px solid #F1F5F9;
+    padding-bottom: 8px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #F1F5F9;
+    color: var(--navy);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { background: #E2E8F0; }
+  .tab-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Callouts */
+  .callout-warn {
+    background: var(--rose-bg);
+    border-left: 4px solid var(--rose);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 0.94rem;
+    color: #881337;
+  }
+  .callout-case {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-left: 4px solid var(--amber);
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 0.94rem;
+    color: #78350F;
+  }
+  .callout-tip {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 0.93rem;
+    color: #115E59;
+  }
+
+  /* Math Typography */
+  .math-box {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    text-align: center;
+    font-family: "Georgia", "Cambria", "Times New Roman", serif;
+    font-size: 1.08rem;
+    color: var(--navy);
+    overflow-x: auto;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+    font-size: 0.92em;
+  }
+  .frac .num { border-bottom: 1.5px solid var(--navy); padding: 0 6px 2px; }
+  .frac .den { padding: 2px 6px 0; }
+  code {
+    background: #E2E8F0;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.88em;
+    color: #0F172A;
+  }
+
+  /* Grids & Tables */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 860px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+  .sub-box {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .sub-box h4 {
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+    color: var(--navy);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Interactive Desmos Lab */
+  .lab-shell {
+    border: 1.5px solid #CBD5E1;
+    border-radius: var(--radius);
+    background: #fff;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .lab-header {
+    background: var(--navy-mid);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .lab-header-title { font-weight: 700; font-size: 1.02rem; }
+  .lab-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .lab-tab {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.08);
+    color: #E2E8F0;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .lab-tab.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+  .lab-body { padding: 18px; }
+  .lab-panel { display: none; }
+  .lab-panel.active { display: block; }
+  .lab-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(270px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .lab-grid { grid-template-columns: 1fr; } }
+  .svg-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .svg-wrap svg { width: 100%; height: auto; display: block; }
+  .ctrl { margin-bottom: 12px; }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+  .val-badge {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    background: var(--blue-light);
+    color: var(--blue);
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-size: 0.82rem;
+  }
+  .metric-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metric-box {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .metric-box .ml { font-size: 0.74rem; color: var(--muted); }
+  .metric-box .mv { font-size: 1.08rem; font-weight: 800; font-family: "SFMono-Regular", Consolas, monospace; color: var(--navy); }
+  .seg-row { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .seg-btn {
+    border: 1px solid var(--border);
+    background: #F1F5F9;
+    color: var(--navy);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .seg-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+  /* Group Cards */
+  .group-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .group-head h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--navy);
+  }
+  .tool-badge {
+    background: var(--blue-light);
+    color: var(--blue);
+    border: 1px solid #BAE6FD;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .feedback-box {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-left: 4px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 11px 14px;
+    margin-top: 10px;
+    font-size: 0.92rem;
+    color: #14532D;
+  }
+
+  /* Prompt Copy Cards */
+  .prompt-card {
+    background: var(--navy);
+    color: #E2E8F0;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .prompt-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 10px;
+  }
+  .prompt-title { color: #5EEAD4; font-weight: 700; font-size: 0.95rem; }
+  .copy-btn {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .copy-btn:hover { opacity: 0.9; }
+  .prompt-pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    background: rgba(255,255,255,0.06);
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  #toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.2s;
+    pointer-events: none;
+    z-index: 999;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+    padding: 24px 16px 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Print styles (A4 friendly) */
+  @media print {
+    .sticky-nav, .lab-header, .copy-btn, .print-btn, #toast { display: none !important; }
+    body { background: #fff; font-size: 11pt; }
+    .tab-content, .lab-panel { display: block !important; page-break-inside: avoid; }
+    .card, .group-card, .exam-alert { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-meta">淡江大學經濟學系 ｜ 財務經濟學（池秉聰教授）</span>
+    <h1>第 6 章：債券評價完整教材與各組提案講評綜合講義</h1>
+    <p>整合前次與本次課堂內容 × 內嵌 Desmos 風格互動視覺化實驗室 × 各組 CFO 創新提案紀錄與 AI 迭代提示詞</p>
+  </div>
+</header>
+
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#exam">期末考公告</a>
+      <a href="#part1">第一部分：第 6 章教材</a>
+      <a href="#desmos-lab">Desmos 互動實驗室</a>
+      <a href="#part2">第二部分：各組提案講評</a>
+      <a href="#part3">第三部分：AI 提示詞</a>
+    </div>
+    <button class="print-btn" onclick="window.print()">列印 / 另存 PDF</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- 期末考公告 -->
+  <section id="exam" class="exam-alert">
+    <h2>期末考重要公告（務必詳閱）</h2>
+    <ul>
+      <li><strong>考試範圍：</strong>第 6 章「債券評價」（含先前已講授之債券評價基礎概念）。</li>
+      <li><strong>測驗方式：</strong>與期中考相同，採用 <strong>iClass 線上測驗</strong>，但<strong>必須到教室現場</strong>應考，請同學下週準時抵達。</li>
+      <li><strong>題型與題數：</strong>共 <strong>50 題選擇題</strong>。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 第一部分 ================= -->
+  <div class="part-banner" id="part1">
+    <span class="part-num">PART 1</span>
+    <h2>第 6 章：債券評價（Bond Valuation）完整整合教材</h2>
+  </div>
+
+  <div class="card">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="openChTab('sec61', this)">6.1 基礎與三大利率名詞</button>
+      <button class="tab-btn" onclick="openChTab('sec62', this)">6.2 定價、反向與 SVB</button>
+      <button class="tab-btn" onclick="openChTab('sec63', this)">6.3 利率風險與價格路徑</button>
+      <button class="tab-btn" onclick="openChTab('sec64', this)">6.4 收益曲線與 TIPS</button>
+      <button class="tab-btn" onclick="openChTab('sec65', this)">6.5 債券評等與公司債</button>
+    </div>
+
+    <!-- 6.1 -->
+    <div id="sec61" class="tab-content active">
+      <h3>6.1 債券基礎與三大利率／收益率名詞辨析</h3>
+      <p><strong>債券（Bond）</strong>是一種固定收益證券，發行人承諾在每一個付息日支付固定的<strong>票面利息（Coupon）</strong>，並於到期日償還<strong>面值（Face Value / Par Value）</strong>。票面利息 = 票面利率 × 面值。</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">名詞</th>
+            <th style="width:36%;">定義與計算方式</th>
+            <th style="width:40%;">關鍵特性與用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>票面利率<br>(Coupon Rate)</strong></td>
+            <td>載明於債券票面，決定每年領取利息金額（固定不隨市場利率變動）。</td>
+            <td>用來計算未來每期拿到的現金流規則，發行時即已鎖定。</td>
+          </tr>
+          <tr>
+            <td><strong>當期收益率<br>(Current Yield)</strong></td>
+            <td>年度票面利息 ÷ 當前債券市價</td>
+            <td>粗估的「CP 值」指標：今年付出這個市價，年底可領回多少比例的利息。</td>
+          </tr>
+          <tr>
+            <td><strong>到期收益率<br>(Yield to Maturity, YTM)</strong></td>
+            <td>使債券未來所有現金流現值等於當前市價的折現率 <i>r</i>。</td>
+            <td><strong>真正的報酬率衡量指標</strong>，同時考慮了利息與到期價差（資本利得／損失）。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-warn">
+        <strong>常見考試陷阱提醒：</strong><br>
+        <strong>票面利率「不是」用來求算現值的折現率！</strong>它只是告訴我們債券未來會產生的現金流規則。因為票面利率也是以百分比表示，初學者常誤將它當作折現率；實際折現率應使用<strong>市場必要報酬率（機會成本）</strong>。
+      </div>
+
+      <div class="callout-tip">
+        <strong>前次課程重點補充：</strong>信用評等機構會依據發行人償債能力給予評等（如 AAA～CCC）；在實務與 Excel 中，若已知市價與未來現金流，可使用 <strong>Goal Seek（目標搜尋）</strong>反推出使現值等於市價的到期收益率（YTM）。
+      </div>
+    </div>
+
+    <!-- 6.2 -->
+    <div id="sec62" class="tab-content">
+      <h3>6.2 債券定價、反向關係與矽谷銀行（SVB）案例</h3>
+      <p>債券定價的核心原則是：<strong>將所有未來現金流量（票面利息與到期面值），以市場必要報酬率（機會成本）折現回現在的總和。</strong></p>
+      <div class="math-box">
+        債券價格 PV = 票面利息現值（年金現值） + 到期面值現值 =
+        <span class="frac"><span class="num">C</span><span class="den">(1+r)<sup>1</sup></span></span> +
+        <span class="frac"><span class="num">C</span><span class="den">(1+r)<sup>2</sup></span></span> + &hellip; +
+        <span class="frac"><span class="num">C + F</span><span class="den">(1+r)<sup>n</sup></span></span>
+      </div>
+
+      <div class="grid-2">
+        <div class="sub-box">
+          <h4>課本範例 1：每年付息一次</h4>
+          <p>面值 $1,000、票面利率 <strong>1.25%</strong>、<strong>3 年期</strong>、必要報酬率 <strong>1.194%</strong>：</p>
+          <p>每年利息 $12.50，第 3 年總現金流 $1,012.50。</p>
+          <div class="math-box" style="font-size:0.96rem;">
+            PV = <span class="frac"><span class="num">12.50</span><span class="den">1.01194</span></span> +
+            <span class="frac"><span class="num">12.50</span><span class="den">1.01194<sup>2</sup></span></span> +
+            <span class="frac"><span class="num">1,012.50</span><span class="den">1.01194<sup>3</sup></span></span>
+            = <strong>$1,001.64</strong>
+          </div>
+          <p style="margin:0; font-size:0.9rem;">買高於 $1,001.64 算買貴；低於此價則算划算。</p>
+        </div>
+
+        <div class="sub-box">
+          <h4>課本範例 2：每半年付息一次</h4>
+          <p>相同條件改為每半年付息：期數變為 <strong>6 期</strong>，每期利息減半為 <strong>$6.25</strong>，每期折現率減半為 0.597%。</p>
+          <div class="math-box" style="font-size:0.96rem;">
+            PV = <strong>$1,001.65</strong>
+          </div>
+          <p style="margin:0; font-size:0.9rem;"><strong>利率飆升試算：</strong>若必要報酬率升至 <strong>10%</strong>，原 1.25% 債券折現後價值驟降至 <strong>$782.40</strong>（折價發行／交易）。</p>
+        </div>
+      </div>
+
+      <div class="callout-tip">
+        <strong>Excel 公式教學：</strong>
+        <code>=PV(rate, nper, pmt, fv)</code><br>
+        年付息：<code>=PV(1.194%, 3, -12.5, -1000)</code> → $1,001.64<br>
+        半年付息：<code>=PV(1.194%/2, 6, -6.25, -1000)</code> → $1,001.65
+      </div>
+
+      <div class="callout-case">
+        <strong>生活案例：2022–2023 矽谷銀行（SVB）倒閉事件</strong><br>
+        想像你手上有一張年息 1.25% 的舊定存單，但市場新定存利率升到 5%；若想把舊存單賣掉，必須「打折降價」才有人願意買。2022–2023 年美國聯準會快速升息，導致持有大量低利長期公債的矽谷銀行出現巨額帳面虧損；當客戶擠兌迫使銀行賣出債券變現時，<strong>帳面虧損立刻轉為真實虧損</strong>，最終引發倒閉。
+      </div>
+    </div>
+
+    <!-- 6.3 -->
+    <div id="sec63" class="tab-content">
+      <h3>6.3 利率風險、總報酬率與價格路徑（Pull-to-Par）</h3>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h4>存續期間／到期期限敏感度（圖 6.5）</h4>
+          <p>比較 <strong>30 年期</strong> 與 <strong>3 年期</strong>債券（票面利率皆為 1.25%，利率等於 1.25% 時皆為平價 $1,000）。一旦市場利率上升或下降，<strong>長天期債券的價格波動幅度遠大於短天期債券</strong>。</p>
+        </div>
+        <div class="sub-box">
+          <h4>例題 6.3：債券總報酬率</h4>
+          <div class="math-box" style="font-size:0.95rem;">
+            總報酬率 = <span class="frac"><span class="num">期末價 &minus; 期初價 + 利息收入</span><span class="den">期初價</span></span>
+          </div>
+          <p style="margin:0;">代入數字：<br>
+          (1380.5 &minus; 963.8 + 21.875) ÷ 963.8 = <strong>45.5%</strong></p>
+        </div>
+      </div>
+
+      <h4 style="margin:18px 0 6px;">價格路徑收斂（圖 6.6，Pull-to-Par）</h4>
+      <p>假設市場 YTM 固定維持 <strong>4%</strong> 不變，隨著剩餘到期年限逼近 0 年，所有債券價格都會像被磁鐵吸住般收斂至面值 <strong>$1,000</strong>：</p>
+      <ul>
+        <li><strong>6% 溢價債券</strong>（票面 6% &gt; 市場 4%）：期初高於 $1,000，隨時間逐年<strong>下跌</strong>收斂至 $1,000。</li>
+        <li><strong>2% 折價債券</strong>（票面 2% &lt; 市場 4%）：期初低於 $1,000，隨時間逐年<strong>上漲</strong>收斂至 $1,000。</li>
+      </ul>
+
+      <div class="callout-case">
+        <strong>生活案例：台灣投資人熱買 20 年期美債 ETF</strong><br>
+        許多投資人買進長天期 20 年美國公債 ETF，看準的是長天期債券對利率極度敏感，預期未來降息時可賺取大幅價差；但若通膨反彈、利率降不下來甚至上升，長天期 ETF 的跌幅也會非常驚人，這就是必須承擔的<strong>利率風險</strong>。
+      </div>
+    </div>
+
+    <!-- 6.4 -->
+    <div id="sec64" class="tab-content">
+      <h3>6.4 收益曲線（Yield Curve）與抗通膨債券（TIPS）</h3>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h4>利率期限結構與收益曲線倒掛</h4>
+          <ul>
+            <li><strong>正常收益曲線：</strong>呈現右上傾斜，反映長天期債券具有較高利率風險，投資人要求更高的風險貼水。</li>
+            <li><strong>收益曲線倒掛：</strong>短期殖利率高於長期殖利率。通常出現在市場預期經濟將衰退、央行被迫降息時，被華爾街視為<strong>經濟衰退的領先指標</strong>。</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4>費雪方程式（Fisher Equation）</h4>
+          <div class="math-box" style="font-size:0.95rem;">
+            精確式：(1 + r) = <span class="frac"><span class="num">1 + R</span><span class="den">1 + i</span></span> &nbsp;｜&nbsp; 近似式：r &approx; R &minus; i
+          </div>
+          <p style="margin:0;">課本範例：名目利率 <strong>8%</strong>、通膨率 <strong>4%</strong> → 實質利率精確值 = (1.08 ÷ 1.04) &minus; 1 = <strong>3.85%</strong>。</p>
+        </div>
+      </div>
+
+      <h4 style="margin:18px 0 6px;">TIPS 抗通膨國庫券現金流範例</h4>
+      <p>面值 $1,000、實質票面利率 <strong>3%</strong>、2 年期。若第 1 年通膨 <strong>5%</strong>、第 2 年再漲 <strong>4%</strong>：</p>
+      <table>
+        <thead>
+          <tr><th>現金流類型</th><th>第 1 年</th><th>第 2 年（含本金）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>實質現金流</strong></td><td>$30.00</td><td>$1,030.00</td></tr>
+          <tr><td><strong>名目現金流</strong></td><td>$30 × 1.05 = <strong>$31.50</strong></td><td>$1,030 × 1.05 × 1.04 = <strong>$1,124.76</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.92rem; color:var(--muted);">結論：TIPS 完整鎖定 <strong>3% 實質購買力</strong>，不會被通貨膨脹吃掉。</p>
+
+      <div class="callout-case">
+        <strong>生活案例：便當從 80 元漲到 110 元</strong><br>
+        如果銀行定存利率只有 <strong>1.7%</strong>，但物價通膨率達 <strong>2.5%</strong>，雖然帳面金額增加，但實質利率為<strong>負數</strong>，存一年後反而買不起原本數量的便當，這就是實質購買力被侵蝕的現象。
+      </div>
+    </div>
+
+    <!-- 6.5 -->
+    <div id="sec65" class="tab-content">
+      <h3>6.5 債券評等與公司債</h3>
+      <p>債券發行人若無法依約支付本金或利息稱為違約風險，投資人會要求額外報酬作為補償，稱為<strong>違約溢酬（Default Premium）／信用利差</strong>。</p>
+
+      <h4>發行 10 年內違約率統計表（課本表 6.2）</h4>
+      <table>
+        <thead>
+          <tr><th>評等類別</th><th>評等層級 (S&amp;P / Moody's)</th><th>發行 10 年內違約率</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="4"><strong>投資等級債券</strong></td><td>AAA / Aaa</td><td><strong>0.8%</strong></td></tr>
+          <tr><td>AA / Aa</td><td><strong>2.4%</strong></td></tr>
+          <tr><td>A / A</td><td><strong>3.6%</strong></td></tr>
+          <tr><td>BBB / Baa</td><td><strong>6.5%</strong></td></tr>
+          <tr><td rowspan="3"><strong>高收益／垃圾債</strong></td><td>BB / Ba</td><td><strong>18.1%</strong></td></tr>
+          <tr><td>B / B</td><td><strong>33.5%</strong></td></tr>
+          <tr><td>CCC 以下</td><td><strong>50%+</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="sub-box">
+          <h4>FINRA 實務查詢：聯邦快遞 (FedEx, FDX.GD)</h4>
+          <ul style="margin:0; padding-left:18px; font-size:0.93rem;">
+            <li>到期年：<strong>2097 年</strong></li>
+            <li>票面利率：<strong>7.6%</strong></li>
+            <li>信用評等：<strong>BBB / Baa</strong>（投資等級最低階）</li>
+            <li>當時成交價：<strong>129.42</strong>、殖利率：<strong>5.86%</strong>（溢價交易）</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4>三大特殊公司債</h4>
+          <ul style="margin:0; padding-left:18px; font-size:0.93rem;">
+            <li><strong>零息債券（Zero-Coupon）：</strong>平時不付息，折價發行、到期一次還本。</li>
+            <li><strong>浮動利率債券（Floating-Rate）：</strong>票息隨短期基準利率定期調整。</li>
+            <li><strong>可轉換公司債（CB）：</strong>進可攻退可守，常由成長型科技股發行，票息通常較低。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-case">
+        <strong>生活案例：個人聯徵信用分數</strong><br>
+        債券評等就像個人聯徵分數。同學可從第一張學生信用卡開始，負責任消費並<strong>每期全額繳清（避免使用循環利息）</strong>，及早累積信用紀錄，未來創業貸款或與銀行交涉時才能取得更低的借款利率。
+      </div>
+    </div>
+  </div>
+
+  <!-- 內嵌 Desmos 互動實驗室 -->
+  <div class="lab-shell" id="desmos-lab" style="margin-top:24px;">
+    <div class="lab-header">
+      <div class="lab-header-title">Desmos 風格互動視覺化實驗室（SVG 即時繪圖）</div>
+      <div class="lab-tabs">
+        <button class="lab-tab active" onclick="openLab('labA', this)">Lab A 定價曲線</button>
+        <button class="lab-tab" onclick="openLab('labB', this)">Lab B 30年 vs 3年</button>
+        <button class="lab-tab" onclick="openLab('labC', this)">Lab C Pull-to-Par</button>
+        <button class="lab-tab" onclick="openLab('labD', this)">Lab D 收益曲線與費雪</button>
+      </div>
+    </div>
+
+    <div class="lab-body">
+      <!-- Lab A -->
+      <div id="labA" class="lab-panel active">
+        <div class="lab-grid">
+          <div class="svg-wrap"><svg id="svgA" viewBox="0 0 680 380"></svg></div>
+          <div>
+            <div class="ctrl"><label>面值 F <span class="val-badge" id="la-F-v">$1,000</span></label><input type="range" id="la-F" min="500" max="2000" step="100" value="1000"></div>
+            <div class="ctrl"><label>票面利率 c <span class="val-badge" id="la-c-v">1.25%</span></label><input type="range" id="la-c" min="0" max="12" step="0.05" value="1.25"></div>
+            <div class="ctrl"><label>到期年限 n <span class="val-badge" id="la-n-v">3 年</span></label><input type="range" id="la-n" min="1" max="30" step="1" value="3"></div>
+            <div class="ctrl"><label>必要報酬率 YTM (r) <span class="val-badge" id="la-r-v">1.19%</span></label><input type="range" id="la-r" min="0.1" max="15" step="0.05" value="1.19"></div>
+            <div class="metric-row">
+              <div class="metric-box"><div class="ml">當前市價 PV</div><div class="mv" id="la-pv">$1,001.76</div></div>
+              <div class="metric-box"><div class="ml">狀態</div><div class="mv" id="la-st" style="font-size:0.95rem;">溢價交易</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab B -->
+      <div id="labB" class="lab-panel">
+        <div class="lab-grid">
+          <div class="svg-wrap"><svg id="svgB" viewBox="0 0 680 380"></svg></div>
+          <div>
+            <div class="ctrl"><label>市場利率 r <span class="val-badge" id="lb-r-v">4.00%</span></label><input type="range" id="lb-r" min="0.1" max="14" step="0.1" value="4"></div>
+            <div class="ctrl"><label>共同票面利率 c <span class="val-badge" id="lb-c-v">1.25%</span></label><input type="range" id="lb-c" min="0" max="10" step="0.05" value="1.25"></div>
+            <div class="metric-row">
+              <div class="metric-box" style="border-top:3px solid #0284C7;"><div class="ml">3 年期市價 (藍線)</div><div class="mv" id="lb-p3">$923.69</div></div>
+              <div class="metric-box" style="border-top:3px solid #E11D48;"><div class="ml">30 年期市價 (紅線)</div><div class="mv" id="lb-p30">$524.20</div></div>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin-top:10px;">觀察紅線（30 年期）斜率遠陡於藍線（3 年期），代表長天期債券承受較大的利率風險。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab C -->
+      <div id="labC" class="lab-panel">
+        <div class="lab-grid">
+          <div class="svg-wrap"><svg id="svgC" viewBox="0 0 680 380"></svg></div>
+          <div>
+            <div class="ctrl"><label>市場 YTM <span class="val-badge" id="lc-r-v">4.00%</span></label><input type="range" id="lc-r" min="1" max="10" step="0.25" value="4"></div>
+            <div class="ctrl"><label>剩餘到期年限 <span class="val-badge" id="lc-t-v">30 年</span></label><input type="range" id="lc-t" min="0" max="30" step="0.5" value="30"></div>
+            <div class="ctrl"><label>溢價票面利率 (綠線) <span class="val-badge" id="lc-cp-v">6.0%</span></label><input type="range" id="lc-cp" min="4" max="10" step="0.5" value="6"></div>
+            <div class="ctrl"><label>折價票面利率 (紅線) <span class="val-badge" id="lc-cd-v">2.0%</span></label><input type="range" id="lc-cd" min="0" max="4" step="0.5" value="2"></div>
+            <div class="metric-row">
+              <div class="metric-box"><div class="ml">溢價債市價</div><div class="mv" id="lc-pp">$1,345.84</div></div>
+              <div class="metric-box"><div class="ml">折價債市價</div><div class="mv" id="lc-pd">$654.16</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab D -->
+      <div id="labD" class="lab-panel">
+        <div class="seg-row">
+          <button class="seg-btn active" onclick="setYC('normal', this)">正常右上傾斜</button>
+          <button class="seg-btn" onclick="setYC('flat', this)">平坦曲線</button>
+          <button class="seg-btn" onclick="setYC('inverted', this)">殖利率倒掛（衰退警訊）</button>
+        </div>
+        <div class="lab-grid">
+          <div class="svg-wrap"><svg id="svgD" viewBox="0 0 680 300"></svg></div>
+          <div class="sub-box">
+            <h4>費雪方程式實質利率試算器</h4>
+            <div class="ctrl"><label>名目利率 R <span class="val-badge" id="ld-R-v">8.0%</span></label><input type="range" id="ld-R" min="0" max="12" step="0.1" value="8"></div>
+            <div class="ctrl"><label>通貨膨脹率 i <span class="val-badge" id="ld-i-v">4.0%</span></label><input type="range" id="ld-i" min="0" max="10" step="0.1" value="4"></div>
+            <div class="metric-row">
+              <div class="metric-box"><div class="ml">精確實質利率 r</div><div class="mv" id="ld-real">3.85%</div></div>
+              <div class="metric-box"><div class="ml">近似值 (R &minus; i)</div><div class="mv" id="ld-app">4.00%</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 第二部分 ================= -->
+  <div class="part-banner" id="part2">
+    <span class="part-num">PART 2</span>
+    <h2>各組 CFO 創新提案報告紀錄與教師講評（共 6 組）</h2>
+  </div>
+
+  <div class="group-card">
+    <div class="group-head">
+      <h3>第 6 組：校園團購外送平台</h3>
+      <span class="tool-badge">部署工具：Netlify</span>
+    </div>
+    <p><strong>商業與財務：</strong>店家抽成 6%、消費者服務費每筆 5 元、月廣告費 3,000 元/家。初期資金 5 萬元、月固定成本 8,000 元、客單價 120 元、單筆貢獻利益 3 元。最差情況下（僅 2 家廣告收入共 6,000 元），約 <strong>667 筆訂單/月</strong> 達損益兩平。</p>
+    <p><strong>風險管控：</strong>未達門檻自動退款、預付款防棄單、審核外送員駕照保險與店家衛生。</p>
+    <div class="feedback-box"><strong>教師講評：</strong>點餐流程與體驗不錯，但須釐清「一人下單其他人賴帳」的<strong>自動拆帳機制</strong>、確認 5 元是「每筆」還是「每人」收費（是否設月費或低消門檻）、補齊外送員角色與法規風險（外送專法保險）。建議考慮轉型為「<strong>外送平台的外送平台</strong>」，整合現有平台免運會更單純。</div>
+  </div>
+
+  <div class="group-card">
+    <div class="group-head">
+      <h3>第 10 組：大學生課業與生活外包平台</h3>
+      <span class="tool-badge">部署工具：Manus</span>
+    </div>
+    <p><strong>商業與財務：</strong>針對時間壓力大學生，提供筆記整理、資料收集、簡報美化、行政協助（嚴禁代寫／代考）。交易抽成 18%、急件附加費 30% 歸平台、VIP 月費 79 元。初期開發 15 萬 + 推廣 5 萬（總計 20 萬元；註：課堂口頭提及推廣 15 萬但合計 20 萬，請組員再確認數字一致性）。月固定成本 3 萬元、均價 500 元（每筆抽 90 元），不計 VIP 與急件約 <strong>334 筆/月</strong> 達損益兩平。</p>
+    <p><strong>風險管控：</strong>第三方金流履約託管、雙向評價、三階段申訴退款、學術誠信紅線。</p>
+    <div class="feedback-box"><strong>教師講評：</strong>三視角（需求方／接案者／企劃分析）架構清楚，建議新增接案者「<strong>反向報價／議價機制</strong>」；並強化對投資人／銀行的說服力，評估「每月 334 筆」達成的難易程度與合理性。</div>
+  </div>
+
+  <div class="group-card">
+    <div class="group-head">
+      <h3>第 8 組：樂齡智慧生活服務平台</h3>
+      <span class="tool-badge">部署工具：ChatGPT</span>
+    </div>
+    <p><strong>商業與財務：</strong>解決長者數位落差與生活代辦痛點，初期控管資金 9 萬元，暫不開發獨立 App，保留 LINE 與電話系統。採用「<strong>子女付費、長輩使用</strong>」模式。月預估營收 541,900 元（假設 100 位簽約與 100 單代辦等），扣除月成本後預估收支差約 22,900 元（提醒同學核對原估算金額）。</p>
+    <div class="feedback-box"><strong>教師講評：</strong>網站視覺漂亮，「子女付費、長輩使用」的商業切入點極具吸引力。須進一步釐清<strong>後台服務履約人力</strong>（誰去買菜、送餐、代辦？如何與店家或夥伴對接？）並重新評估 2 萬多元的利潤緩衝是否足夠。</div>
+  </div>
+
+  <div class="group-card">
+    <div class="group-head">
+      <h3>第 7 組：校園智慧置物櫃</h3>
+      <span class="tool-badge">部署工具：ChatGPT + GitHub</span>
+    </div>
+    <p><strong>商業與財務：</strong>據點設於圖書館、學生活動中心、藝術館等，分小型／大型及月租。比照捷運／日本電車規則設有<strong>每日收費上限</strong>（例如小型 60 元、大型 100 元，跨日重置），含預約與 QR Code 取件。</p>
+    <div class="feedback-box"><strong>教師講評：</strong>規則清晰且價格具競爭力。是非常適合<strong>實地與學校洽談合作</strong>的提案——可將學校視為投資方（建置硬體櫃位），團隊負責營運維運並拆帳。</div>
+  </div>
+
+  <div class="group-card">
+    <div class="group-head">
+      <h3>第 13 組：校園即期餐點媒合平台</h3>
+      <span class="tool-badge">部署工具：Gemini 預覽</span>
+    </div>
+    <p><strong>商業與財務：</strong>連結學生省錢與店家打烊清庫存痛點，比一般外送平台（抽 25–35%）更具優勢，抽成僅 <strong>8%</strong>。目標 20 家合作店家（先從 5–10 家驗證），平均單價 65 元，預估月賺約 33,800 元，扣維護費 8,000 元後淨利約 <strong>25,800 元/月</strong>。具備 QR Code 到店核銷與「食品護照／食安標示」（製作時間、保存方式、取餐期限）。</p>
+    <div class="feedback-box"><strong>教師講評：</strong>流程與 QR Code 設計相當完整，建議下次將網頁從 Gemini 預覽下載部署至獨立網頁平台。關鍵下一步是補建「<strong>店家端食品上架後台</strong>」，並設計足夠彈性以適應不同類型店家的商品規格。</div>
+  </div>
+
+  <div class="group-card">
+    <div class="group-head">
+      <h3>第 2 組：OutfitAI 智慧穿搭平台</h3>
+      <span class="tool-badge">AI 智慧穿搭原型</span>
+    </div>
+    <p><strong>商業與財務：</strong>AI 管理衣櫃與日常穿搭，提供 <strong>3 次免費體驗</strong>後導向訂閱（月費 199 元、年費 1,990 元）及加購真人造型師（150 元）。另有品牌合作方案（月費 5,000 元，初期 2 家）。假設付費會員 710 人（免費 70% / 付費 30%），月固定成本 12.5–12.7 萬元、變動成本 25 元/人，損益兩平點約 <strong>714 位付費會員</strong>。</p>
+    <div class="feedback-box">
+      <strong>教師講評：</strong>有注意到廣告曝光與避開雙平台高抽成，值得肯定。建議改進項目：
+      <ul style="margin:6px 0 0; padding-left:20px;">
+        <li>選定校區後應<strong>自動串接當地即時天氣</strong>。</li>
+        <li>提供「<strong>拍照上傳或身形選項</strong>」以提升個人化體驗。</li>
+        <li>網頁上的用戶選擇比例文案須有真實數據支撐，避免不實廣告疑慮。</li>
+        <li>釐清「<strong>原生推薦卡</strong>」的具體導流與曝光機制。</li>
+        <li>審慎評估校園內 <strong>714 位付費會員</strong>的市場可行性（需考量性別與消費意願差異）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= 第三部分 ================= -->
+  <div class="part-banner" id="part3">
+    <span class="part-num">PART 3</span>
+    <h2>AI 網頁原型優化提示詞範本（可直接複製使用）</h2>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-top">
+      <span class="prompt-title">範本一：針對教師講評迭代網站介面與後台流程</span>
+      <button class="copy-btn" onclick="copyPre('p1')">一鍵複製提示詞</button>
+    </div>
+    <pre class="prompt-pre" id="p1">請扮演資深產品經理與前端工程師，根據以下教師講評，幫我優化目前的單一 HTML 商業提案網站原型：
+1. 我是「[組別與專案名稱]」，目標客群為 [目標客群]。
+2. 本次老師指出的關鍵待改進點為：[貼上本頁該組的教師講評重點]。
+3. 請為我新增互動式模擬畫面（例如：自動拆帳介面 / 接案反向報價 / 店家端商品上架後台 / 自動天氣與身形選擇），並保留響應式設計（手機與電腦皆適用）。
+4. 請輸出完整、可直接離線開啟的單一 HTML 檔案。</pre>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-top">
+      <span class="prompt-title">範本二：CFO 財務損益兩平與敏感度壓力測試</span>
+      <button class="copy-btn" onclick="copyPre('p2')">一鍵複製提示詞</button>
+    </div>
+    <pre class="prompt-pre" id="p2">請扮演企業財務長（CFO），幫我檢核並升級提案網站中的「財務模型與投資人視角」區塊：
+- 初期啟動資金：[金額] 元
+- 每月固定成本：[金額] 元
+- 單筆平均客單價／抽成比例：[金額與比例]
+- 預期損益兩平門檻：[筆數或會員數]
+請幫我加入「樂觀／基準／悲觀」三種情境的互動滑桿試算器，自動檢查各項成本與營收加總是否一致，並用簡潔文字說明如何說服銀行或投資人該損益兩平門檻具備商業可行性。</pre>
+  </div>
+
+</main>
+
+<footer>
+  財務經濟學｜淡江大學經濟學系（池秉聰教授）｜第 6 章債券評價完整教材與各組提案講評綜合講義（可離線運作版）
+</footer>
+
+<div id="toast">已複製提示詞！</div>
+
+<script>
+  // Chapter tabs
+  function openChTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Lab tabs
+  function openLab(id, btn) {
+    document.querySelectorAll('.lab-panel').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.lab-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Copy helper
+  function copyPre(id) {
+    const txt = document.getElementById(id).textContent;
+    const toast = document.getElementById('toast');
+    const done = () => {
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(() => { fallbackCopy(txt); done(); });
+    } else { fallbackCopy(txt); done(); }
+  }
+  function fallbackCopy(t) {
+    const ta = document.createElement('textarea');
+    ta.value = t;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+
+  // SVG Helpers
+  function bondPV(F, c, n, r) {
+    const C = F * c;
+    if (r === 0) return C * n + F;
+    return C * (1 - Math.pow(1 + r, -n)) / r + F / Math.pow(1 + r, n);
+  }
+  function el(tag, attrs = {}, txt = '') {
+    const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (txt) n.textContent = txt;
+    return n;
+  }
+  function grid(svg, W, H, xMin, xMax, yMin, yMax, xs, ys, xl, yl, xf, yf) {
+    svg.innerHTML = '';
+    const p = { l: 58, r: 20, t: 20, b: 42 };
+    const mx = x => p.l + (x - xMin) / (xMax - xMin) * (W - p.l - p.r);
+    const my = y => H - p.b - (y - yMin) / (yMax - yMin) * (H - p.t - p.b);
+    for (let x = xMin; x <= xMax + 1e-6; x += xs) {
+      svg.appendChild(el('line', { x1: mx(x), y1: p.t, x2: mx(x), y2: H - p.b, stroke: '#E2E8F0' }));
+      svg.appendChild(el('text', { x: mx(x), y: H - p.b + 16, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#475569' }, xf(x)));
+    }
+    for (let y = yMin; y <= yMax + 1e-6; y += ys) {
+      svg.appendChild(el('line', { x1: p.l, y1: my(y), x2: W - p.r, y2: my(y), stroke: '#E2E8F0' }));
+      svg.appendChild(el('text', { x: p.l - 6, y: my(y) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#475569' }, yf(y)));
+    }
+    svg.appendChild(el('line', { x1: p.l, y1: H - p.b, x2: W - p.r, y2: H - p.b, stroke: '#334155', 'stroke-width': 1.6 }));
+    svg.appendChild(el('line', { x1: p.l, y1: p.t, x2: p.l, y2: H - p.b, stroke: '#334155', 'stroke-width': 1.6 }));
+    svg.appendChild(el('text', { x: (p.l + W - p.r) / 2, y: H - 8, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#0B192C' }, xl));
+    svg.appendChild(el('text', { x: 15, y: (p.t + H - p.b) / 2, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#0B192C', transform: `rotate(-90 15 ${(p.t + H - p.b) / 2})` }, yl));
+    return { mx, my, p };
+  }
+
+  // Lab A
+  function renderLabA() {
+    const F = +document.getElementById('la-F').value;
+    const cPct = +document.getElementById('la-c').value;
+    const n = +document.getElementById('la-n').value;
+    const rPct = +document.getElementById('la-r').value;
+    document.getElementById('la-F-v').textContent = '$' + F.toLocaleString();
+    document.getElementById('la-c-v').textContent = cPct.toFixed(2) + '%';
+    document.getElementById('la-n-v').textContent = n + ' 年';
+    document.getElementById('la-r-v').textContent = rPct.toFixed(2) + '%';
+
+    const pv = bondPV(F, cPct/100, n, rPct/100);
+    document.getElementById('la-pv').textContent = '$' + pv.toFixed(2);
+    const st = document.getElementById('la-st');
+    if (pv > F * 1.001) { st.textContent = '溢價交易'; st.style.color = '#16A34A'; }
+    else if (pv < F * 0.999) { st.textContent = '折價交易'; st.style.color = '#E11D48'; }
+    else { st.textContent = '平價交易'; st.style.color = '#0284C7'; }
+
+    const yMax = Math.ceil(Math.max(F * 2, pv * 1.15, 2000) / 400) * 400;
+    const svg = document.getElementById('svgA');
+    const g = grid(svg, 680, 380, 0, 15, 0, yMax, 3, yMax / 5, '必要報酬率 YTM (%)', '債券價格 PV ($)', v => v + '%', v => '$' + Math.round(v));
+    svg.appendChild(el('line', { x1: g.p.l, y1: g.my(F), x2: 660, y2: g.my(F), stroke: '#64748B', 'stroke-dasharray': '5,4' }));
+    let d = '';
+    for (let x = 0.1; x <= 15; x += 0.2) {
+      const y = Math.min(yMax, bondPV(F, cPct/100, n, x/100));
+      d += (x === 0.1 ? 'M' : 'L') + g.mx(x).toFixed(1) + ',' + g.my(y).toFixed(1) + ' ';
+    }
+    svg.appendChild(el('path', { d, fill: 'none', stroke: '#0284C7', 'stroke-width': 3 }));
+    svg.appendChild(el('circle', { cx: g.mx(rPct), cy: g.my(Math.min(yMax, pv)), r: 7, fill: '#0D9488', stroke: '#fff', 'stroke-width': 2 }));
+  }
+  ['la-F', 'la-c', 'la-n', 'la-r'].forEach(id => document.getElementById(id).addEventListener('input', renderLabA));
+
+  // Lab B
+  function renderLabB() {
+    const rPct = +document.getElementById('lb-r').value;
+    const cPct = +document.getElementById('lb-c').value;
+    document.getElementById('lb-r-v').textContent = rPct.toFixed(2) + '%';
+    document.getElementById('lb-c-v').textContent = cPct.toFixed(2) + '%';
+    const p3 = bondPV(1000, cPct/100, 3, rPct/100);
+    const p30 = bondPV(1000, cPct/100, 30, rPct/100);
+    document.getElementById('lb-p3').textContent = '$' + p3.toFixed(2);
+    document.getElementById('lb-p30').textContent = '$' + p30.toFixed(2);
+
+    const svg = document.getElementById('svgB');
+    const g = grid(svg, 680, 380, 0, 14, 0, 1600, 2, 400, '市場利率 r (%)', '債券價格 ($)', v => v + '%', v => '$' + v);
+    svg.appendChild(el('line', { x1: g.p.l, y1: g.my(1000), x2: 660, y2: g.my(1000), stroke: '#64748B', 'stroke-dasharray': '5,4' }));
+    let d3 = '', d30 = '';
+    for (let x = 0.1; x <= 14; x += 0.2) {
+      d3 += (x === 0.1 ? 'M' : 'L') + g.mx(x).toFixed(1) + ',' + g.my(Math.min(1600, bondPV(1000, cPct/100, 3, x/100))).toFixed(1) + ' ';
+      d30 += (x === 0.1 ? 'M' : 'L') + g.mx(x).toFixed(1) + ',' + g.my(Math.min(1600, bondPV(1000, cPct/100, 30, x/100))).toFixed(1) + ' ';
+    }
+    svg.appendChild(el('path', { d: d3, fill: 'none', stroke: '#0284C7', 'stroke-width': 3 }));
+    svg.appendChild(el('path', { d: d30, fill: 'none', stroke: '#E11D48', 'stroke-width': 3 }));
+    svg.appendChild(el('circle', { cx: g.mx(rPct), cy: g.my(Math.min(1600, p3)), r: 6.5, fill: '#0284C7', stroke: '#fff', 'stroke-width': 2 }));
+    svg.appendChild(el('circle', { cx: g.mx(rPct), cy: g.my(Math.min(1600, p30)), r: 6.5, fill: '#E11D48', stroke: '#fff', 'stroke-width': 2 }));
+  }
+  ['lb-r', 'lb-c'].forEach(id => document.getElementById(id).addEventListener('input', renderLabB));
+
+  // Lab C
+  function renderLabC() {
+    const rPct = +document.getElementById('lc-r').value;
+    const tRem = +document.getElementById('lc-t').value;
+    const cp = +document.getElementById('lc-cp').value;
+    const cd = +document.getElementById('lc-cd').value;
+    document.getElementById('lc-r-v').textContent = rPct.toFixed(2) + '%';
+    document.getElementById('lc-t-v').textContent = tRem.toFixed(1) + ' 年';
+    document.getElementById('lc-cp-v').textContent = cp.toFixed(1) + '%';
+    document.getElementById('lc-cd-v').textContent = cd.toFixed(1) + '%';
+
+    const pp = bondPV(1000, cp/100, tRem, rPct/100);
+    const pd = bondPV(1000, cd/100, tRem, rPct/100);
+    document.getElementById('lc-pp').textContent = '$' + pp.toFixed(2);
+    document.getElementById('lc-pd').textContent = '$' + pd.toFixed(2);
+
+    const svg = document.getElementById('svgC');
+    const g = grid(svg, 680, 380, 0, 30, 300, 1800, 5, 300, '剩餘到期年限（左 30 年 → 右 0 年到期）', '債券價格 ($)', v => (30 - v) + '年', v => '$' + v);
+    const mxRem = rem => g.p.l + (30 - rem) / 30 * (680 - g.p.l - g.p.r);
+    svg.appendChild(el('line', { x1: g.p.l, y1: g.my(1000), x2: 660, y2: g.my(1000), stroke: '#64748B', 'stroke-dasharray': '5,4' }));
+    let dp = '', dd = '';
+    for (let rem = 30; rem >= 0; rem -= 0.5) {
+      dp += (rem === 30 ? 'M' : 'L') + mxRem(rem).toFixed(1) + ',' + g.my(Math.max(300, Math.min(1800, bondPV(1000, cp/100, rem, rPct/100)))).toFixed(1) + ' ';
+      dd += (rem === 30 ? 'M' : 'L') + mxRem(rem).toFixed(1) + ',' + g.my(Math.max(300, Math.min(1800, bondPV(1000, cd/100, rem, rPct/100)))).toFixed(1) + ' ';
+    }
+    svg.appendChild(el('path', { d: dp, fill: 'none', stroke: '#16A34A', 'stroke-width': 3 }));
+    svg.appendChild(el('path', { d: dd, fill: 'none', stroke: '#E11D48', 'stroke-width': 3 }));
+    svg.appendChild(el('circle', { cx: mxRem(tRem), cy: g.my(Math.max(300, Math.min(1800, pp))), r: 6.5, fill: '#16A34A', stroke: '#fff', 'stroke-width': 2 }));
+    svg.appendChild(el('circle', { cx: mxRem(tRem), cy: g.my(Math.max(300, Math.min(1800, pd))), r: 6.5, fill: '#E11D48', stroke: '#fff', 'stroke-width': 2 }));
+  }
+  ['lc-r', 'lc-t', 'lc-cp', 'lc-cd'].forEach(id => document.getElementById(id).addEventListener('input', renderLabC));
+
+  // Lab D
+  const ycData = {
+    normal: { pts: [[1,0.5],[2,0.9],[5,1.65],[10,2.25],[20,2.75],[30,3.0]], color: '#0284C7' },
+    flat: { pts: [[1,3.2],[2,3.25],[5,3.2],[10,3.22],[20,3.18],[30,3.2]], color: '#D97706' },
+    inverted: { pts: [[1,5.1],[2,4.8],[5,4.25],[10,3.9],[20,4.05],[30,4.0]], color: '#E11D48' }
+  };
+  function setYC(key, btn) {
+    if (btn) {
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    const sc = ycData[key];
+    const svg = document.getElementById('svgD');
+    const g = grid(svg, 680, 300, 0, 30, 0, 6, 5, 1, '到期期限 (年)', '殖利率 (%)', v => v + '年', v => v + '%');
+    let d = '';
+    sc.pts.forEach((p, i) => d += (i === 0 ? 'M' : 'L') + g.mx(p[0]).toFixed(1) + ',' + g.my(p[1]).toFixed(1) + ' ');
+    svg.appendChild(el('path', { d, fill: 'none', stroke: sc.color, 'stroke-width': 3.5 }));
+    sc.pts.forEach(p => {
+      svg.appendChild(el('circle', { cx: g.mx(p[0]), cy: g.my(p[1]), r: 5, fill: sc.color, stroke: '#fff', 'stroke-width': 2 }));
+      svg.appendChild(el('text', { x: g.mx(p[0]), y: g.my(p[1]) - 10, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#0B192C' }, p[1].toFixed(2) + '%'));
+    });
+  }
+  function renderFisher() {
+    const R = +document.getElementById('ld-R').value;
+    const i = +document.getElementById('ld-i').value;
+    const real = ((1 + R/100) / (1 + i/100) - 1) * 100;
+    document.getElementById('ld-R-v').textContent = R.toFixed(1) + '%';
+    document.getElementById('ld-i-v').textContent = i.toFixed(1) + '%';
+    document.getElementById('ld-real').textContent = real.toFixed(2) + '%';
+    document.getElementById('ld-app').textContent = (R - i).toFixed(2) + '%';
+  }
+  ['ld-R', 'ld-i'].forEach(id => document.getElementById(id).addEventListener('input', renderFisher));
+
+  window.onload = function () {
+    renderLabA();
+    renderLabB();
+    renderLabC();
+    setYC('normal');
+    renderFisher();
+  };
+</script>
+</body>
+</html>
