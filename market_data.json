@@ -1,119 +1,119 @@
 {
-  "count": 2363,
+  "count": 2367,
   "quotes": {
     "00400A": {
       "market": "TWSE",
       "code": "00400A",
       "name": "主動國泰動能高息",
-      "price": 10.01
+      "price": 10.31
     },
     "00401A": {
       "market": "TWSE",
       "code": "00401A",
       "name": "主動摩根台灣鑫收",
-      "price": 10.64
+      "price": 10.85
     },
     "00402A": {
       "market": "TWSE",
       "code": "00402A",
       "name": "主動安聯美國科技",
-      "price": 8.88
+      "price": 8.99
     },
     "00403A": {
       "market": "TWSE",
       "code": "00403A",
       "name": "主動統一升級50",
-      "price": 7.11
+      "price": 7.36
     },
     "00404A": {
       "market": "TWSE",
       "code": "00404A",
       "name": "主動聯博動能50",
-      "price": 7.21
+      "price": 7.34
     },
     "00405A": {
       "market": "TWSE",
       "code": "00405A",
       "name": "主動富邦台灣龍耀",
-      "price": 5.79
+      "price": 5.95
     },
     "00406A": {
       "market": "TWSE",
       "code": "00406A",
       "name": "主動中信台灣收益",
-      "price": 5.86
+      "price": 6.02
     },
     "00407A": {
       "market": "TWSE",
       "code": "00407A",
       "name": "主動凱基台灣",
-      "price": 6.41
+      "price": 6.62
     },
     "00408A": {
       "market": "TWSE",
       "code": "00408A",
       "name": "主動第一金優股息",
-      "price": 6.7
+      "price": 6.82
     },
     "00409A": {
       "market": "TWSE",
       "code": "00409A",
       "name": "主動復華全球50",
-      "price": 7.12
+      "price": 7.29
     },
     "00410A": {
       "market": "TWSE",
       "code": "00410A",
       "name": "主動永豐科技趨勢",
-      "price": 8.99
+      "price": 9.2
     },
     "00412A": {
       "market": "TWSE",
       "code": "00412A",
       "name": "主動安聯亞半導體",
-      "price": 6.62
+      "price": 6.77
     },
     "00413A": {
       "market": "TWSE",
       "code": "00413A",
       "name": "主動玉山關鍵科技",
-      "price": 8.1
+      "price": 8.35
     },
     "00415A": {
       "market": "TWSE",
       "code": "00415A",
       "name": "主動群益核心50",
-      "price": 6.16
+      "price": 6.29
     },
     "00416A": {
       "market": "TWSE",
       "code": "00416A",
       "name": "主動台新臺灣中小",
-      "price": 6.91
+      "price": 7.09
     },
     "00418A": {
       "market": "TWSE",
       "code": "00418A",
       "name": "主動復華台灣新星",
-      "price": 7.17
+      "price": 7.45
     },
     "00419A": {
       "market": "TWSE",
       "code": "00419A",
       "name": "主動施羅德AI台股",
-      "price": 8.9
+      "price": 9.14
     },
     "00420A": {
       "market": "TWSE",
       "code": "00420A",
       "name": "主動野村亞洲科技",
-      "price": 9.37
+      "price": 9.58
     },
     "00421A": {
       "market": "TWSE",
       "code": "00421A",
       "name": "主動摩根日本鑫收",
-      "price": 9.93
+      "price": 9.97
     },
     "00422A": {
       "market": "TWSE",
@@ -125,133 +125,133 @@
       "market": "TWSE",
       "code": "00423A",
       "name": "主動聯博全球高息",
-      "price": 10.0
+      "price": 10.08
     },
     "00425A": {
       "market": "TWSE",
       "code": "00425A",
       "name": "主動聯博未來龍頭",
-      "price": 10.34
+      "price": 10.49
     },
     "0050": {
       "market": "TWSE",
       "code": "0050",
       "name": "元大台灣50",
-      "price": 87.05
+      "price": 89.25
     },
     "0051": {
       "market": "TWSE",
       "code": "0051",
       "name": "元大中型100",
-      "price": 113.15
+      "price": 113.65
     },
     "0052": {
       "market": "TWSE",
       "code": "0052",
       "name": "富邦科技",
-      "price": 50.9
+      "price": 52.2
     },
     "0053": {
       "market": "TWSE",
       "code": "0053",
       "name": "元大科技市值",
-      "price": 23.81
+      "price": 24.42
     },
     "0055": {
       "market": "TWSE",
       "code": "0055",
       "name": "元大MSCI金融",
-      "price": 37.63
+      "price": 37.96
     },
     "0056": {
       "market": "TWSE",
       "code": "0056",
       "name": "元大高股息",
-      "price": 44.32
+      "price": 44.76
     },
     "0057": {
       "market": "TWSE",
       "code": "0057",
       "name": "富邦摩台",
-      "price": 260.1
+      "price": 266.0
     },
     "0061": {
       "market": "TWSE",
       "code": "0061",
       "name": "元大寶滬深",
-      "price": 21.83
+      "price": 21.82
     },
     "006203": {
       "market": "TWSE",
       "code": "006203",
       "name": "元大MSCI台灣",
-      "price": 159.1
+      "price": 161.3
     },
     "006204": {
       "market": "TWSE",
       "code": "006204",
       "name": "永豐臺灣加權",
-      "price": 189.4
+      "price": 191.05
     },
     "006205": {
       "market": "TWSE",
       "code": "006205",
       "name": "富邦上証",
-      "price": 38.76
+      "price": 38.7
     },
     "006206": {
       "market": "TWSE",
       "code": "006206",
       "name": "元大上證50",
-      "price": 37.31
+      "price": 37.2
     },
     "006207": {
       "market": "TWSE",
       "code": "006207",
       "name": "復華滬深",
-      "price": 29.01
+      "price": 28.88
     },
     "006208": {
       "market": "TWSE",
       "code": "006208",
       "name": "富邦台50",
-      "price": 196.15
+      "price": 200.95
     },
     "00631L": {
       "market": "TWSE",
       "code": "00631L",
       "name": "元大台灣50正2",
-      "price": 22.3
+      "price": 23.46
     },
     "00632R": {
       "market": "TWSE",
       "code": "00632R",
       "name": "元大台灣50反1",
-      "price": 11.7
+      "price": 11.39
     },
     "00633L": {
       "market": "TWSE",
       "code": "00633L",
       "name": "富邦上証正2",
-      "price": 38.82
+      "price": 38.42
     },
     "00634R": {
       "market": "TWSE",
       "code": "00634R",
       "name": "富邦上証反1",
-      "price": 3.45
+      "price": 3.47
     },
     "00635U": {
       "market": "TWSE",
       "code": "00635U",
       "name": "期元大S&P黃金",
-      "price": 36.64
+      "price": 37.25
     },
     "00636": {
       "market": "TWSE",
       "code": "00636",
       "name": "國泰中國A50",
-      "price": 24.93
+      "price": 24.85
     },
     "00636K": {
       "market": "TWSE",
@@ -263,91 +263,91 @@
       "market": "TWSE",
       "code": "00637L",
       "name": "元大滬深300正2",
-      "price": 16.22
+      "price": 16.03
     },
     "00638R": {
       "market": "TWSE",
       "code": "00638R",
       "name": "元大滬深300反1",
-      "price": 7.5
+      "price": 7.56
     },
     "00639": {
       "market": "TWSE",
       "code": "00639",
       "name": "富邦深100",
-      "price": 12.6
+      "price": 12.58
     },
     "00640L": {
       "market": "TWSE",
       "code": "00640L",
       "name": "富邦日本正2",
-      "price": 96.5
+      "price": 97.55
     },
     "00641R": {
       "market": "TWSE",
       "code": "00641R",
       "name": "富邦日本反1",
-      "price": 3.82
+      "price": 3.78
     },
     "00642U": {
       "market": "TWSE",
       "code": "00642U",
       "name": "期元大S&P石油",
-      "price": 30.27
+      "price": 29.2
     },
     "00643": {
       "market": "TWSE",
       "code": "00643",
       "name": "群益深証中小",
-      "price": 14.88
+      "price": 14.87
     },
     "00645": {
       "market": "TWSE",
       "code": "00645",
       "name": "富邦日本",
-      "price": 55.5
+      "price": 55.7
     },
     "00646": {
       "market": "TWSE",
       "code": "00646",
       "name": "元大S&P500",
-      "price": 76.25
+      "price": 77.1
     },
     "00647L": {
       "market": "TWSE",
       "code": "00647L",
       "name": "元大S&P500正2",
-      "price": 126.0
+      "price": 128.85
     },
     "00648R": {
       "market": "TWSE",
       "code": "00648R",
       "name": "元大S&P500反1",
-      "price": 4.14
+      "price": 4.09
     },
     "00650L": {
       "market": "TWSE",
       "code": "00650L",
       "name": "復華香港正2",
-      "price": 13.85
+      "price": 13.9
     },
     "00651R": {
       "market": "TWSE",
       "code": "00651R",
       "name": "復華香港反1",
-      "price": 5.72
+      "price": 5.71
     },
     "00652": {
       "market": "TWSE",
       "code": "00652",
       "name": "富邦印度",
-      "price": 36.92
+      "price": 36.81
     },
     "00653L": {
       "market": "TWSE",
       "code": "00653L",
       "name": "富邦印度正2",
-      "price": 50.25
+      "price": 50.1
     },
     "00654R": {
       "market": "TWSE",
@@ -359,247 +359,223 @@
       "market": "TWSE",
       "code": "00655L",
       "name": "國泰中國A50正2",
-      "price": 26.92
+      "price": 26.58
     },
     "00656R": {
       "market": "TWSE",
       "code": "00656R",
       "name": "國泰中國A50反1",
-      "price": 6.61
+      "price": 6.66
     },
     "00657": {
       "market": "TWSE",
       "code": "00657",
       "name": "國泰日經225",
-      "price": 71.75
+      "price": 71.95
     },
     "00657K": {
       "market": "TWSE",
       "code": "00657K",
       "name": "國泰日經225+U",
-      "price": 21.65
+      "price": 21.74
     },
     "00660": {
       "market": "TWSE",
       "code": "00660",
       "name": "元大歐洲50",
-      "price": 45.39
+      "price": 45.84
     },
     "00661": {
       "market": "TWSE",
       "code": "00661",
       "name": "元大日經225",
-      "price": 78.4
+      "price": 78.65
     },
     "00662": {
       "market": "TWSE",
       "code": "00662",
       "name": "富邦NASDAQ",
-      "price": 23.29
+      "price": 23.68
     },
     "00663L": {
       "market": "TWSE",
       "code": "00663L",
       "name": "國泰臺灣加權正2",
-      "price": 62.25
+      "price": 65.3
     },
     "00664R": {
       "market": "TWSE",
       "code": "00664R",
       "name": "國泰臺灣加權反1",
-      "price": 1.88
+      "price": 1.83
     },
     "00665L": {
       "market": "TWSE",
       "code": "00665L",
       "name": "富邦恒生國企正2",
-      "price": 7.98
-    },
-    "00666R": {
-      "market": "TWSE",
-      "code": "00666R",
-      "name": "富邦恒生國企反1",
-      "price": 9.82
+      "price": 8.01
     },
     "00668": {
       "market": "TWSE",
       "code": "00668",
       "name": "國泰美國道瓊",
-      "price": 60.25
+      "price": 60.75
     },
     "00668K": {
       "market": "TWSE",
       "code": "00668K",
       "name": "國泰美國道瓊+U",
-      "price": 18.21
+      "price": 18.32
     },
     "00669R": {
       "market": "TWSE",
       "code": "00669R",
       "name": "國泰美國道瓊反1",
-      "price": 5.66
+      "price": 5.59
     },
     "00670L": {
       "market": "TWSE",
       "code": "00670L",
       "name": "富邦NASDAQ正2",
-      "price": 163.6
+      "price": 169.9
     },
     "00671R": {
       "market": "TWSE",
       "code": "00671R",
       "name": "富邦NASDAQ反1",
-      "price": 2.58
+      "price": 2.54
     },
     "00673R": {
       "market": "TWSE",
       "code": "00673R",
       "name": "期元大S&P原油反1",
-      "price": 10.99
+      "price": 11.35
     },
     "00674R": {
       "market": "TWSE",
       "code": "00674R",
       "name": "期元大S&P黃金反1",
-      "price": 34.15
+      "price": 33.55
     },
     "00675L": {
       "market": "TWSE",
       "code": "00675L",
       "name": "富邦臺灣加權正2",
-      "price": 186.95
+      "price": 196.0
     },
     "00676R": {
       "market": "TWSE",
       "code": "00676R",
       "name": "富邦臺灣加權反1",
-      "price": 6.41
+      "price": 6.29
     },
     "00678": {
       "market": "TWSE",
       "code": "00678",
       "name": "群益那斯達克生技",
-      "price": 47.66
+      "price": 47.75
     },
     "00680L": {
       "market": "TWSE",
       "code": "00680L",
       "name": "元大美債20正2",
-      "price": 6.15
+      "price": 6.18
     },
     "00681R": {
       "market": "TWSE",
       "code": "00681R",
       "name": "元大美債20反1",
-      "price": 22.47
-    },
-    "00682U": {
-      "market": "TWSE",
-      "code": "00682U",
-      "name": "期元大美元指數",
-      "price": 21.99
-    },
-    "00683L": {
-      "market": "TWSE",
-      "code": "00683L",
-      "name": "期元大美元指正2",
-      "price": 24.69
+      "price": 22.4
     },
     "00684R": {
       "market": "TWSE",
       "code": "00684R",
       "name": "期元大美元指反1",
-      "price": 14.17
+      "price": 14.15
     },
     "00685L": {
       "market": "TWSE",
       "code": "00685L",
       "name": "群益臺灣加權正2",
-      "price": 7.19
+      "price": 7.53
     },
     "00686R": {
       "market": "TWSE",
       "code": "00686R",
       "name": "群益臺灣加權反1",
-      "price": 1.17
+      "price": 1.14
     },
     "00688L": {
       "market": "TWSE",
       "code": "00688L",
       "name": "國泰20年美債正2",
-      "price": 6.14
+      "price": 6.16
     },
     "00689R": {
       "market": "TWSE",
       "code": "00689R",
       "name": "國泰20年美債反1",
-      "price": 23.62
+      "price": 23.59
     },
     "00690": {
       "market": "TWSE",
       "code": "00690",
       "name": "兆豐藍籌30",
-      "price": 58.25
+      "price": 59.7
     },
     "00692": {
       "market": "TWSE",
       "code": "00692",
       "name": "富邦公司治理",
-      "price": 74.15
+      "price": 75.8
     },
     "00693U": {
       "market": "TWSE",
       "code": "00693U",
       "name": "期街口S&P黃豆",
-      "price": 23.07
+      "price": 23.4
     },
     "00700": {
       "market": "TWSE",
       "code": "00700",
       "name": "富邦恒生國企",
-      "price": 16.73
+      "price": 16.79
     },
     "00701": {
       "market": "TWSE",
       "code": "00701",
       "name": "國泰股利精選30",
-      "price": 37.22
+      "price": 37.29
     },
     "00702": {
       "market": "TWSE",
       "code": "00702",
       "name": "國泰標普低波高息",
-      "price": 24.95
+      "price": 25.19
     },
     "00703": {
       "market": "TWSE",
       "code": "00703",
       "name": "台新MSCI中國",
-      "price": 17.96
+      "price": 18.01
     },
     "00706L": {
       "market": "TWSE",
       "code": "00706L",
       "name": "期元大S&P日圓正2",
-      "price": 18.08
-    },
-    "00707R": {
-      "market": "TWSE",
-      "code": "00707R",
-      "name": "期元大S&P日圓反1",
-      "price": 33.11
+      "price": 18.06
     },
     "00708L": {
       "market": "TWSE",
       "code": "00708L",
       "name": "期元大S&P黃金正2",
-      "price": 51.6
+      "price": 53.45
     },
     "00709": {
       "market": "TWSE",
       "code": "00709",
       "name": "富邦歐洲",
-      "price": 39.65
+      "price": 39.9
     },
     "00710B": {
       "market": "TWSE",
@@ -611,7 +587,7 @@
       "market": "TWSE",
       "code": "00711B",
       "name": "復華彭博新興債",
-      "price": 15.17
+      "price": 15.21
     },
     "00712": {
       "market": "TWSE",
@@ -623,163 +599,163 @@
       "market": "TWSE",
       "code": "00713",
       "name": "元大台灣高息低波",
-      "price": 57.5
+      "price": 57.8
     },
     "00714": {
       "market": "TWSE",
       "code": "00714",
       "name": "群益道瓊美國地產",
-      "price": 22.67
+      "price": 22.92
     },
     "00715L": {
       "market": "TWSE",
       "code": "00715L",
       "name": "期街口布蘭特正2",
-      "price": 63.5
+      "price": 59.55
     },
     "00717": {
       "market": "TWSE",
       "code": "00717",
       "name": "富邦美國特別股",
-      "price": 13.77
+      "price": 13.81
     },
     "00728": {
       "market": "TWSE",
       "code": "00728",
       "name": "第一金工業30",
-      "price": 47.7
+      "price": 48.65
     },
     "00730": {
       "market": "TWSE",
       "code": "00730",
       "name": "富邦臺灣優質高息",
-      "price": 26.5
+      "price": 26.4
     },
     "00731": {
       "market": "TWSE",
       "code": "00731",
       "name": "復華富時高息低波",
-      "price": 83.45
+      "price": 84.0
     },
     "00733": {
       "market": "TWSE",
       "code": "00733",
       "name": "富邦臺灣中小",
-      "price": 49.46
+      "price": 50.6
     },
     "00735": {
       "market": "TWSE",
       "code": "00735",
       "name": "國泰臺韓科技",
-      "price": 78.9
+      "price": 80.7
     },
     "00736": {
       "market": "TWSE",
       "code": "00736",
       "name": "國泰新興市場",
-      "price": 29.08
+      "price": 29.07
     },
     "00737": {
       "market": "TWSE",
       "code": "00737",
       "name": "國泰AI機器人",
-      "price": 38.6
+      "price": 39.11
     },
     "00738U": {
       "market": "TWSE",
       "code": "00738U",
       "name": "期元大道瓊白銀",
-      "price": 32.12
+      "price": 33.3
     },
     "00739": {
       "market": "TWSE",
       "code": "00739",
       "name": "元大MSCI A股",
-      "price": 24.49
+      "price": 24.5
     },
     "00752": {
       "market": "TWSE",
       "code": "00752",
       "name": "中信中國50",
-      "price": 21.16
+      "price": 21.23
     },
     "00753L": {
       "market": "TWSE",
       "code": "00753L",
       "name": "中信中國50正2",
-      "price": 7.21
+      "price": 7.19
     },
     "00757": {
       "market": "TWSE",
       "code": "00757",
       "name": "統一FANG+",
-      "price": 136.7
+      "price": 138.85
     },
     "00762": {
       "market": "TWSE",
       "code": "00762",
       "name": "元大全球AI",
-      "price": 97.6
+      "price": 99.2
     },
     "00763U": {
       "market": "TWSE",
       "code": "00763U",
       "name": "期街口道瓊銅",
-      "price": 28.08
+      "price": 28.53
     },
     "00770": {
       "market": "TWSE",
       "code": "00770",
       "name": "國泰北美科技",
-      "price": 58.9
+      "price": 59.85
     },
     "00771": {
       "market": "TWSE",
       "code": "00771",
       "name": "元大US高息特別股",
-      "price": 14.45
+      "price": 14.46
     },
     "00775B": {
       "market": "TWSE",
       "code": "00775B",
       "name": "台新投等債15+",
-      "price": 31.35
+      "price": 31.36
     },
     "00783": {
       "market": "TWSE",
       "code": "00783",
       "name": "富邦中証500",
-      "price": 24.22
+      "price": 24.15
     },
     "00830": {
       "market": "TWSE",
       "code": "00830",
       "name": "國泰費城半導體",
-      "price": 69.75
+      "price": 71.75
     },
     "00850": {
       "market": "TWSE",
       "code": "00850",
       "name": "元大臺灣ESG永續",
-      "price": 72.4
+      "price": 73.65
     },
     "00851": {
       "market": "TWSE",
       "code": "00851",
       "name": "台新全球AI",
-      "price": 63.75
+      "price": 64.85
     },
     "00852L": {
       "market": "TWSE",
       "code": "00852L",
       "name": "國泰美國道瓊正2",
-      "price": 30.63
+      "price": 31.18
     },
     "00861": {
       "market": "TWSE",
       "code": "00861",
       "name": "元大全球未來通訊",
-      "price": 75.6
+      "price": 76.95
     },
     "00865B": {
       "market": "TWSE",
@@ -791,25 +767,25 @@
       "market": "TWSE",
       "code": "00875",
       "name": "國泰網路資安",
-      "price": 74.9
+      "price": 75.7
     },
     "00876": {
       "market": "TWSE",
       "code": "00876",
       "name": "元大全球5G",
-      "price": 69.85
+      "price": 71.0
     },
     "00878": {
       "market": "TWSE",
       "code": "00878",
       "name": "國泰永續高股息",
-      "price": 27.45
+      "price": 27.71
     },
     "00881": {
       "market": "TWSE",
       "code": "00881",
       "name": "國泰台灣科技龍頭",
-      "price": 36.29
+      "price": 37.19
     },
     "00882": {
       "market": "TWSE",
@@ -821,283 +797,283 @@
       "market": "TWSE",
       "code": "00885",
       "name": "富邦越南",
-      "price": 16.57
+      "price": 16.44
     },
     "00891": {
       "market": "TWSE",
       "code": "00891",
       "name": "中信關鍵半導體",
-      "price": 26.47
+      "price": 26.95
     },
     "00892": {
       "market": "TWSE",
       "code": "00892",
       "name": "富邦台灣半導體",
-      "price": 27.9
+      "price": 28.02
     },
     "00893": {
       "market": "TWSE",
       "code": "00893",
       "name": "國泰智能電動車",
-      "price": 38.63
+      "price": 39.42
     },
     "00894": {
       "market": "TWSE",
       "code": "00894",
       "name": "中信小資高價30",
-      "price": 33.2
+      "price": 34.03
     },
     "00895": {
       "market": "TWSE",
       "code": "00895",
       "name": "富邦未來車",
-      "price": 42.96
+      "price": 43.93
     },
     "00896": {
       "market": "TWSE",
       "code": "00896",
       "name": "中信綠能及電動車",
-      "price": 21.05
+      "price": 21.31
     },
     "00897": {
       "market": "TWSE",
       "code": "00897",
       "name": "富邦基因免疫生技",
-      "price": 13.52
+      "price": 13.57
     },
     "00898": {
       "market": "TWSE",
       "code": "00898",
       "name": "國泰基因免疫革命",
-      "price": 10.78
+      "price": 10.84
     },
     "00899": {
       "market": "TWSE",
       "code": "00899",
       "name": "FT潔淨能源",
-      "price": 21.23
+      "price": 21.46
     },
     "00900": {
       "market": "TWSE",
       "code": "00900",
       "name": "富邦特選高股息30",
-      "price": 16.44
+      "price": 16.67
     },
     "00901": {
       "market": "TWSE",
       "code": "00901",
       "name": "永豐智能車供應鏈",
-      "price": 27.57
+      "price": 28.25
     },
     "00902": {
       "market": "TWSE",
       "code": "00902",
       "name": "中信電池及儲能",
-      "price": 10.57
+      "price": 10.59
     },
     "00903": {
       "market": "TWSE",
       "code": "00903",
       "name": "富邦元宇宙",
-      "price": 17.87
+      "price": 18.01
     },
     "00904": {
       "market": "TWSE",
       "code": "00904",
       "name": "台新臺灣半導體30",
-      "price": 30.55
+      "price": 30.75
     },
     "00905": {
       "market": "TWSE",
       "code": "00905",
       "name": "FT臺灣Smart",
-      "price": 20.05
+      "price": 20.4
     },
     "00907": {
       "market": "TWSE",
       "code": "00907",
       "name": "永豐優息存股",
-      "price": 15.78
+      "price": 15.87
     },
     "00908": {
       "market": "TWSE",
       "code": "00908",
       "name": "富邦入息REITs+",
-      "price": 15.08
+      "price": 15.21
     },
     "00909": {
       "market": "TWSE",
       "code": "00909",
       "name": "國泰數位支付服務",
-      "price": 28.72
+      "price": 29.37
     },
     "00910": {
       "market": "TWSE",
       "code": "00910",
       "name": "第一金太空衛星",
-      "price": 51.35
+      "price": 51.5
     },
     "00911": {
       "market": "TWSE",
       "code": "00911",
       "name": "兆豐洲際半導體",
-      "price": 43.39
+      "price": 44.6
     },
     "00912": {
       "market": "TWSE",
       "code": "00912",
       "name": "中信臺灣智慧50",
-      "price": 25.23
+      "price": 25.72
     },
     "00913": {
       "market": "TWSE",
       "code": "00913",
       "name": "兆豐台灣晶圓製造",
-      "price": 35.16
+      "price": 35.7
     },
     "00915": {
       "market": "TWSE",
       "code": "00915",
       "name": "凱基優選高股息30",
-      "price": 27.66
+      "price": 27.9
     },
     "00916": {
       "market": "TWSE",
       "code": "00916",
       "name": "國泰全球品牌50",
-      "price": 27.9
+      "price": 28.02
     },
     "00917": {
       "market": "TWSE",
       "code": "00917",
       "name": "中信特選金融",
-      "price": 22.7
+      "price": 22.88
     },
     "00918": {
       "market": "TWSE",
       "code": "00918",
       "name": "大華優利高填息30",
-      "price": 27.43
+      "price": 27.71
     },
     "00919": {
       "market": "TWSE",
       "code": "00919",
       "name": "群益台灣精選高息",
-      "price": 25.87
+      "price": 26.16
     },
     "00920": {
       "market": "TWSE",
       "code": "00920",
       "name": "富邦ESG綠色電力",
-      "price": 21.55
+      "price": 22.01
     },
     "00921": {
       "market": "TWSE",
       "code": "00921",
       "name": "兆豐龍頭等權重",
-      "price": 19.61
+      "price": 19.8
     },
     "00922": {
       "market": "TWSE",
       "code": "00922",
       "name": "國泰台灣領袖50",
-      "price": 31.63
+      "price": 32.26
     },
     "00923": {
       "market": "TWSE",
       "code": "00923",
       "name": "群益台ESG低碳50",
-      "price": 31.3
+      "price": 31.99
     },
     "00924": {
       "market": "TWSE",
       "code": "00924",
       "name": "復華S&P500成長",
-      "price": 31.49
+      "price": 31.94
     },
     "00926": {
       "market": "TWSE",
       "code": "00926",
       "name": "凱基全球菁英55",
-      "price": 24.92
+      "price": 25.25
     },
     "00927": {
       "market": "TWSE",
       "code": "00927",
       "name": "群益半導體收益",
-      "price": 28.29
+      "price": 28.5
     },
     "00929": {
       "market": "TWSE",
       "code": "00929",
       "name": "復華台灣科技優息",
-      "price": 22.89
+      "price": 23.08
     },
     "00930": {
       "market": "TWSE",
       "code": "00930",
       "name": "永豐ESG低碳高息",
-      "price": 21.18
+      "price": 21.39
     },
     "00932": {
       "market": "TWSE",
       "code": "00932",
       "name": "兆豐永續高息等權",
-      "price": 15.35
+      "price": 15.46
     },
     "00934": {
       "market": "TWSE",
       "code": "00934",
       "name": "中信成長高股息",
-      "price": 25.89
+      "price": 26.08
     },
     "00935": {
       "market": "TWSE",
       "code": "00935",
       "name": "野村臺灣新科技50",
-      "price": 42.11
+      "price": 43.11
     },
     "00936": {
       "market": "TWSE",
       "code": "00936",
       "name": "台新永續高息中小",
-      "price": 18.96
+      "price": 19.22
     },
     "00938": {
       "market": "TWSE",
       "code": "00938",
       "name": "凱基優選30",
-      "price": 22.71
+      "price": 23.02
     },
     "00939": {
       "market": "TWSE",
       "code": "00939",
       "name": "統一台灣高息動能",
-      "price": 20.27
+      "price": 20.44
     },
     "00940": {
       "market": "TWSE",
       "code": "00940",
       "name": "元大台灣價值高息",
-      "price": 11.3
+      "price": 11.4
     },
     "00941": {
       "market": "TWSE",
       "code": "00941",
       "name": "中信上游半導體",
-      "price": 21.6
+      "price": 21.77
     },
     "00943": {
       "market": "TWSE",
       "code": "00943",
       "name": "兆豐電子高息等權",
-      "price": 18.9
+      "price": 19.07
     },
     "00944": {
       "market": "TWSE",
       "code": "00944",
       "name": "野村趨勢動能高息",
-      "price": 18.23
+      "price": 18.35
     },
     "00945B": {
       "market": "TWSE",
@@ -1109,13 +1085,13 @@
       "market": "TWSE",
       "code": "00946",
       "name": "群益科技高息成長",
-      "price": 13.25
+      "price": 13.38
     },
     "00947": {
       "market": "TWSE",
       "code": "00947",
       "name": "台新臺灣IC設計",
-      "price": 27.13
+      "price": 27.25
     },
     "00949": {
       "market": "TWSE",
@@ -1127,421 +1103,421 @@
       "market": "TWSE",
       "code": "00951",
       "name": "台新日本半導體",
-      "price": 10.77
+      "price": 10.83
     },
     "00952": {
       "market": "TWSE",
       "code": "00952",
       "name": "凱基台灣AI50",
-      "price": 13.74
+      "price": 13.95
     },
     "00953B": {
       "market": "TWSE",
       "code": "00953B",
       "name": "群益優選非投等債",
-      "price": 9.6
+      "price": 9.63
     },
     "00954": {
       "market": "TWSE",
       "code": "00954",
       "name": "中信日本半導體",
-      "price": 13.58
+      "price": 13.64
     },
     "00956": {
       "market": "TWSE",
       "code": "00956",
       "name": "中信日經高股息",
-      "price": 13.36
+      "price": 13.45
     },
     "00960": {
       "market": "TWSE",
       "code": "00960",
       "name": "野村全球航運龍頭",
-      "price": 22.08
+      "price": 22.29
     },
     "00961": {
       "market": "TWSE",
       "code": "00961",
       "name": "FT臺灣永續高息",
-      "price": 12.12
+      "price": 12.26
     },
     "00962": {
       "market": "TWSE",
       "code": "00962",
       "name": "台新AI優息動能",
-      "price": 12.2
+      "price": 12.33
     },
     "00963": {
       "market": "TWSE",
       "code": "00963",
       "name": "中信全球高股息",
-      "price": 12.07
+      "price": 12.15
     },
     "00964": {
       "market": "TWSE",
       "code": "00964",
       "name": "中信亞太高股息",
-      "price": 13.21
+      "price": 13.29
     },
     "00965": {
       "market": "TWSE",
       "code": "00965",
       "name": "元大航太防衛科技",
-      "price": 24.38
+      "price": 24.63
     },
     "00971": {
       "market": "TWSE",
       "code": "00971",
       "name": "野村美國研發龍頭",
-      "price": 16.22
+      "price": 16.42
     },
     "00972": {
       "market": "TWSE",
       "code": "00972",
       "name": "野村日本動能高息",
-      "price": 22.23
+      "price": 22.25
     },
     "009800": {
       "market": "TWSE",
       "code": "009800",
       "name": "中信NASDAQ",
-      "price": 12.64
+      "price": 12.82
     },
     "009801": {
       "market": "TWSE",
       "code": "009801",
       "name": "中信美國創新科技",
-      "price": 10.69
+      "price": 10.86
     },
     "009802": {
       "market": "TWSE",
       "code": "009802",
       "name": "富邦旗艦50",
-      "price": 15.38
+      "price": 15.77
     },
     "009803": {
       "market": "TWSE",
       "code": "009803",
       "name": "玉山市值動能50",
-      "price": 16.39
+      "price": 16.76
     },
     "009804": {
       "market": "TWSE",
       "code": "009804",
       "name": "聯邦台精彩50",
-      "price": 17.92
+      "price": 18.29
     },
     "009805": {
       "market": "TWSE",
       "code": "009805",
       "name": "台新美國電力基建",
-      "price": 14.18
+      "price": 14.43
     },
     "009808": {
       "market": "TWSE",
       "code": "009808",
       "name": "華南永昌優選50",
-      "price": 24.79
+      "price": 25.31
     },
     "009809": {
       "market": "TWSE",
       "code": "009809",
       "name": "富邦淨零ESG50",
-      "price": 15.01
+      "price": 15.2
     },
     "00980A": {
       "market": "TWSE",
       "code": "00980A",
       "name": "主動野村臺灣優選",
-      "price": 15.78
+      "price": 16.22
     },
     "009810": {
       "market": "TWSE",
       "code": "009810",
       "name": "玉山全球藍籌100",
-      "price": 20.35
+      "price": 20.54
     },
     "009811": {
       "market": "TWSE",
       "code": "009811",
       "name": "統一美國50",
-      "price": 12.88
+      "price": 13.05
     },
     "009812": {
       "market": "TWSE",
       "code": "009812",
       "name": "野村日本東證",
-      "price": 12.59
+      "price": 12.64
     },
     "009813": {
       "market": "TWSE",
       "code": "009813",
       "name": "貝萊德標普卓越50",
-      "price": 10.98
+      "price": 11.11
     },
     "009816": {
       "market": "TWSE",
       "code": "009816",
       "name": "凱基台灣TOP50",
-      "price": 12.75
+      "price": 13.05
     },
     "009817": {
       "market": "TWSE",
       "code": "009817",
       "name": "國泰日本不動產",
-      "price": 8.68
+      "price": 8.74
     },
     "009818": {
       "market": "TWSE",
       "code": "009818",
       "name": "華南永昌NASDAQxT",
-      "price": 18.56
+      "price": 18.85
     },
     "009819": {
       "market": "TWSE",
       "code": "009819",
       "name": "中信數據及電力",
-      "price": 9.57
+      "price": 9.77
     },
     "00981A": {
       "market": "TWSE",
       "code": "00981A",
       "name": "主動統一台股增長",
-      "price": 18.65
+      "price": 19.5
     },
     "00981T": {
       "market": "TWSE",
       "code": "00981T",
       "name": "平衡凱基雙核收息",
-      "price": 10.95
+      "price": 11.03
     },
     "009820": {
       "market": "TWSE",
       "code": "009820",
       "name": "元大納斯達克精選",
-      "price": 9.5
+      "price": 9.66
     },
     "009821": {
       "market": "TWSE",
       "code": "009821",
       "name": "野村稀土關鍵資源",
-      "price": 10.97
+      "price": 11.01
     },
     "009824": {
       "market": "TWSE",
       "code": "009824",
       "name": "群益美國科技巨頭",
-      "price": 9.27
+      "price": 9.46
     },
     "009826": {
       "market": "TWSE",
       "code": "009826",
       "name": "貝萊德世界股票",
-      "price": 9.8
+      "price": 9.89
     },
     "009827": {
       "market": "TWSE",
       "code": "009827",
       "name": "玉山未來全球算力",
-      "price": 9.47
+      "price": 9.68
     },
     "009828": {
       "market": "TWSE",
       "code": "009828",
       "name": "中信台日韓PCB",
-      "price": 5.93
+      "price": 6.05
     },
     "009829": {
       "market": "TWSE",
       "code": "009829",
       "name": "大華韓國KOSPI50",
-      "price": 8.3
+      "price": 8.43
     },
     "00982A": {
       "market": "TWSE",
       "code": "00982A",
       "name": "主動群益台灣強棒",
-      "price": 14.97
+      "price": 15.38
     },
     "00982D": {
       "market": "TWSE",
       "code": "00982D",
       "name": "主動富邦動態入息",
-      "price": 9.55
+      "price": 9.56
     },
     "00982T": {
       "market": "TWSE",
       "code": "00982T",
       "name": "平衡兆豐台美動能",
-      "price": 12.65
+      "price": 12.74
     },
     "009830": {
       "market": "TWSE",
       "code": "009830",
       "name": "中信金屬及礦業",
-      "price": 9.88
+      "price": 10.01
     },
     "009831": {
       "market": "TWSE",
       "code": "009831",
       "name": "FT核心AI電力算力",
-      "price": 8.9
+      "price": 9.04
     },
     "009832": {
       "market": "TWSE",
       "code": "009832",
       "name": "兆豐美國黃金",
-      "price": 9.28
+      "price": 9.52
     },
     "009833": {
       "market": "TWSE",
       "code": "009833",
       "name": "野村韓國科技30",
-      "price": 10.21
+      "price": 10.33
     },
     "009834": {
       "market": "TWSE",
       "code": "009834",
       "name": "貝萊德世界黃金",
-      "price": 14.74
+      "price": 15.15
     },
     "009835": {
       "market": "TWSE",
       "code": "009835",
       "name": "貝萊德世界礦業",
-      "price": 14.9
+      "price": 15.13
     },
     "009836": {
       "market": "TWSE",
       "code": "009836",
       "name": "華南永昌娛樂科技",
-      "price": 9.82
+      "price": 10.0
     },
     "00983A": {
       "market": "TWSE",
       "code": "00983A",
       "name": "主動中信ARK創新",
-      "price": 11.6
+      "price": 11.73
     },
     "00983D": {
       "market": "TWSE",
       "code": "00983D",
       "name": "主動富邦複合收益",
-      "price": 9.84
+      "price": 9.85
     },
     "00984A": {
       "market": "TWSE",
       "code": "00984A",
       "name": "主動安聯台灣高息",
-      "price": 11.39
+      "price": 11.57
     },
     "00984D": {
       "market": "TWSE",
       "code": "00984D",
       "name": "主動聯博全球非投",
-      "price": 9.62
+      "price": 9.64
     },
     "00985A": {
       "market": "TWSE",
       "code": "00985A",
       "name": "主動野村台灣50",
-      "price": 16.0
+      "price": 16.42
     },
     "00985B": {
       "market": "TWSE",
       "code": "00985B",
       "name": "群益ESG投等債0-5",
-      "price": 10.42
+      "price": 10.41
     },
     "00986A": {
       "market": "TWSE",
       "code": "00986A",
       "name": "主動台新龍頭成長",
-      "price": 12.99
+      "price": 13.19
     },
     "00987A": {
       "market": "TWSE",
       "code": "00987A",
       "name": "主動台新優勢成長",
-      "price": 10.23
+      "price": 10.56
     },
     "00988A": {
       "market": "TWSE",
       "code": "00988A",
       "name": "主動統一全球創新",
-      "price": 13.02
+      "price": 13.49
     },
     "00989A": {
       "market": "TWSE",
       "code": "00989A",
       "name": "主動摩根美國科技",
-      "price": 15.9
+      "price": 16.18
     },
     "00990A": {
       "market": "TWSE",
       "code": "00990A",
       "name": "主動元大AI新經濟",
-      "price": 13.24
+      "price": 13.6
     },
     "00991A": {
       "market": "TWSE",
       "code": "00991A",
       "name": "主動復華未來50",
-      "price": 10.37
+      "price": 10.78
     },
     "00991B": {
       "market": "TWSE",
       "code": "00991B",
       "name": "貝萊德A級公司債",
-      "price": 15.08
+      "price": 15.1
     },
     "00992A": {
       "market": "TWSE",
       "code": "00992A",
       "name": "主動群益科技創新",
-      "price": 10.73
+      "price": 11.1
     },
     "00993A": {
       "market": "TWSE",
       "code": "00993A",
       "name": "主動安聯台灣",
-      "price": 8.36
+      "price": 8.62
     },
     "00994A": {
       "market": "TWSE",
       "code": "00994A",
       "name": "主動第一金台股優",
-      "price": 10.6
+      "price": 10.94
     },
     "00995A": {
       "market": "TWSE",
       "code": "00995A",
       "name": "主動中信台灣卓越",
-      "price": 10.86
+      "price": 11.1
     },
     "00996A": {
       "market": "TWSE",
       "code": "00996A",
       "name": "主動兆豐台灣豐收",
-      "price": 8.43
+      "price": 8.65
     },
     "00997A": {
       "market": "TWSE",
       "code": "00997A",
       "name": "主動群益美國增長",
-      "price": 9.26
+      "price": 9.44
     },
     "00999A": {
       "market": "TWSE",
       "code": "00999A",
       "name": "主動野村臺灣高息",
-      "price": 7.71
+      "price": 7.9
     },
-    "01002T": {
+    "01001T": {
       "market": "TWSE",
-      "code": "01002T",
-      "name": "土銀國泰R1",
-      "price": 11.97
+      "code": "01001T",
+      "name": "土銀富邦R1",
+      "price": 10.88
     },
     "01004T": {
       "market": "TWSE",
@@ -1553,55 +1529,61 @@
       "market": "TWSE",
       "code": "01007T",
       "name": "兆豐國泰R2",
-      "price": 10.44
+      "price": 10.49
     },
     "01009T": {
       "market": "TWSE",
       "code": "01009T",
       "name": "王道圓滿R1",
-      "price": 5.23
+      "price": 5.28
     },
-    "01010T": {
+    "020012": {
       "market": "TWSE",
-      "code": "01010T",
-      "name": "京城樂富R1",
-      "price": 10.0
+      "code": "020012",
+      "name": "富邦行動通訊N",
+      "price": 22.35
     },
     "02001L": {
       "market": "TWSE",
       "code": "02001L",
       "name": "富邦蘋果正二N",
-      "price": 63.2
+      "price": 66.95
     },
-    "020031": {
+    "020028": {
       "market": "TWSE",
-      "code": "020031",
-      "name": "統一IC設計臺灣N",
-      "price": 9.49
+      "code": "020028",
+      "name": "元大特選電動車N",
+      "price": 15.3
     },
-    "020032": {
+    "020029": {
       "market": "TWSE",
-      "code": "020032",
-      "name": "元大綠能N",
-      "price": 7.62
+      "code": "020029",
+      "name": "元大ESG高股息N",
+      "price": 16.5
+    },
+    "020030": {
+      "market": "TWSE",
+      "code": "020030",
+      "name": "統一智慧電動車N",
+      "price": 13.62
     },
     "020034": {
       "market": "TWSE",
       "code": "020034",
       "name": "元大IC設計N",
-      "price": 12.3
-    },
-    "020037": {
-      "market": "TWSE",
-      "code": "020037",
-      "name": "元大金融高股息N",
-      "price": 10.4
+      "price": 12.2
     },
     "1101": {
       "market": "TWSE",
       "code": "1101",
       "name": "台泥",
-      "price": 23.45
+      "price": 24.25
+    },
+    "1101B": {
+      "market": "TWSE",
+      "code": "1101B",
+      "name": "台泥乙特",
+      "price": 42.65
     },
     "1102": {
       "market": "TWSE",
@@ -1613,31 +1595,31 @@
       "market": "TWSE",
       "code": "1103",
       "name": "嘉泥",
-      "price": 12.25
+      "price": 12.35
     },
     "1104": {
       "market": "TWSE",
       "code": "1104",
       "name": "環泥",
-      "price": 25.2
+      "price": 25.35
     },
     "1108": {
       "market": "TWSE",
       "code": "1108",
       "name": "幸福",
-      "price": 10.5
+      "price": 10.45
     },
     "1109": {
       "market": "TWSE",
       "code": "1109",
       "name": "信大",
-      "price": 11.4
+      "price": 11.45
     },
     "1110": {
       "market": "TWSE",
       "code": "1110",
       "name": "東泥",
-      "price": 14.6
+      "price": 15.0
     },
     "1201": {
       "market": "TWSE",
@@ -1649,7 +1631,7 @@
       "market": "TWSE",
       "code": "1203",
       "name": "味王",
-      "price": 40.0
+      "price": 39.95
     },
     "1210": {
       "market": "TWSE",
@@ -1661,13 +1643,13 @@
       "market": "TWSE",
       "code": "1213",
       "name": "大飲",
-      "price": 6.88
+      "price": 6.35
     },
     "1215": {
       "market": "TWSE",
       "code": "1215",
       "name": "卜蜂",
-      "price": 107.5
+      "price": 108.0
     },
     "1216": {
       "market": "TWSE",
@@ -1679,91 +1661,91 @@
       "market": "TWSE",
       "code": "1217",
       "name": "愛之味",
-      "price": 9.03
+      "price": 9.02
     },
     "1218": {
       "market": "TWSE",
       "code": "1218",
       "name": "泰山",
-      "price": 11.15
+      "price": 11.2
     },
     "1219": {
       "market": "TWSE",
       "code": "1219",
       "name": "福壽",
-      "price": 11.0
+      "price": 11.05
     },
     "1220": {
       "market": "TWSE",
       "code": "1220",
       "name": "台榮",
-      "price": 8.98
+      "price": 9.07
     },
     "1225": {
       "market": "TWSE",
       "code": "1225",
       "name": "福懋油",
-      "price": 23.3
+      "price": 23.35
     },
     "1227": {
       "market": "TWSE",
       "code": "1227",
       "name": "佳格",
-      "price": 23.05
+      "price": 23.1
     },
     "1229": {
       "market": "TWSE",
       "code": "1229",
       "name": "聯華",
-      "price": 41.95
+      "price": 41.9
     },
     "1231": {
       "market": "TWSE",
       "code": "1231",
       "name": "聯華食",
-      "price": 72.6
+      "price": 72.8
     },
     "1232": {
       "market": "TWSE",
       "code": "1232",
       "name": "大統益",
-      "price": 174.5
+      "price": 174.0
     },
     "1233": {
       "market": "TWSE",
       "code": "1233",
       "name": "天仁",
-      "price": 28.25
+      "price": 28.6
     },
     "1234": {
       "market": "TWSE",
       "code": "1234",
       "name": "黑松",
-      "price": 31.1
+      "price": 31.2
     },
     "1235": {
       "market": "TWSE",
       "code": "1235",
       "name": "興泰",
-      "price": 32.1
+      "price": 31.25
     },
     "1236": {
       "market": "TWSE",
       "code": "1236",
       "name": "宏亞",
-      "price": 25.5
+      "price": 26.35
     },
     "1256": {
       "market": "TWSE",
       "code": "1256",
       "name": "鮮活果汁-KY",
-      "price": 166.0
+      "price": 166.5
     },
     "1301": {
       "market": "TWSE",
       "code": "1301",
       "name": "台塑",
-      "price": 58.2
+      "price": 59.0
     },
     "1303": {
       "market": "TWSE",
@@ -1775,43 +1757,43 @@
       "market": "TWSE",
       "code": "1304",
       "name": "台聚",
-      "price": 9.76
+      "price": 9.71
     },
     "1305": {
       "market": "TWSE",
       "code": "1305",
       "name": "華夏",
-      "price": 9.44
+      "price": 9.45
     },
     "1307": {
       "market": "TWSE",
       "code": "1307",
       "name": "三芳",
-      "price": 25.35
+      "price": 25.5
     },
     "1308": {
       "market": "TWSE",
       "code": "1308",
       "name": "亞聚",
-      "price": 10.65
+      "price": 10.75
     },
     "1309": {
       "market": "TWSE",
       "code": "1309",
       "name": "台達化",
-      "price": 9.92
+      "price": 9.9
     },
     "1310": {
       "market": "TWSE",
       "code": "1310",
       "name": "台苯",
-      "price": 6.64
+      "price": 6.73
     },
     "1312": {
       "market": "TWSE",
       "code": "1312",
       "name": "國喬",
-      "price": 10.15
+      "price": 10.4
     },
     "1312A": {
       "market": "TWSE",
@@ -1823,61 +1805,61 @@
       "market": "TWSE",
       "code": "1313",
       "name": "聯成",
-      "price": 10.25
+      "price": 10.3
     },
     "1314": {
       "market": "TWSE",
       "code": "1314",
       "name": "中石化",
-      "price": 6.75
+      "price": 6.93
     },
     "1315": {
       "market": "TWSE",
       "code": "1315",
       "name": "達新",
-      "price": 65.7
+      "price": 66.5
     },
     "1316": {
       "market": "TWSE",
       "code": "1316",
       "name": "上曜",
-      "price": 8.14
+      "price": 8.13
     },
     "1319": {
       "market": "TWSE",
       "code": "1319",
       "name": "東陽",
-      "price": 76.1
+      "price": 76.0
     },
     "1321": {
       "market": "TWSE",
       "code": "1321",
       "name": "大洋",
-      "price": 34.1
+      "price": 34.35
     },
     "1323": {
       "market": "TWSE",
       "code": "1323",
       "name": "永裕",
-      "price": 22.6
+      "price": 22.45
     },
     "1324": {
       "market": "TWSE",
       "code": "1324",
       "name": "地球",
-      "price": 8.78
+      "price": 8.63
     },
     "1325": {
       "market": "TWSE",
       "code": "1325",
       "name": "恆大",
-      "price": 25.6
+      "price": 28.15
     },
     "1326": {
       "market": "TWSE",
       "code": "1326",
       "name": "台化",
-      "price": 59.4
+      "price": 60.1
     },
     "1337": {
       "market": "TWSE",
@@ -1895,25 +1877,31 @@
       "market": "TWSE",
       "code": "1339",
       "name": "昭輝",
-      "price": 38.55
+      "price": 38.1
     },
     "1340": {
       "market": "TWSE",
       "code": "1340",
       "name": "勝悅-KY",
-      "price": 3.94
+      "price": 3.93
+    },
+    "1341": {
+      "market": "TWSE",
+      "code": "1341",
+      "name": "富林-KY",
+      "price": 63.3
     },
     "1342": {
       "market": "TWSE",
       "code": "1342",
       "name": "八貫",
-      "price": 91.6
+      "price": 91.3
     },
     "1402": {
       "market": "TWSE",
       "code": "1402",
       "name": "遠東新",
-      "price": 26.55
+      "price": 26.65
     },
     "1409": {
       "market": "TWSE",
@@ -1925,31 +1913,31 @@
       "market": "TWSE",
       "code": "1410",
       "name": "南染",
-      "price": 20.3
+      "price": 20.45
     },
     "1413": {
       "market": "TWSE",
       "code": "1413",
       "name": "宏洲",
-      "price": 8.59
+      "price": 8.97
     },
     "1414": {
       "market": "TWSE",
       "code": "1414",
       "name": "東和",
-      "price": 18.45
+      "price": 18.7
     },
     "1416": {
       "market": "TWSE",
       "code": "1416",
       "name": "廣豐",
-      "price": 13.7
+      "price": 13.45
     },
     "1417": {
       "market": "TWSE",
       "code": "1417",
       "name": "嘉裕",
-      "price": 7.09
+      "price": 7.1
     },
     "1418": {
       "market": "TWSE",
@@ -1961,19 +1949,19 @@
       "market": "TWSE",
       "code": "1419",
       "name": "新紡",
-      "price": 55.0
+      "price": 55.3
     },
     "1423": {
       "market": "TWSE",
       "code": "1423",
       "name": "利華",
-      "price": 32.3
+      "price": 33.75
     },
     "1432": {
       "market": "TWSE",
       "code": "1432",
       "name": "大魯閣",
-      "price": 13.75
+      "price": 14.2
     },
     "1434": {
       "market": "TWSE",
@@ -1981,95 +1969,107 @@
       "name": "福懋",
       "price": 15.2
     },
+    "1435": {
+      "market": "TWSE",
+      "code": "1435",
+      "name": "中福",
+      "price": 15.0
+    },
     "1436": {
       "market": "TWSE",
       "code": "1436",
       "name": "華友聯",
-      "price": 33.0
+      "price": 33.35
     },
     "1437": {
       "market": "TWSE",
       "code": "1437",
       "name": "勤益控",
-      "price": 30.1
+      "price": 30.25
     },
     "1438": {
       "market": "TWSE",
       "code": "1438",
       "name": "三地開發",
-      "price": 19.9
+      "price": 20.0
+    },
+    "1439": {
+      "market": "TWSE",
+      "code": "1439",
+      "name": "雋揚",
+      "price": 29.4
     },
     "1440": {
       "market": "TWSE",
       "code": "1440",
       "name": "南紡",
-      "price": 10.7
+      "price": 10.75
     },
     "1441": {
       "market": "TWSE",
       "code": "1441",
       "name": "大東",
-      "price": 7.5
+      "price": 7.48
     },
     "1442": {
       "market": "TWSE",
       "code": "1442",
       "name": "名軒",
-      "price": 24.5
+      "price": 24.6
     },
     "1443": {
       "market": "TWSE",
       "code": "1443",
       "name": "立益物流",
-      "price": 21.95
+      "price": 22.5
     },
     "1444": {
       "market": "TWSE",
       "code": "1444",
       "name": "力麗",
-      "price": 5.93
+      "price": 5.91
     },
     "1445": {
       "market": "TWSE",
       "code": "1445",
       "name": "大宇",
-      "price": 9.09
+      "price": 9.11
     },
     "1446": {
       "market": "TWSE",
       "code": "1446",
       "name": "宏和",
-      "price": 12.35
+      "price": 12.25
     },
     "1447": {
       "market": "TWSE",
       "code": "1447",
       "name": "力鵬",
-      "price": 5.92
+      "price": 5.87
     },
     "1449": {
       "market": "TWSE",
       "code": "1449",
       "name": "佳和",
-      "price": 10.0
+      "price": 10.05
     },
     "1451": {
       "market": "TWSE",
       "code": "1451",
       "name": "年興",
-      "price": 16.7
+      "price": 16.75
     },
     "1452": {
       "market": "TWSE",
       "code": "1452",
       "name": "宏益",
-      "price": 9.93
+      "price": 9.99
     },
     "1453": {
       "market": "TWSE",
       "code": "1453",
       "name": "大將",
-      "price": 9.95
+      "price": 9.99
     },
     "1454": {
       "market": "TWSE",
@@ -2081,25 +2081,25 @@
       "market": "TWSE",
       "code": "1455",
       "name": "集盛",
-      "price": 7.8
+      "price": 7.86
     },
     "1456": {
       "market": "TWSE",
       "code": "1456",
       "name": "怡華",
-      "price": 13.8
+      "price": 14.15
     },
     "1457": {
       "market": "TWSE",
       "code": "1457",
       "name": "宜進",
-      "price": 12.75
+      "price": 12.8
     },
     "1459": {
       "market": "TWSE",
       "code": "1459",
       "name": "聯發",
-      "price": 16.0
+      "price": 16.1
     },
     "1460": {
       "market": "TWSE",
@@ -2111,7 +2111,7 @@
       "market": "TWSE",
       "code": "1463",
       "name": "強盛新",
-      "price": 17.35
+      "price": 17.25
     },
     "1464": {
       "market": "TWSE",
@@ -2123,61 +2123,61 @@
       "market": "TWSE",
       "code": "1465",
       "name": "偉全",
-      "price": 10.15
+      "price": 10.1
     },
     "1466": {
       "market": "TWSE",
       "code": "1466",
       "name": "聚隆",
-      "price": 13.4
+      "price": 13.5
     },
     "1467": {
       "market": "TWSE",
       "code": "1467",
       "name": "南緯",
-      "price": 7.17
+      "price": 7.18
     },
     "1468": {
       "market": "TWSE",
       "code": "1468",
       "name": "昶和",
-      "price": 13.3
+      "price": 13.35
     },
     "1470": {
       "market": "TWSE",
       "code": "1470",
       "name": "大統新創",
-      "price": 23.0
+      "price": 22.3
     },
     "1471": {
       "market": "TWSE",
       "code": "1471",
       "name": "首利",
-      "price": 7.09
+      "price": 7.08
     },
     "1472": {
       "market": "TWSE",
       "code": "1472",
       "name": "三洋實業",
-      "price": 87.7
+      "price": 87.5
     },
     "1473": {
       "market": "TWSE",
       "code": "1473",
       "name": "台南",
-      "price": 14.65
+      "price": 14.8
     },
     "1474": {
       "market": "TWSE",
       "code": "1474",
       "name": "弘裕",
-      "price": 9.74
+      "price": 9.77
     },
     "1475": {
       "market": "TWSE",
       "code": "1475",
       "name": "業旺",
-      "price": 23.15
+      "price": 23.0
     },
     "1476": {
       "market": "TWSE",
@@ -2189,19 +2189,19 @@
       "market": "TWSE",
       "code": "1477",
       "name": "聚陽",
-      "price": 290.5
+      "price": 292.0
     },
     "1503": {
       "market": "TWSE",
       "code": "1503",
       "name": "士電",
-      "price": 168.0
+      "price": 172.0
     },
     "1504": {
       "market": "TWSE",
       "code": "1504",
       "name": "東元",
-      "price": 59.3
+      "price": 59.8
     },
     "1506": {
       "market": "TWSE",
@@ -2213,13 +2213,13 @@
       "market": "TWSE",
       "code": "1512",
       "name": "瑞利",
-      "price": 5.03
+      "price": 5.07
     },
     "1513": {
       "market": "TWSE",
       "code": "1513",
       "name": "中興電",
-      "price": 139.0
+      "price": 139.5
     },
     "1514": {
       "market": "TWSE",
@@ -2237,43 +2237,37 @@
       "market": "TWSE",
       "code": "1516",
       "name": "川飛",
-      "price": 18.6
+      "price": 18.75
     },
     "1517": {
       "market": "TWSE",
       "code": "1517",
       "name": "利奇",
-      "price": 10.1
+      "price": 10.2
     },
     "1519": {
       "market": "TWSE",
       "code": "1519",
       "name": "華城",
-      "price": 590.0
-    },
-    "1521": {
-      "market": "TWSE",
-      "code": "1521",
-      "name": "大億",
-      "price": 23.8
+      "price": 611.0
     },
     "1522": {
       "market": "TWSE",
       "code": "1522",
       "name": "堤維西",
-      "price": 21.65
+      "price": 21.8
     },
     "1524": {
       "market": "TWSE",
       "code": "1524",
       "name": "耿鼎",
-      "price": 24.75
+      "price": 24.7
     },
     "1525": {
       "market": "TWSE",
       "code": "1525",
       "name": "江申",
-      "price": 61.6
+      "price": 64.6
     },
     "1526": {
       "market": "TWSE",
@@ -2285,13 +2279,13 @@
       "market": "TWSE",
       "code": "1527",
       "name": "鑽全",
-      "price": 26.15
+      "price": 26.45
     },
     "1528": {
       "market": "TWSE",
       "code": "1528",
       "name": "恩德",
-      "price": 18.7
+      "price": 18.85
     },
     "1529": {
       "market": "TWSE",
@@ -2303,7 +2297,7 @@
       "market": "TWSE",
       "code": "1530",
       "name": "亞崴",
-      "price": 24.9
+      "price": 25.2
     },
     "1531": {
       "market": "TWSE",
@@ -2315,37 +2309,37 @@
       "market": "TWSE",
       "code": "1532",
       "name": "勤美",
-      "price": 21.05
+      "price": 21.15
     },
     "1533": {
       "market": "TWSE",
       "code": "1533",
       "name": "車王電",
-      "price": 21.6
+      "price": 21.85
     },
     "1535": {
       "market": "TWSE",
       "code": "1535",
       "name": "中宇",
-      "price": 42.1
+      "price": 42.3
     },
     "1536": {
       "market": "TWSE",
       "code": "1536",
       "name": "和大",
-      "price": 38.35
+      "price": 42.15
     },
     "1537": {
       "market": "TWSE",
       "code": "1537",
       "name": "廣隆",
-      "price": 112.0
+      "price": 112.5
     },
     "1539": {
       "market": "TWSE",
       "code": "1539",
       "name": "巨庭",
-      "price": 12.45
+      "price": 12.65
     },
     "1540": {
       "market": "TWSE",
@@ -2357,25 +2351,25 @@
       "market": "TWSE",
       "code": "1541",
       "name": "錩泰",
-      "price": 18.35
+      "price": 18.6
     },
     "1558": {
       "market": "TWSE",
       "code": "1558",
       "name": "伸興",
-      "price": 102.0
+      "price": 101.5
     },
     "1560": {
       "market": "TWSE",
       "code": "1560",
       "name": "中砂",
-      "price": 572.0
+      "price": 573.0
     },
     "1563": {
       "market": "TWSE",
       "code": "1563",
       "name": "巧新",
-      "price": 52.1
+      "price": 53.0
     },
     "1568": {
       "market": "TWSE",
@@ -2387,73 +2381,73 @@
       "market": "TWSE",
       "code": "1582",
       "name": "信錦",
-      "price": 57.1
+      "price": 57.4
     },
     "1583": {
       "market": "TWSE",
       "code": "1583",
       "name": "程泰",
-      "price": 43.2
+      "price": 43.9
     },
     "1587": {
       "market": "TWSE",
       "code": "1587",
       "name": "吉茂",
-      "price": 16.2
+      "price": 16.5
     },
     "1590": {
       "market": "TWSE",
       "code": "1590",
       "name": "亞德客-KY",
-      "price": 1005.0
+      "price": 1030.0
     },
     "1597": {
       "market": "TWSE",
       "code": "1597",
       "name": "直得",
-      "price": 122.0
+      "price": 124.0
     },
     "1598": {
       "market": "TWSE",
       "code": "1598",
       "name": "岱宇",
-      "price": 19.05
+      "price": 18.95
     },
     "1603": {
       "market": "TWSE",
       "code": "1603",
       "name": "華電",
-      "price": 30.5
+      "price": 30.4
     },
     "1604": {
       "market": "TWSE",
       "code": "1604",
       "name": "聲寶",
-      "price": 20.95
+      "price": 23.0
     },
     "1605": {
       "market": "TWSE",
       "code": "1605",
       "name": "華新",
-      "price": 28.8
+      "price": 29.0
     },
     "1608": {
       "market": "TWSE",
       "code": "1608",
       "name": "華榮",
-      "price": 25.35
+      "price": 25.55
     },
     "1609": {
       "market": "TWSE",
       "code": "1609",
       "name": "大亞",
-      "price": 27.4
+      "price": 27.45
     },
     "1611": {
       "market": "TWSE",
       "code": "1611",
       "name": "中電",
-      "price": 9.17
+      "price": 9.16
     },
     "1612": {
       "market": "TWSE",
@@ -2465,157 +2459,157 @@
       "market": "TWSE",
       "code": "1614",
       "name": "三洋電",
-      "price": 30.3
+      "price": 30.45
     },
     "1615": {
       "market": "TWSE",
       "code": "1615",
       "name": "大山",
-      "price": 41.3
+      "price": 41.6
     },
     "1616": {
       "market": "TWSE",
       "code": "1616",
       "name": "億泰",
-      "price": 14.2
+      "price": 14.1
     },
     "1617": {
       "market": "TWSE",
       "code": "1617",
       "name": "榮星",
-      "price": 14.15
+      "price": 14.2
     },
     "1618": {
       "market": "TWSE",
       "code": "1618",
       "name": "合機",
-      "price": 30.15
+      "price": 30.25
     },
     "1623": {
       "market": "TWSE",
       "code": "1623",
       "name": "大東電",
-      "price": 180.5
+      "price": 180.0
     },
     "1626": {
       "market": "TWSE",
       "code": "1626",
       "name": "艾美特-KY",
-      "price": 9.0
+      "price": 9.08
     },
     "1702": {
       "market": "TWSE",
       "code": "1702",
       "name": "南僑",
-      "price": 25.95
+      "price": 26.0
     },
     "1707": {
       "market": "TWSE",
       "code": "1707",
       "name": "葡萄王",
-      "price": 79.0
+      "price": 78.3
     },
     "1708": {
       "market": "TWSE",
       "code": "1708",
       "name": "東鹼",
-      "price": 45.4
+      "price": 45.5
     },
     "1709": {
       "market": "TWSE",
       "code": "1709",
       "name": "和益",
-      "price": 32.1
+      "price": 32.35
     },
     "1710": {
       "market": "TWSE",
       "code": "1710",
       "name": "東聯",
-      "price": 14.15
+      "price": 14.25
     },
     "1711": {
       "market": "TWSE",
       "code": "1711",
       "name": "永光",
-      "price": 30.05
+      "price": 29.95
     },
     "1712": {
       "market": "TWSE",
       "code": "1712",
       "name": "興農",
-      "price": 39.65
+      "price": 39.8
     },
     "1713": {
       "market": "TWSE",
       "code": "1713",
       "name": "國化",
-      "price": 39.3
+      "price": 39.65
     },
     "1714": {
       "market": "TWSE",
       "code": "1714",
       "name": "和桐",
-      "price": 11.95
+      "price": 12.1
     },
     "1717": {
       "market": "TWSE",
       "code": "1717",
       "name": "長興",
-      "price": 46.2
+      "price": 46.8
     },
     "1718": {
       "market": "TWSE",
       "code": "1718",
       "name": "中纖",
-      "price": 7.55
+      "price": 7.51
     },
     "1720": {
       "market": "TWSE",
       "code": "1720",
       "name": "生達",
-      "price": 55.3
+      "price": 55.1
     },
     "1721": {
       "market": "TWSE",
       "code": "1721",
       "name": "國慶科技",
-      "price": 13.8
+      "price": 14.0
     },
     "1722": {
       "market": "TWSE",
       "code": "1722",
       "name": "台肥",
-      "price": 35.9
+      "price": 36.05
     },
     "1723": {
       "market": "TWSE",
       "code": "1723",
       "name": "中碳",
-      "price": 69.4
+      "price": 69.9
     },
     "1725": {
       "market": "TWSE",
       "code": "1725",
       "name": "元禎",
-      "price": 27.35
+      "price": 27.0
     },
     "1726": {
       "market": "TWSE",
       "code": "1726",
       "name": "永記",
-      "price": 73.5
+      "price": 74.0
     },
     "1727": {
       "market": "TWSE",
       "code": "1727",
       "name": "中華化",
-      "price": 54.4
+      "price": 53.9
     },
     "1730": {
       "market": "TWSE",
       "code": "1730",
       "name": "花仙子",
-      "price": 50.1
+      "price": 50.2
     },
     "1731": {
       "market": "TWSE",
@@ -2627,31 +2621,31 @@
       "market": "TWSE",
       "code": "1732",
       "name": "毛寶",
-      "price": 23.0
+      "price": 24.9
     },
     "1733": {
       "market": "TWSE",
       "code": "1733",
       "name": "五鼎",
-      "price": 31.3
+      "price": 31.65
     },
     "1734": {
       "market": "TWSE",
       "code": "1734",
       "name": "杏輝",
-      "price": 27.75
+      "price": 27.9
     },
     "1735": {
       "market": "TWSE",
       "code": "1735",
       "name": "日勝化",
-      "price": 17.0
+      "price": 16.45
     },
     "1736": {
       "market": "TWSE",
       "code": "1736",
       "name": "喬山",
-      "price": 115.0
+      "price": 111.0
     },
     "1737": {
       "market": "TWSE",
@@ -2663,19 +2657,19 @@
       "market": "TWSE",
       "code": "1752",
       "name": "南光",
-      "price": 28.2
+      "price": 28.4
     },
     "1760": {
       "market": "TWSE",
       "code": "1760",
       "name": "寶齡富錦",
-      "price": 48.8
+      "price": 53.1
     },
     "1762": {
       "market": "TWSE",
       "code": "1762",
       "name": "中化生",
-      "price": 27.65
+      "price": 28.9
     },
     "1773": {
       "market": "TWSE",
@@ -2687,19 +2681,19 @@
       "market": "TWSE",
       "code": "1776",
       "name": "展宇",
-      "price": 15.55
+      "price": 15.65
     },
     "1783": {
       "market": "TWSE",
       "code": "1783",
       "name": "和康生",
-      "price": 34.85
+      "price": 35.0
     },
     "1786": {
       "market": "TWSE",
       "code": "1786",
       "name": "科妍",
-      "price": 44.25
+      "price": 43.5
     },
     "1789": {
       "market": "TWSE",
@@ -2711,7 +2705,7 @@
       "market": "TWSE",
       "code": "1795",
       "name": "美時",
-      "price": 183.0
+      "price": 183.5
     },
     "1802": {
       "market": "TWSE",
@@ -2723,25 +2717,25 @@
       "market": "TWSE",
       "code": "1805",
       "name": "寶徠",
-      "price": 9.69
+      "price": 9.73
     },
     "1806": {
       "market": "TWSE",
       "code": "1806",
       "name": "冠軍",
-      "price": 6.04
+      "price": 6.02
     },
     "1808": {
       "market": "TWSE",
       "code": "1808",
       "name": "潤隆",
-      "price": 37.7
+      "price": 38.4
     },
     "1809": {
       "market": "TWSE",
       "code": "1809",
       "name": "中釉",
-      "price": 27.2
+      "price": 27.65
     },
     "1810": {
       "market": "TWSE",
@@ -2753,43 +2747,43 @@
       "market": "TWSE",
       "code": "1817",
       "name": "凱撒衛",
-      "price": 39.1
+      "price": 39.25
     },
     "1903": {
       "market": "TWSE",
       "code": "1903",
       "name": "士紙",
-      "price": 40.2
+      "price": 40.25
     },
     "1904": {
       "market": "TWSE",
       "code": "1904",
       "name": "正隆",
-      "price": 18.85
+      "price": 18.95
     },
     "1905": {
       "market": "TWSE",
       "code": "1905",
       "name": "華紙",
-      "price": 9.31
+      "price": 9.33
     },
     "1906": {
       "market": "TWSE",
       "code": "1906",
       "name": "寶隆",
-      "price": 9.14
+      "price": 9.18
     },
     "1907": {
       "market": "TWSE",
       "code": "1907",
       "name": "永豐餘",
-      "price": 24.0
+      "price": 24.2
     },
     "1909": {
       "market": "TWSE",
       "code": "1909",
       "name": "榮成",
-      "price": 8.02
+      "price": 8.1
     },
     "2002": {
       "market": "TWSE",
@@ -2797,17 +2791,23 @@
       "name": "中鋼",
       "price": 17.35
     },
+    "2002A": {
+      "market": "TWSE",
+      "code": "2002A",
+      "name": "中鋼特",
+      "price": 36.7
+    },
     "2006": {
       "market": "TWSE",
       "code": "2006",
       "name": "東和鋼鐵",
-      "price": 89.5
+      "price": 88.9
     },
     "2007": {
       "market": "TWSE",
       "code": "2007",
       "name": "燁興",
-      "price": 5.18
+      "price": 5.15
     },
     "2008": {
       "market": "TWSE",
@@ -2819,73 +2819,79 @@
       "market": "TWSE",
       "code": "2009",
       "name": "第一銅",
-      "price": 28.35
+      "price": 28.25
     },
     "2010": {
       "market": "TWSE",
       "code": "2010",
       "name": "春源",
-      "price": 21.7
+      "price": 21.9
     },
     "2012": {
       "market": "TWSE",
       "code": "2012",
       "name": "春雨",
-      "price": 13.5
+      "price": 13.65
     },
     "2013": {
       "market": "TWSE",
       "code": "2013",
       "name": "中鋼構",
-      "price": 38.55
+      "price": 38.95
     },
     "2014": {
       "market": "TWSE",
       "code": "2014",
       "name": "中鴻",
-      "price": 12.65
+      "price": 12.7
     },
     "2015": {
       "market": "TWSE",
       "code": "2015",
       "name": "豐興",
-      "price": 59.4
+      "price": 60.0
     },
     "2017": {
       "market": "TWSE",
       "code": "2017",
       "name": "官田鋼",
-      "price": 6.96
+      "price": 6.92
     },
     "2020": {
       "market": "TWSE",
       "code": "2020",
       "name": "美亞",
-      "price": 21.9
+      "price": 22.0
     },
     "2022": {
       "market": "TWSE",
       "code": "2022",
       "name": "聚亨",
-      "price": 5.4
+      "price": 5.42
     },
     "2023": {
       "market": "TWSE",
       "code": "2023",
       "name": "燁輝",
-      "price": 13.85
+      "price": 13.95
+    },
+    "2024": {
+      "market": "TWSE",
+      "code": "2024",
+      "name": "志聯",
+      "price": 12.5
     },
     "2025": {
       "market": "TWSE",
       "code": "2025",
       "name": "千興",
-      "price": 8.41
+      "price": 8.61
     },
     "2027": {
       "market": "TWSE",
       "code": "2027",
       "name": "大成鋼",
-      "price": 46.9
+      "price": 46.85
     },
     "2028": {
       "market": "TWSE",
@@ -2897,19 +2903,19 @@
       "market": "TWSE",
       "code": "2029",
       "name": "盛餘",
-      "price": 21.75
+      "price": 21.8
     },
     "2030": {
       "market": "TWSE",
       "code": "2030",
       "name": "彰源",
-      "price": 24.5
+      "price": 24.75
     },
     "2031": {
       "market": "TWSE",
       "code": "2031",
       "name": "新光鋼",
-      "price": 42.2
+      "price": 42.45
     },
     "2032": {
       "market": "TWSE",
@@ -2921,97 +2927,97 @@
       "market": "TWSE",
       "code": "2033",
       "name": "佳大",
-      "price": 67.6
+      "price": 71.0
     },
     "2034": {
       "market": "TWSE",
       "code": "2034",
       "name": "允強",
-      "price": 19.6
+      "price": 19.65
     },
     "2038": {
       "market": "TWSE",
       "code": "2038",
       "name": "海光",
-      "price": 9.13
+      "price": 9.14
     },
     "2049": {
       "market": "TWSE",
       "code": "2049",
       "name": "上銀",
-      "price": 379.0
+      "price": 394.5
     },
     "2059": {
       "market": "TWSE",
       "code": "2059",
       "name": "川湖",
-      "price": 5220.0
+      "price": 5525.0
     },
     "2062": {
       "market": "TWSE",
       "code": "2062",
       "name": "橋椿",
-      "price": 16.45
+      "price": 16.4
     },
     "2069": {
       "market": "TWSE",
       "code": "2069",
       "name": "運錩",
-      "price": 23.15
+      "price": 23.3
     },
     "2072": {
       "market": "TWSE",
       "code": "2072",
       "name": "世紀能源",
-      "price": 81.7
+      "price": 81.2
     },
     "2101": {
       "market": "TWSE",
       "code": "2101",
       "name": "南港",
-      "price": 24.9
+      "price": 25.2
     },
     "2102": {
       "market": "TWSE",
       "code": "2102",
       "name": "泰豐",
-      "price": 12.65
+      "price": 13.1
     },
     "2103": {
       "market": "TWSE",
       "code": "2103",
       "name": "台橡",
-      "price": 20.0
+      "price": 20.4
     },
     "2104": {
       "market": "TWSE",
       "code": "2104",
       "name": "國際中橡",
-      "price": 7.89
+      "price": 7.98
     },
     "2105": {
       "market": "TWSE",
       "code": "2105",
       "name": "正新",
-      "price": 27.7
+      "price": 29.95
     },
     "2106": {
       "market": "TWSE",
       "code": "2106",
       "name": "建大",
-      "price": 13.25
+      "price": 13.4
     },
     "2107": {
       "market": "TWSE",
       "code": "2107",
       "name": "厚生",
-      "price": 27.5
+      "price": 27.7
     },
     "2108": {
       "market": "TWSE",
       "code": "2108",
       "name": "南帝",
-      "price": 24.45
+      "price": 24.8
     },
     "2109": {
       "market": "TWSE",
@@ -3023,295 +3029,301 @@
       "market": "TWSE",
       "code": "2114",
       "name": "鑫永銓",
-      "price": 87.0
+      "price": 86.7
     },
     "2115": {
       "market": "TWSE",
       "code": "2115",
       "name": "六暉-KY",
-      "price": 22.35
+      "price": 22.3
     },
     "2201": {
       "market": "TWSE",
       "code": "2201",
       "name": "裕隆",
-      "price": 23.8
+      "price": 23.85
     },
     "2204": {
       "market": "TWSE",
       "code": "2204",
       "name": "中華",
-      "price": 46.8
+      "price": 47.1
     },
     "2206": {
       "market": "TWSE",
       "code": "2206",
       "name": "三陽工業",
-      "price": 60.4
+      "price": 60.1
     },
     "2207": {
       "market": "TWSE",
       "code": "2207",
       "name": "和泰車",
-      "price": 564.0
+      "price": 563.0
     },
     "2208": {
       "market": "TWSE",
       "code": "2208",
       "name": "台船",
-      "price": 16.65
+      "price": 16.5
     },
     "2211": {
       "market": "TWSE",
       "code": "2211",
       "name": "長榮鋼",
-      "price": 78.0
+      "price": 78.5
     },
     "2227": {
       "market": "TWSE",
       "code": "2227",
       "name": "裕日車",
-      "price": 34.0
+      "price": 35.2
     },
     "2228": {
       "market": "TWSE",
       "code": "2228",
       "name": "劍麟",
-      "price": 65.7
+      "price": 66.0
     },
     "2231": {
       "market": "TWSE",
       "code": "2231",
       "name": "為升",
-      "price": 80.0
+      "price": 79.8
     },
     "2233": {
       "market": "TWSE",
       "code": "2233",
       "name": "宇隆",
-      "price": 112.0
+      "price": 113.5
     },
     "2236": {
       "market": "TWSE",
       "code": "2236",
       "name": "百達-KY",
-      "price": 79.7
+      "price": 80.0
     },
     "2237": {
       "market": "TWSE",
       "code": "2237",
       "name": "華德動能-創",
-      "price": 17.6
+      "price": 18.1
     },
     "2239": {
       "market": "TWSE",
       "code": "2239",
       "name": "英利-KY",
-      "price": 13.3
+      "price": 13.1
     },
     "2241": {
       "market": "TWSE",
       "code": "2241",
       "name": "艾姆勒",
-      "price": 25.65
+      "price": 26.35
     },
     "2243": {
       "market": "TWSE",
       "code": "2243",
       "name": "宏旭-KY",
-      "price": 25.75
+      "price": 26.05
     },
     "2247": {
       "market": "TWSE",
       "code": "2247",
       "name": "汎德永業",
-      "price": 204.0
+      "price": 205.0
     },
     "2248": {
       "market": "TWSE",
       "code": "2248",
       "name": "華勝-KY",
-      "price": 50.0
+      "price": 50.2
     },
     "2250": {
       "market": "TWSE",
       "code": "2250",
       "name": "IKKA-KY",
-      "price": 42.1
+      "price": 42.65
     },
     "2254": {
       "market": "TWSE",
       "code": "2254",
       "name": "巨鎧精密-創",
-      "price": 137.0
+      "price": 141.0
     },
     "2258": {
       "market": "TWSE",
       "code": "2258",
       "name": "鴻華先進-創",
-      "price": 25.9
+      "price": 26.0
     },
     "2301": {
       "market": "TWSE",
       "code": "2301",
       "name": "光寶科",
-      "price": 201.0
+      "price": 215.0
     },
     "2302": {
       "market": "TWSE",
       "code": "2302",
       "name": "麗正",
-      "price": 30.8
+      "price": 30.9
     },
     "2303": {
       "market": "TWSE",
       "code": "2303",
       "name": "聯電",
-      "price": 82.1
+      "price": 82.3
     },
     "2305": {
       "market": "TWSE",
       "code": "2305",
       "name": "全友",
-      "price": 30.95
+      "price": 31.25
     },
     "2308": {
       "market": "TWSE",
       "code": "2308",
       "name": "台達電",
-      "price": 990.0
+      "price": 1035.0
     },
     "2312": {
       "market": "TWSE",
       "code": "2312",
       "name": "金寶",
-      "price": 24.2
+      "price": 24.6
     },
     "2313": {
       "market": "TWSE",
       "code": "2313",
       "name": "華通",
-      "price": 171.0
+      "price": 178.5
     },
     "2316": {
       "market": "TWSE",
       "code": "2316",
       "name": "楠梓電",
-      "price": 143.0
+      "price": 157.0
     },
     "2317": {
       "market": "TWSE",
       "code": "2317",
       "name": "鴻海",
-      "price": 219.5
+      "price": 225.0
     },
     "2321": {
       "market": "TWSE",
       "code": "2321",
       "name": "東訊",
-      "price": 33.5
+      "price": 33.3
     },
     "2323": {
       "market": "TWSE",
       "code": "2323",
       "name": "中環",
-      "price": 11.3
+      "price": 10.85
     },
     "2324": {
       "market": "TWSE",
       "code": "2324",
       "name": "仁寶",
-      "price": 25.95
+      "price": 26.0
     },
     "2327": {
       "market": "TWSE",
       "code": "2327",
       "name": "國巨*",
-      "price": 319.0
+      "price": 323.0
     },
     "2328": {
       "market": "TWSE",
       "code": "2328",
       "name": "廣宇",
-      "price": 43.4
+      "price": 43.95
     },
     "2329": {
       "market": "TWSE",
       "code": "2329",
       "name": "華泰",
-      "price": 27.45
+      "price": 27.2
     },
     "2330": {
       "market": "TWSE",
       "code": "2330",
       "name": "台積電",
-      "price": 2065.0
+      "price": 2120.0
     },
     "2331": {
       "market": "TWSE",
       "code": "2331",
       "name": "精英",
-      "price": 14.4
+      "price": 14.5
     },
     "2332": {
       "market": "TWSE",
       "code": "2332",
       "name": "友訊",
-      "price": 19.65
+      "price": 19.7
     },
     "2337": {
       "market": "TWSE",
       "code": "2337",
       "name": "旺宏",
-      "price": 59.5
+      "price": 59.4
     },
     "2338": {
       "market": "TWSE",
       "code": "2338",
       "name": "光罩",
-      "price": 31.5
+      "price": 31.9
     },
     "2340": {
       "market": "TWSE",
       "code": "2340",
       "name": "台亞",
-      "price": 27.1
+      "price": 26.9
     },
     "2342": {
       "market": "TWSE",
       "code": "2342",
       "name": "茂矽",
-      "price": 29.2
+      "price": 28.8
     },
     "2344": {
       "market": "TWSE",
       "code": "2344",
       "name": "華邦電",
-      "price": 100.0
+      "price": 98.1
     },
     "2345": {
       "market": "TWSE",
       "code": "2345",
       "name": "智邦",
-      "price": 1495.0
+      "price": 1590.0
     },
     "2347": {
       "market": "TWSE",
       "code": "2347",
       "name": "聯強",
-      "price": 73.2
+      "price": 73.9
     },
     "2348": {
       "market": "TWSE",
       "code": "2348",
       "name": "海悅",
-      "price": 55.4
+      "price": 55.0
+    },
+    "2348A": {
+      "market": "TWSE",
+      "code": "2348A",
+      "name": "海悅甲特",
+      "price": 36.65
     },
     "2349": {
       "market": "TWSE",
       "code": "2349",
       "name": "錸德",
-      "price": 9.51
+      "price": 9.03
     },
     "2351": {
       "market": "TWSE",
@@ -3323,259 +3335,259 @@
       "market": "TWSE",
       "code": "2352",
       "name": "佳世達",
-      "price": 27.65
+      "price": 27.25
     },
     "2353": {
       "market": "TWSE",
       "code": "2353",
       "name": "宏碁",
-      "price": 28.7
+      "price": 28.75
     },
     "2354": {
       "market": "TWSE",
       "code": "2354",
       "name": "鴻準",
-      "price": 47.15
+      "price": 47.3
     },
     "2355": {
       "market": "TWSE",
       "code": "2355",
       "name": "敬鵬",
-      "price": 58.5
+      "price": 58.6
     },
     "2356": {
       "market": "TWSE",
       "code": "2356",
       "name": "英業達",
-      "price": 39.8
+      "price": 40.0
     },
     "2357": {
       "market": "TWSE",
       "code": "2357",
       "name": "華碩",
-      "price": 781.0
+      "price": 785.0
     },
     "2359": {
       "market": "TWSE",
       "code": "2359",
       "name": "所羅門",
-      "price": 111.0
+      "price": 122.0
     },
     "2360": {
       "market": "TWSE",
       "code": "2360",
       "name": "致茂",
-      "price": 870.0
+      "price": 894.0
     },
     "2362": {
       "market": "TWSE",
       "code": "2362",
       "name": "藍天",
-      "price": 38.35
+      "price": 38.55
     },
     "2363": {
       "market": "TWSE",
       "code": "2363",
       "name": "矽統",
-      "price": 40.8
+      "price": 40.7
     },
     "2364": {
       "market": "TWSE",
       "code": "2364",
       "name": "倫飛",
-      "price": 49.5
+      "price": 49.1
     },
     "2365": {
       "market": "TWSE",
       "code": "2365",
       "name": "昆盈",
-      "price": 23.4
+      "price": 25.7
     },
     "2367": {
       "market": "TWSE",
       "code": "2367",
       "name": "燿華",
-      "price": 35.65
+      "price": 36.4
     },
     "2368": {
       "market": "TWSE",
       "code": "2368",
       "name": "金像電",
-      "price": 587.0
+      "price": 612.0
     },
     "2369": {
       "market": "TWSE",
       "code": "2369",
       "name": "菱生",
-      "price": 20.0
+      "price": 19.95
     },
     "2371": {
       "market": "TWSE",
       "code": "2371",
       "name": "大同",
-      "price": 25.25
+      "price": 25.45
     },
     "2373": {
       "market": "TWSE",
       "code": "2373",
       "name": "震旦行",
-      "price": 53.0
+      "price": 53.8
     },
     "2374": {
       "market": "TWSE",
       "code": "2374",
       "name": "佳能",
-      "price": 59.5
+      "price": 59.7
     },
     "2375": {
       "market": "TWSE",
       "code": "2375",
       "name": "凱美",
-      "price": 76.9
+      "price": 76.6
     },
     "2376": {
       "market": "TWSE",
       "code": "2376",
       "name": "技嘉",
-      "price": 236.5
+      "price": 241.0
     },
     "2377": {
       "market": "TWSE",
       "code": "2377",
       "name": "微星",
-      "price": 128.5
+      "price": 128.0
     },
     "2379": {
       "market": "TWSE",
       "code": "2379",
       "name": "瑞昱",
-      "price": 856.0
+      "price": 830.0
     },
     "2380": {
       "market": "TWSE",
       "code": "2380",
       "name": "虹光",
-      "price": 10.15
+      "price": 11.15
     },
     "2382": {
       "market": "TWSE",
       "code": "2382",
       "name": "廣達",
-      "price": 289.5
+      "price": 296.0
     },
     "2383": {
       "market": "TWSE",
       "code": "2383",
       "name": "台光電",
-      "price": 3090.0
+      "price": 3250.0
     },
     "2385": {
       "market": "TWSE",
       "code": "2385",
       "name": "群光",
-      "price": 95.9
+      "price": 97.0
     },
     "2387": {
       "market": "TWSE",
       "code": "2387",
       "name": "精元",
-      "price": 25.25
+      "price": 25.7
     },
     "2388": {
       "market": "TWSE",
       "code": "2388",
       "name": "威盛",
-      "price": 49.7
+      "price": 53.1
     },
     "2390": {
       "market": "TWSE",
       "code": "2390",
       "name": "云辰",
-      "price": 9.04
+      "price": 9.08
     },
     "2392": {
       "market": "TWSE",
       "code": "2392",
       "name": "正崴",
-      "price": 27.2
+      "price": 26.95
     },
     "2393": {
       "market": "TWSE",
       "code": "2393",
       "name": "億光",
-      "price": 59.0
+      "price": 59.5
     },
     "2395": {
       "market": "TWSE",
       "code": "2395",
       "name": "研華",
-      "price": 813.0
+      "price": 807.0
     },
     "2397": {
       "market": "TWSE",
       "code": "2397",
       "name": "友通",
-      "price": 65.8
+      "price": 66.9
     },
     "2399": {
       "market": "TWSE",
       "code": "2399",
       "name": "映泰",
-      "price": 27.0
+      "price": 26.8
     },
     "2401": {
       "market": "TWSE",
       "code": "2401",
       "name": "凌陽",
-      "price": 19.3
+      "price": 19.1
     },
     "2402": {
       "market": "TWSE",
       "code": "2402",
       "name": "毅嘉",
-      "price": 39.5
+      "price": 39.95
     },
     "2404": {
       "market": "TWSE",
       "code": "2404",
       "name": "漢唐",
-      "price": 899.0
+      "price": 905.0
     },
     "2405": {
       "market": "TWSE",
       "code": "2405",
       "name": "輔信",
-      "price": 14.7
+      "price": 14.3
     },
     "2406": {
       "market": "TWSE",
       "code": "2406",
       "name": "國碩",
-      "price": 24.4
+      "price": 24.0
     },
     "2408": {
       "market": "TWSE",
       "code": "2408",
       "name": "南亞科",
-      "price": 276.5
+      "price": 270.0
     },
     "2409": {
       "market": "TWSE",
       "code": "2409",
       "name": "友達",
-      "price": 21.5
+      "price": 21.2
     },
     "2412": {
       "market": "TWSE",
       "code": "2412",
       "name": "中華電",
-      "price": 169.5
+      "price": 170.0
     },
     "2413": {
       "market": "TWSE",
       "code": "2413",
       "name": "環科",
-      "price": 49.7
+      "price": 48.0
     },
     "2414": {
       "market": "TWSE",
@@ -3587,199 +3599,199 @@
       "market": "TWSE",
       "code": "2415",
       "name": "錩新",
-      "price": 20.9
+      "price": 20.65
     },
     "2417": {
       "market": "TWSE",
       "code": "2417",
       "name": "圓剛",
-      "price": 31.25
+      "price": 31.3
     },
     "2419": {
       "market": "TWSE",
       "code": "2419",
       "name": "仲琦",
-      "price": 25.05
+      "price": 24.65
     },
     "2420": {
       "market": "TWSE",
       "code": "2420",
       "name": "新巨",
-      "price": 48.3
+      "price": 48.9
     },
     "2421": {
       "market": "TWSE",
       "code": "2421",
       "name": "建準",
-      "price": 119.5
+      "price": 122.0
     },
     "2423": {
       "market": "TWSE",
       "code": "2423",
       "name": "固緯",
-      "price": 61.5
+      "price": 60.5
     },
     "2424": {
       "market": "TWSE",
       "code": "2424",
       "name": "隴華",
-      "price": 9.15
+      "price": 9.55
     },
     "2425": {
       "market": "TWSE",
       "code": "2425",
       "name": "承啟",
-      "price": 19.65
+      "price": 19.75
     },
     "2426": {
       "market": "TWSE",
       "code": "2426",
       "name": "鼎元",
-      "price": 54.2
+      "price": 52.8
     },
     "2427": {
       "market": "TWSE",
       "code": "2427",
       "name": "三商電",
-      "price": 20.1
+      "price": 19.45
     },
     "2428": {
       "market": "TWSE",
       "code": "2428",
       "name": "興勤",
-      "price": 157.0
+      "price": 159.0
     },
     "2429": {
       "market": "TWSE",
       "code": "2429",
       "name": "銘旺科",
-      "price": 23.75
+      "price": 23.6
     },
     "2430": {
       "market": "TWSE",
       "code": "2430",
       "name": "燦坤",
-      "price": 15.45
+      "price": 15.6
     },
     "2431": {
       "market": "TWSE",
       "code": "2431",
       "name": "聯昌",
-      "price": 9.75
+      "price": 9.85
     },
     "2432": {
       "market": "TWSE",
       "code": "2432",
       "name": "倚天酷碁-創",
-      "price": 27.5
+      "price": 27.85
     },
     "2433": {
       "market": "TWSE",
       "code": "2433",
       "name": "互盛電",
-      "price": 37.9
+      "price": 38.2
     },
     "2434": {
       "market": "TWSE",
       "code": "2434",
       "name": "統懋",
-      "price": 30.9
+      "price": 31.05
     },
     "2436": {
       "market": "TWSE",
       "code": "2436",
       "name": "偉詮電",
-      "price": 46.15
+      "price": 45.5
     },
     "2438": {
       "market": "TWSE",
       "code": "2438",
       "name": "翔耀",
-      "price": 13.95
+      "price": 13.9
     },
     "2439": {
       "market": "TWSE",
       "code": "2439",
       "name": "美律",
-      "price": 61.8
+      "price": 60.5
     },
     "2440": {
       "market": "TWSE",
       "code": "2440",
       "name": "太空梭",
-      "price": 12.25
+      "price": 12.15
     },
     "2441": {
       "market": "TWSE",
       "code": "2441",
       "name": "超豐",
-      "price": 88.5
+      "price": 89.2
     },
     "2442": {
       "market": "TWSE",
       "code": "2442",
       "name": "新美齊",
-      "price": 11.1
+      "price": 11.2
     },
     "2444": {
       "market": "TWSE",
       "code": "2444",
       "name": "兆勁",
-      "price": 11.2
+      "price": 11.35
     },
     "2449": {
       "market": "TWSE",
       "code": "2449",
       "name": "京元電子",
-      "price": 162.5
+      "price": 162.0
     },
     "2450": {
       "market": "TWSE",
       "code": "2450",
       "name": "神腦",
-      "price": 26.85
+      "price": 26.9
     },
     "2451": {
       "market": "TWSE",
       "code": "2451",
       "name": "創見",
-      "price": 291.5
+      "price": 297.5
     },
     "2453": {
       "market": "TWSE",
       "code": "2453",
       "name": "凌群",
-      "price": 64.8
+      "price": 62.0
     },
     "2454": {
       "market": "TWSE",
       "code": "2454",
       "name": "聯發科",
-      "price": 3510.0
+      "price": 3515.0
     },
     "2455": {
       "market": "TWSE",
       "code": "2455",
       "name": "全新",
-      "price": 266.5
+      "price": 267.5
     },
     "2457": {
       "market": "TWSE",
       "code": "2457",
       "name": "飛宏",
-      "price": 14.75
+      "price": 14.8
     },
     "2458": {
       "market": "TWSE",
       "code": "2458",
       "name": "義隆",
-      "price": 107.5
+      "price": 105.5
     },
     "2459": {
       "market": "TWSE",
       "code": "2459",
       "name": "敦吉",
-      "price": 59.7
+      "price": 60.2
     },
     "2460": {
       "market": "TWSE",
@@ -3791,7 +3803,7 @@
       "market": "TWSE",
       "code": "2461",
       "name": "光群雷",
-      "price": 16.6
+      "price": 16.45
     },
     "2462": {
       "market": "TWSE",
@@ -3803,85 +3815,85 @@
       "market": "TWSE",
       "code": "2464",
       "name": "盟立",
-      "price": 176.0
+      "price": 188.5
     },
     "2465": {
       "market": "TWSE",
       "code": "2465",
       "name": "麗臺",
-      "price": 94.6
+      "price": 93.4
     },
     "2466": {
       "market": "TWSE",
       "code": "2466",
       "name": "冠西電",
-      "price": 346.5
+      "price": 365.0
     },
     "2467": {
       "market": "TWSE",
       "code": "2467",
       "name": "志聖",
-      "price": 244.5
+      "price": 245.0
     },
     "2468": {
       "market": "TWSE",
       "code": "2468",
       "name": "華經",
-      "price": 70.0
+      "price": 66.4
     },
     "2471": {
       "market": "TWSE",
       "code": "2471",
       "name": "資通",
-      "price": 102.0
+      "price": 94.3
     },
     "2472": {
       "market": "TWSE",
       "code": "2472",
       "name": "立隆電",
-      "price": 131.0
+      "price": 132.5
     },
     "2474": {
       "market": "TWSE",
       "code": "2474",
       "name": "可成",
-      "price": 190.0
+      "price": 200.5
     },
     "2476": {
       "market": "TWSE",
       "code": "2476",
       "name": "鉅祥",
-      "price": 83.7
+      "price": 84.7
     },
     "2477": {
       "market": "TWSE",
       "code": "2477",
       "name": "美隆電",
-      "price": 19.7
+      "price": 20.25
     },
     "2478": {
       "market": "TWSE",
       "code": "2478",
       "name": "大毅",
-      "price": 76.2
+      "price": 76.8
     },
     "2480": {
       "market": "TWSE",
       "code": "2480",
       "name": "敦陽科",
-      "price": 200.5
+      "price": 203.0
     },
     "2481": {
       "market": "TWSE",
       "code": "2481",
       "name": "強茂",
-      "price": 83.5
+      "price": 83.7
     },
     "2482": {
       "market": "TWSE",
       "code": "2482",
       "name": "連宇",
-      "price": 14.0
+      "price": 13.9
     },
     "2483": {
       "market": "TWSE",
@@ -3893,85 +3905,85 @@
       "market": "TWSE",
       "code": "2484",
       "name": "希華",
-      "price": 47.55
+      "price": 48.35
     },
     "2485": {
       "market": "TWSE",
       "code": "2485",
       "name": "兆赫",
-      "price": 38.0
+      "price": 35.05
     },
     "2486": {
       "market": "TWSE",
       "code": "2486",
       "name": "一詮",
-      "price": 115.0
+      "price": 117.5
     },
     "2488": {
       "market": "TWSE",
       "code": "2488",
       "name": "漢平",
-      "price": 47.0
+      "price": 47.25
     },
     "2489": {
       "market": "TWSE",
       "code": "2489",
       "name": "瑞軒",
-      "price": 27.85
+      "price": 28.05
     },
     "2491": {
       "market": "TWSE",
       "code": "2491",
       "name": "吉祥全",
-      "price": 25.8
+      "price": 25.1
     },
     "2492": {
       "market": "TWSE",
       "code": "2492",
       "name": "華新科",
-      "price": 205.5
+      "price": 211.0
     },
     "2493": {
       "market": "TWSE",
       "code": "2493",
       "name": "揚博",
-      "price": 109.0
+      "price": 111.0
     },
     "2495": {
       "market": "TWSE",
       "code": "2495",
       "name": "普安",
-      "price": 29.8
+      "price": 29.55
     },
     "2496": {
       "market": "TWSE",
       "code": "2496",
       "name": "卓越",
-      "price": 49.3
+      "price": 49.4
     },
     "2497": {
       "market": "TWSE",
       "code": "2497",
       "name": "怡利電",
-      "price": 33.95
+      "price": 34.5
     },
     "2498": {
       "market": "TWSE",
       "code": "2498",
       "name": "宏達電",
-      "price": 32.4
+      "price": 32.85
     },
     "2501": {
       "market": "TWSE",
       "code": "2501",
       "name": "國建",
-      "price": 22.4
+      "price": 22.55
     },
     "2504": {
       "market": "TWSE",
       "code": "2504",
       "name": "國產",
-      "price": 33.0
+      "price": 33.5
     },
     "2505": {
       "market": "TWSE",
@@ -3983,43 +3995,43 @@
       "market": "TWSE",
       "code": "2506",
       "name": "太設",
-      "price": 8.16
+      "price": 8.19
     },
     "2509": {
       "market": "TWSE",
       "code": "2509",
       "name": "全坤建",
-      "price": 12.0
+      "price": 12.05
     },
     "2511": {
       "market": "TWSE",
       "code": "2511",
       "name": "太子",
-      "price": 7.58
+      "price": 7.63
     },
     "2514": {
       "market": "TWSE",
       "code": "2514",
       "name": "龍邦",
-      "price": 9.42
+      "price": 9.43
     },
     "2515": {
       "market": "TWSE",
       "code": "2515",
       "name": "中工",
-      "price": 9.15
+      "price": 9.19
     },
     "2516": {
       "market": "TWSE",
       "code": "2516",
       "name": "新建",
-      "price": 14.75
+      "price": 14.6
     },
     "2520": {
       "market": "TWSE",
       "code": "2520",
       "name": "冠德",
-      "price": 30.1
+      "price": 30.75
     },
     "2524": {
       "market": "TWSE",
@@ -4031,103 +4043,103 @@
       "market": "TWSE",
       "code": "2527",
       "name": "宏璟",
-      "price": 35.05
+      "price": 35.35
     },
     "2528": {
       "market": "TWSE",
       "code": "2528",
       "name": "皇普",
-      "price": 17.2
+      "price": 17.45
     },
     "2530": {
       "market": "TWSE",
       "code": "2530",
       "name": "華建",
-      "price": 17.6
+      "price": 17.45
     },
     "2534": {
       "market": "TWSE",
       "code": "2534",
       "name": "宏盛",
-      "price": 15.5
+      "price": 15.35
     },
     "2535": {
       "market": "TWSE",
       "code": "2535",
       "name": "達欣工",
-      "price": 92.8
+      "price": 92.6
     },
     "2536": {
       "market": "TWSE",
       "code": "2536",
       "name": "宏普",
-      "price": 17.65
+      "price": 17.8
     },
     "2537": {
       "market": "TWSE",
       "code": "2537",
       "name": "聯上發",
-      "price": 9.62
+      "price": 9.65
     },
     "2538": {
       "market": "TWSE",
       "code": "2538",
       "name": "基泰",
-      "price": 6.73
+      "price": 6.75
     },
     "2539": {
       "market": "TWSE",
       "code": "2539",
       "name": "櫻花建",
-      "price": 27.95
+      "price": 28.45
     },
     "2540": {
       "market": "TWSE",
       "code": "2540",
       "name": "愛山林",
-      "price": 48.8
+      "price": 48.85
     },
     "2542": {
       "market": "TWSE",
       "code": "2542",
       "name": "興富發",
-      "price": 37.6
+      "price": 38.25
     },
     "2543": {
       "market": "TWSE",
       "code": "2543",
       "name": "皇昌",
-      "price": 26.75
+      "price": 27.3
     },
     "2545": {
       "market": "TWSE",
       "code": "2545",
       "name": "皇翔",
-      "price": 30.2
+      "price": 30.65
     },
     "2546": {
       "market": "TWSE",
       "code": "2546",
       "name": "根基",
-      "price": 89.8
+      "price": 91.1
     },
     "2547": {
       "market": "TWSE",
       "code": "2547",
       "name": "日勝生",
-      "price": 8.76
+      "price": 8.83
     },
     "2548": {
       "market": "TWSE",
       "code": "2548",
       "name": "華固",
-      "price": 115.0
+      "price": 117.5
     },
     "2597": {
       "market": "TWSE",
       "code": "2597",
       "name": "潤弘",
-      "price": 193.5
+      "price": 202.0
     },
     "2601": {
       "market": "TWSE",
@@ -4139,61 +4151,61 @@
       "market": "TWSE",
       "code": "2603",
       "name": "長榮",
-      "price": 256.5
+      "price": 256.0
     },
     "2605": {
       "market": "TWSE",
       "code": "2605",
       "name": "新興",
-      "price": 31.95
+      "price": 32.6
     },
     "2606": {
       "market": "TWSE",
       "code": "2606",
       "name": "裕民",
-      "price": 66.5
+      "price": 67.7
     },
     "2607": {
       "market": "TWSE",
       "code": "2607",
       "name": "榮運",
-      "price": 56.0
+      "price": 55.4
     },
     "2608": {
       "market": "TWSE",
       "code": "2608",
       "name": "嘉里大榮",
-      "price": 26.8
+      "price": 27.05
     },
     "2609": {
       "market": "TWSE",
       "code": "2609",
       "name": "陽明",
-      "price": 60.2
+      "price": 60.4
     },
     "2610": {
       "market": "TWSE",
       "code": "2610",
       "name": "華航",
-      "price": 21.05
+      "price": 20.95
     },
     "2611": {
       "market": "TWSE",
       "code": "2611",
       "name": "志信",
-      "price": 13.55
+      "price": 13.65
     },
     "2612": {
       "market": "TWSE",
       "code": "2612",
       "name": "中航",
-      "price": 53.1
+      "price": 53.4
     },
     "2613": {
       "market": "TWSE",
       "code": "2613",
       "name": "中櫃",
-      "price": 19.75
+      "price": 19.9
     },
     "2614": {
       "market": "TWSE",
@@ -4205,13 +4217,13 @@
       "market": "TWSE",
       "code": "2615",
       "name": "萬海",
-      "price": 102.5
+      "price": 103.0
     },
     "2616": {
       "market": "TWSE",
       "code": "2616",
       "name": "山隆",
-      "price": 10.4
+      "price": 10.35
     },
     "2617": {
       "market": "TWSE",
@@ -4223,13 +4235,13 @@
       "market": "TWSE",
       "code": "2618",
       "name": "長榮航",
-      "price": 45.7
+      "price": 45.6
     },
     "2630": {
       "market": "TWSE",
       "code": "2630",
       "name": "亞航",
-      "price": 31.0
+      "price": 30.95
     },
     "2633": {
       "market": "TWSE",
@@ -4241,19 +4253,19 @@
       "market": "TWSE",
       "code": "2634",
       "name": "漢翔",
-      "price": 56.9
+      "price": 56.1
     },
     "2636": {
       "market": "TWSE",
       "code": "2636",
       "name": "台驊控股",
-      "price": 69.9
+      "price": 69.3
     },
     "2637": {
       "market": "TWSE",
       "code": "2637",
       "name": "慧洋-KY",
-      "price": 87.6
+      "price": 88.2
     },
     "2642": {
       "market": "TWSE",
@@ -4265,31 +4277,31 @@
       "market": "TWSE",
       "code": "2645",
       "name": "長榮航太",
-      "price": 178.0
+      "price": 173.0
     },
     "2646": {
       "market": "TWSE",
       "code": "2646",
       "name": "星宇航空",
-      "price": 17.1
+      "price": 17.15
     },
     "2701": {
       "market": "TWSE",
       "code": "2701",
       "name": "萬企",
-      "price": 9.92
+      "price": 9.99
     },
     "2702": {
       "market": "TWSE",
       "code": "2702",
       "name": "華園",
-      "price": 10.6
+      "price": 10.75
     },
     "2704": {
       "market": "TWSE",
       "code": "2704",
       "name": "國賓",
-      "price": 40.1
+      "price": 40.05
     },
     "2705": {
       "market": "TWSE",
@@ -4301,13 +4313,13 @@
       "market": "TWSE",
       "code": "2706",
       "name": "第一店",
-      "price": 11.55
+      "price": 11.65
     },
     "2707": {
       "market": "TWSE",
       "code": "2707",
       "name": "晶華",
-      "price": 163.0
+      "price": 164.0
     },
     "2712": {
       "market": "TWSE",
@@ -4319,19 +4331,19 @@
       "market": "TWSE",
       "code": "2722",
       "name": "夏都",
-      "price": 18.7
+      "price": 18.75
     },
     "2723": {
       "market": "TWSE",
       "code": "2723",
       "name": "美食-KY",
-      "price": 60.9
+      "price": 61.5
     },
     "2727": {
       "market": "TWSE",
       "code": "2727",
       "name": "王品",
-      "price": 221.5
+      "price": 222.0
     },
     "2731": {
       "market": "TWSE",
@@ -4343,43 +4355,43 @@
       "market": "TWSE",
       "code": "2739",
       "name": "寒舍",
-      "price": 30.9
+      "price": 31.2
     },
     "2748": {
       "market": "TWSE",
       "code": "2748",
       "name": "雲品",
-      "price": 30.5
+      "price": 30.65
     },
     "2753": {
       "market": "TWSE",
       "code": "2753",
       "name": "八方雲集",
-      "price": 169.5
+      "price": 170.0
     },
     "2762": {
       "market": "TWSE",
       "code": "2762",
       "name": "世界健身-KY",
-      "price": 75.5
+      "price": 75.4
     },
     "2801": {
       "market": "TWSE",
       "code": "2801",
       "name": "彰銀",
-      "price": 23.0
+      "price": 22.95
     },
     "2812": {
       "market": "TWSE",
       "code": "2812",
       "name": "台中銀",
-      "price": 15.0
+      "price": 15.15
     },
     "2816": {
       "market": "TWSE",
       "code": "2816",
       "name": "旺旺保",
-      "price": 37.2
+      "price": 37.75
     },
     "2820": {
       "market": "TWSE",
@@ -4391,13 +4403,13 @@
       "market": "TWSE",
       "code": "2832",
       "name": "台產",
-      "price": 49.55
+      "price": 49.95
     },
     "2834": {
       "market": "TWSE",
       "code": "2834",
       "name": "臺企銀",
-      "price": 15.55
+      "price": 15.6
     },
     "2836": {
       "market": "TWSE",
@@ -4409,13 +4421,13 @@
       "market": "TWSE",
       "code": "2836A",
       "name": "高雄銀甲特",
-      "price": 23.35
+      "price": 23.05
     },
     "2838": {
       "market": "TWSE",
       "code": "2838",
       "name": "聯邦銀",
-      "price": 17.6
+      "price": 17.85
     },
     "2838A": {
       "market": "TWSE",
@@ -4427,49 +4439,49 @@
       "market": "TWSE",
       "code": "2845",
       "name": "遠東銀",
-      "price": 11.35
+      "price": 11.4
     },
     "2849": {
       "market": "TWSE",
       "code": "2849",
       "name": "安泰銀",
-      "price": 19.95
+      "price": 20.0
     },
     "2850": {
       "market": "TWSE",
       "code": "2850",
       "name": "新產",
-      "price": 140.0
+      "price": 142.5
     },
     "2851": {
       "market": "TWSE",
       "code": "2851",
       "name": "中再保",
-      "price": 44.0
+      "price": 46.1
     },
     "2852": {
       "market": "TWSE",
       "code": "2852",
       "name": "第一保",
-      "price": 28.0
+      "price": 28.1
     },
     "2855": {
       "market": "TWSE",
       "code": "2855",
       "name": "統一證",
-      "price": 47.25
+      "price": 48.55
     },
     "2880": {
       "market": "TWSE",
       "code": "2880",
       "name": "華南金",
-      "price": 35.45
+      "price": 36.65
     },
     "2881": {
       "market": "TWSE",
       "code": "2881",
       "name": "富邦金",
-      "price": 125.5
+      "price": 124.5
     },
     "2881A": {
       "market": "TWSE",
@@ -4487,13 +4499,13 @@
       "market": "TWSE",
       "code": "2881C",
       "name": "富邦金丙特",
-      "price": 50.6
+      "price": 50.7
     },
     "2882": {
       "market": "TWSE",
       "code": "2882",
       "name": "國泰金",
-      "price": 94.2
+      "price": 95.5
     },
     "2882A": {
       "market": "TWSE",
@@ -4505,13 +4517,13 @@
       "market": "TWSE",
       "code": "2882B",
       "name": "國泰金乙特",
-      "price": 58.8
+      "price": 58.7
     },
     "2883": {
       "market": "TWSE",
       "code": "2883",
       "name": "凱基金",
-      "price": 28.05
+      "price": 28.65
     },
     "2883B": {
       "market": "TWSE",
@@ -4523,13 +4535,13 @@
       "market": "TWSE",
       "code": "2884",
       "name": "玉山金",
-      "price": 37.0
+      "price": 36.7
     },
     "2885": {
       "market": "TWSE",
       "code": "2885",
       "name": "元大金",
-      "price": 57.6
+      "price": 58.1
     },
     "2886": {
       "market": "TWSE",
@@ -4541,61 +4553,67 @@
       "market": "TWSE",
       "code": "2887",
       "name": "台新新光金",
-      "price": 31.45
+      "price": 32.1
     },
     "2887E": {
       "market": "TWSE",
       "code": "2887E",
       "name": "台新新光戊特一",
-      "price": 46.1
+      "price": 46.4
     },
     "2887F": {
       "market": "TWSE",
       "code": "2887F",
       "name": "台新新光戊特二",
-      "price": 43.3
+      "price": 43.4
     },
     "2887G": {
       "market": "TWSE",
       "code": "2887G",
       "name": "台新新光庚特一",
-      "price": 43.5
+      "price": 43.55
     },
     "2887H": {
       "market": "TWSE",
       "code": "2887H",
       "name": "台新新光庚特二",
-      "price": 41.45
+      "price": 41.75
     },
     "2887I": {
       "market": "TWSE",
       "code": "2887I",
       "name": "台新新光辛特",
-      "price": 9.65
+      "price": 9.67
     },
     "2887Z1": {
       "market": "TWSE",
       "code": "2887Z1",
       "name": "台新新光己特",
-      "price": 19.45
+      "price": 19.15
     },
     "2889": {
       "market": "TWSE",
       "code": "2889",
       "name": "國票金",
-      "price": 13.6
+      "price": 13.75
     },
     "2890": {
       "market": "TWSE",
       "code": "2890",
       "name": "永豐金",
-      "price": 31.95
+      "price": 32.65
     },
     "2891": {
       "market": "TWSE",
       "code": "2891",
       "name": "中信金",
-      "price": 55.2
+      "price": 56.4
+    },
+    "2891B": {
+      "market": "TWSE",
+      "code": "2891B",
+      "name": "中信金乙特",
+      "price": 61.9
     },
     "2891C": {
       "market": "TWSE",
@@ -4607,37 +4625,37 @@
       "market": "TWSE",
       "code": "2892",
       "name": "第一金",
-      "price": 32.65
+      "price": 32.55
     },
     "2897": {
       "market": "TWSE",
       "code": "2897",
       "name": "王道銀行",
-      "price": 9.44
+      "price": 9.47
     },
     "2897B": {
       "market": "TWSE",
       "code": "2897B",
       "name": "王道銀乙特",
-      "price": 11.5
+      "price": 11.55
     },
     "2901": {
       "market": "TWSE",
       "code": "2901",
       "name": "欣欣",
-      "price": 23.1
+      "price": 22.75
     },
     "2903": {
       "market": "TWSE",
       "code": "2903",
       "name": "遠百",
-      "price": 18.95
+      "price": 19.15
     },
     "2904": {
       "market": "TWSE",
       "code": "2904",
       "name": "匯僑",
-      "price": 10.95
+      "price": 11.1
     },
     "2905": {
       "market": "TWSE",
@@ -4649,55 +4667,55 @@
       "market": "TWSE",
       "code": "2906",
       "name": "高林",
-      "price": 12.7
+      "price": 12.75
     },
     "2908": {
       "market": "TWSE",
       "code": "2908",
       "name": "特力",
-      "price": 21.85
+      "price": 21.75
     },
     "2910": {
       "market": "TWSE",
       "code": "2910",
       "name": "統領",
-      "price": 22.4
+      "price": 22.8
     },
     "2911": {
       "market": "TWSE",
       "code": "2911",
       "name": "麗嬰房",
-      "price": 4.63
+      "price": 4.69
     },
     "2912": {
       "market": "TWSE",
       "code": "2912",
       "name": "統一超",
-      "price": 200.0
+      "price": 201.5
     },
     "2913": {
       "market": "TWSE",
       "code": "2913",
       "name": "農林",
-      "price": 8.93
+      "price": 8.94
     },
     "2915": {
       "market": "TWSE",
       "code": "2915",
       "name": "潤泰全",
-      "price": 48.75
+      "price": 49.1
     },
     "2923": {
       "market": "TWSE",
       "code": "2923",
       "name": "鼎固-KY",
-      "price": 28.95
+      "price": 28.4
     },
     "2929": {
       "market": "TWSE",
       "code": "2929",
       "name": "淘帝-KY",
-      "price": 5.63
+      "price": 5.67
     },
     "2939": {
       "market": "TWSE",
@@ -4715,217 +4733,217 @@
       "market": "TWSE",
       "code": "3002",
       "name": "歐格",
-      "price": 14.55
+      "price": 14.5
     },
     "3003": {
       "market": "TWSE",
       "code": "3003",
       "name": "健和興",
-      "price": 45.9
+      "price": 45.5
     },
     "3004": {
       "market": "TWSE",
       "code": "3004",
       "name": "豐達科",
-      "price": 113.0
+      "price": 110.5
     },
     "3005": {
       "market": "TWSE",
       "code": "3005",
       "name": "神基",
-      "price": 123.0
+      "price": 122.5
     },
     "3006": {
       "market": "TWSE",
       "code": "3006",
       "name": "晶豪科",
-      "price": 187.0
+      "price": 186.0
     },
     "3008": {
       "market": "TWSE",
       "code": "3008",
       "name": "大立光",
-      "price": 3845.0
+      "price": 3870.0
     },
     "3010": {
       "market": "TWSE",
       "code": "3010",
       "name": "華立",
-      "price": 109.5
+      "price": 113.0
     },
     "3011": {
       "market": "TWSE",
       "code": "3011",
       "name": "今皓",
-      "price": 7.58
+      "price": 7.18
     },
     "3013": {
       "market": "TWSE",
       "code": "3013",
       "name": "晟銘電",
-      "price": 62.1
+      "price": 64.0
     },
     "3014": {
       "market": "TWSE",
       "code": "3014",
       "name": "聯陽",
-      "price": 123.0
+      "price": 123.5
     },
     "3015": {
       "market": "TWSE",
       "code": "3015",
       "name": "全漢",
-      "price": 40.35
+      "price": 40.5
     },
     "3016": {
       "market": "TWSE",
       "code": "3016",
       "name": "嘉晶",
-      "price": 72.8
+      "price": 72.6
     },
     "3017": {
       "market": "TWSE",
       "code": "3017",
       "name": "奇鋐",
-      "price": 2115.0
+      "price": 2325.0
     },
     "3018": {
       "market": "TWSE",
       "code": "3018",
       "name": "隆銘綠能",
-      "price": 7.9
+      "price": 7.69
     },
     "3019": {
       "market": "TWSE",
       "code": "3019",
       "name": "亞光",
-      "price": 123.0
+      "price": 124.0
     },
     "3021": {
       "market": "TWSE",
       "code": "3021",
       "name": "鴻名",
-      "price": 17.05
+      "price": 17.0
     },
     "3022": {
       "market": "TWSE",
       "code": "3022",
       "name": "威強電",
-      "price": 91.9
+      "price": 94.2
     },
     "3023": {
       "market": "TWSE",
       "code": "3023",
       "name": "信邦",
-      "price": 315.0
+      "price": 309.5
     },
     "3024": {
       "market": "TWSE",
       "code": "3024",
       "name": "憶聲",
-      "price": 10.25
+      "price": 10.05
     },
     "3025": {
       "market": "TWSE",
       "code": "3025",
       "name": "星通",
-      "price": 54.6
+      "price": 54.5
     },
     "3026": {
       "market": "TWSE",
       "code": "3026",
       "name": "禾伸堂",
-      "price": 301.5
+      "price": 313.0
     },
     "3027": {
       "market": "TWSE",
       "code": "3027",
       "name": "盛達",
-      "price": 13.3
+      "price": 13.1
     },
     "3028": {
       "market": "TWSE",
       "code": "3028",
       "name": "增你強",
-      "price": 51.5
+      "price": 52.7
     },
     "3029": {
       "market": "TWSE",
       "code": "3029",
       "name": "零壹",
-      "price": 164.5
+      "price": 165.5
     },
     "3030": {
       "market": "TWSE",
       "code": "3030",
       "name": "德律",
-      "price": 204.5
+      "price": 214.0
     },
     "3031": {
       "market": "TWSE",
       "code": "3031",
       "name": "佰鴻",
-      "price": 20.7
+      "price": 20.75
     },
     "3032": {
       "market": "TWSE",
       "code": "3032",
       "name": "偉訓",
-      "price": 57.5
+      "price": 57.7
     },
     "3033": {
       "market": "TWSE",
       "code": "3033",
       "name": "威健",
-      "price": 34.55
+      "price": 35.1
     },
     "3034": {
       "market": "TWSE",
       "code": "3034",
       "name": "聯詠",
-      "price": 438.5
+      "price": 437.0
     },
     "3035": {
       "market": "TWSE",
       "code": "3035",
       "name": "智原",
-      "price": 186.0
+      "price": 185.5
     },
     "3036": {
       "market": "TWSE",
       "code": "3036",
       "name": "文曄",
-      "price": 198.0
+      "price": 214.5
     },
     "3037": {
       "market": "TWSE",
       "code": "3037",
       "name": "欣興",
-      "price": 532.0
+      "price": 561.0
     },
     "3038": {
       "market": "TWSE",
       "code": "3038",
       "name": "全台",
-      "price": 17.85
+      "price": 18.0
     },
     "3040": {
       "market": "TWSE",
       "code": "3040",
       "name": "遠見",
-      "price": 14.7
+      "price": 15.5
     },
     "3041": {
       "market": "TWSE",
       "code": "3041",
       "name": "揚智",
-      "price": 17.6
+      "price": 17.25
     },
     "3042": {
       "market": "TWSE",
       "code": "3042",
       "name": "晶技",
-      "price": 118.0
+      "price": 121.0
     },
     "3043": {
       "market": "TWSE",
@@ -4937,7 +4955,7 @@
       "market": "TWSE",
       "code": "3044",
       "name": "健鼎",
-      "price": 476.5
+      "price": 482.0
     },
     "3045": {
       "market": "TWSE",
@@ -4955,211 +4973,211 @@
       "market": "TWSE",
       "code": "3047",
       "name": "訊舟",
-      "price": 13.6
+      "price": 13.3
     },
     "3048": {
       "market": "TWSE",
       "code": "3048",
       "name": "益登",
-      "price": 41.85
+      "price": 42.45
     },
     "3049": {
       "market": "TWSE",
       "code": "3049",
       "name": "精金",
-      "price": 9.84
+      "price": 9.85
     },
     "3050": {
       "market": "TWSE",
       "code": "3050",
       "name": "鈺德",
-      "price": 9.97
+      "price": 10.0
     },
     "3051": {
       "market": "TWSE",
       "code": "3051",
       "name": "力特",
-      "price": 28.0
+      "price": 27.15
     },
     "3052": {
       "market": "TWSE",
       "code": "3052",
       "name": "夆典",
-      "price": 9.94
+      "price": 9.98
     },
     "3054": {
       "market": "TWSE",
       "code": "3054",
       "name": "立萬利",
-      "price": 60.2
+      "price": 59.5
     },
     "3055": {
       "market": "TWSE",
       "code": "3055",
       "name": "蔚華科",
-      "price": 101.0
+      "price": 98.3
     },
     "3056": {
       "market": "TWSE",
       "code": "3056",
       "name": "富華新",
-      "price": 13.3
+      "price": 13.35
     },
     "3057": {
       "market": "TWSE",
       "code": "3057",
       "name": "喬鼎",
-      "price": 9.94
+      "price": 9.9
     },
     "3058": {
       "market": "TWSE",
       "code": "3058",
       "name": "立德",
-      "price": 5.97
+      "price": 5.92
     },
     "3059": {
       "market": "TWSE",
       "code": "3059",
       "name": "華晶科",
-      "price": 37.35
+      "price": 37.6
     },
     "3060": {
       "market": "TWSE",
       "code": "3060",
       "name": "銘異",
-      "price": 21.85
+      "price": 22.0
     },
     "3062": {
       "market": "TWSE",
       "code": "3062",
       "name": "建漢",
-      "price": 18.45
+      "price": 18.25
     },
     "3090": {
       "market": "TWSE",
       "code": "3090",
       "name": "日電貿",
-      "price": 113.0
+      "price": 118.0
     },
     "3092": {
       "market": "TWSE",
       "code": "3092",
       "name": "鴻碩",
-      "price": 14.65
+      "price": 14.2
     },
     "3094": {
       "market": "TWSE",
       "code": "3094",
       "name": "聯傑",
-      "price": 31.8
+      "price": 31.55
     },
     "3130": {
       "market": "TWSE",
       "code": "3130",
       "name": "一零四",
-      "price": 218.5
+      "price": 219.5
     },
     "3135": {
       "market": "TWSE",
       "code": "3135",
       "name": "凌航",
-      "price": 103.5
+      "price": 103.0
     },
     "3138": {
       "market": "TWSE",
       "code": "3138",
       "name": "耀登",
-      "price": 75.5
+      "price": 75.0
     },
     "3149": {
       "market": "TWSE",
       "code": "3149",
       "name": "正達",
-      "price": 58.1
+      "price": 58.2
     },
     "3150": {
       "market": "TWSE",
       "code": "3150",
       "name": "鈺寶-創",
-      "price": 10.35
+      "price": 10.05
     },
     "3164": {
       "market": "TWSE",
       "code": "3164",
       "name": "景岳",
-      "price": 16.5
+      "price": 16.25
     },
     "3167": {
       "market": "TWSE",
       "code": "3167",
       "name": "大量",
-      "price": 474.5
+      "price": 483.0
     },
     "3168": {
       "market": "TWSE",
       "code": "3168",
       "name": "眾福科",
-      "price": 41.5
+      "price": 41.4
     },
     "3189": {
       "market": "TWSE",
       "code": "3189",
       "name": "景碩",
-      "price": 354.5
+      "price": 357.5
     },
     "3209": {
       "market": "TWSE",
       "code": "3209",
       "name": "全科",
-      "price": 44.15
+      "price": 44.95
     },
     "3229": {
       "market": "TWSE",
       "code": "3229",
       "name": "晟鈦",
-      "price": 30.0
+      "price": 30.95
     },
     "3231": {
       "market": "TWSE",
       "code": "3231",
       "name": "緯創",
-      "price": 143.5
+      "price": 147.0
     },
     "3257": {
       "market": "TWSE",
       "code": "3257",
       "name": "虹冠電",
-      "price": 34.35
+      "price": 34.45
     },
     "3266": {
       "market": "TWSE",
       "code": "3266",
       "name": "昇陽",
-      "price": 13.05
+      "price": 12.95
     },
     "3296": {
       "market": "TWSE",
       "code": "3296",
       "name": "勝德",
-      "price": 14.95
+      "price": 15.05
     },
     "3305": {
       "market": "TWSE",
       "code": "3305",
       "name": "昇貿",
-      "price": 105.5
+      "price": 107.5
     },
     "3308": {
       "market": "TWSE",
       "code": "3308",
       "name": "聯德",
-      "price": 16.85
+      "price": 16.75
     },
     "3311": {
       "market": "TWSE",
       "code": "3311",
       "name": "閎暉",
-      "price": 35.55
+      "price": 34.75
     },
     "3312": {
       "market": "TWSE",
@@ -5171,85 +5189,85 @@
       "market": "TWSE",
       "code": "3321",
       "name": "同泰",
-      "price": 13.8
+      "price": 13.7
     },
     "3338": {
       "market": "TWSE",
       "code": "3338",
       "name": "泰碩",
-      "price": 37.4
+      "price": 38.25
     },
     "3346": {
       "market": "TWSE",
       "code": "3346",
       "name": "麗清",
-      "price": 15.3
+      "price": 15.95
     },
     "3356": {
       "market": "TWSE",
       "code": "3356",
       "name": "奇偶",
-      "price": 60.2
+      "price": 60.4
     },
     "3376": {
       "market": "TWSE",
       "code": "3376",
       "name": "新日興",
-      "price": 80.0
+      "price": 81.3
     },
     "3380": {
       "market": "TWSE",
       "code": "3380",
       "name": "明泰",
-      "price": 30.2
+      "price": 31.0
     },
     "3406": {
       "market": "TWSE",
       "code": "3406",
       "name": "玉晶光",
-      "price": 655.0
+      "price": 650.0
     },
     "3413": {
       "market": "TWSE",
       "code": "3413",
       "name": "京鼎",
-      "price": 242.0
+      "price": 241.0
     },
     "3416": {
       "market": "TWSE",
       "code": "3416",
       "name": "融程電",
-      "price": 146.0
+      "price": 147.5
     },
     "3419": {
       "market": "TWSE",
       "code": "3419",
       "name": "譁裕",
-      "price": 9.6
+      "price": 9.48
     },
     "3432": {
       "market": "TWSE",
       "code": "3432",
       "name": "台端",
-      "price": 12.25
+      "price": 11.85
     },
     "3437": {
       "market": "TWSE",
       "code": "3437",
       "name": "榮創",
-      "price": 13.65
+      "price": 13.8
     },
     "3443": {
       "market": "TWSE",
       "code": "3443",
       "name": "創意",
-      "price": 6030.0
+      "price": 6445.0
     },
     "3447": {
       "market": "TWSE",
       "code": "3447",
       "name": "展達",
-      "price": 23.1
+      "price": 24.5
     },
     "3450": {
       "market": "TWSE",
@@ -5261,97 +5279,91 @@
       "market": "TWSE",
       "code": "3481",
       "name": "群創",
-      "price": 30.7
+      "price": 30.4
     },
     "3494": {
       "market": "TWSE",
       "code": "3494",
       "name": "誠研",
-      "price": 7.28
+      "price": 7.34
     },
     "3501": {
       "market": "TWSE",
       "code": "3501",
       "name": "維熹",
-      "price": 35.05
+      "price": 35.2
     },
     "3504": {
       "market": "TWSE",
       "code": "3504",
       "name": "揚明光",
-      "price": 42.35
+      "price": 42.7
     },
     "3515": {
       "market": "TWSE",
       "code": "3515",
       "name": "華擎",
-      "price": 180.0
+      "price": 181.0
     },
     "3518": {
       "market": "TWSE",
       "code": "3518",
       "name": "柏騰",
-      "price": 27.3
+      "price": 27.4
     },
     "3528": {
       "market": "TWSE",
       "code": "3528",
       "name": "安馳",
-      "price": 61.5
+      "price": 62.6
     },
     "3530": {
       "market": "TWSE",
       "code": "3530",
       "name": "晶相光",
-      "price": 41.5
+      "price": 40.9
     },
     "3532": {
       "market": "TWSE",
       "code": "3532",
       "name": "台勝科",
-      "price": 181.0
+      "price": 186.0
     },
     "3533": {
       "market": "TWSE",
       "code": "3533",
       "name": "嘉澤",
-      "price": 1775.0
+      "price": 1770.0
     },
     "3535": {
       "market": "TWSE",
       "code": "3535",
       "name": "晶彩科",
-      "price": 44.5
+      "price": 44.7
     },
     "3543": {
       "market": "TWSE",
       "code": "3543",
       "name": "州巧",
-      "price": 35.95
+      "price": 36.1
     },
     "3545": {
       "market": "TWSE",
       "code": "3545",
       "name": "敦泰",
-      "price": 38.35
+      "price": 38.05
     },
     "3550": {
       "market": "TWSE",
       "code": "3550",
       "name": "聯穎",
-      "price": 15.1
-    },
-    "3557": {
-      "market": "TWSE",
-      "code": "3557",
-      "name": "嘉威",
-      "price": 19.95
+      "price": 15.05
     },
     "3563": {
       "market": "TWSE",
       "code": "3563",
       "name": "牧德",
-      "price": 556.0
+      "price": 566.0
     },
     "3576": {
       "market": "TWSE",
@@ -5363,31 +5375,31 @@
       "market": "TWSE",
       "code": "3583",
       "name": "辛耘",
-      "price": 338.0
+      "price": 343.0
     },
     "3588": {
       "market": "TWSE",
       "code": "3588",
       "name": "通嘉",
-      "price": 43.0
+      "price": 42.7
     },
     "3591": {
       "market": "TWSE",
       "code": "3591",
       "name": "艾笛森",
-      "price": 19.1
+      "price": 19.15
     },
     "3592": {
       "market": "TWSE",
       "code": "3592",
       "name": "瑞鼎",
-      "price": 196.0
+      "price": 198.5
     },
     "3593": {
       "market": "TWSE",
       "code": "3593",
       "name": "力銘",
-      "price": 7.85
+      "price": 8.05
     },
     "3596": {
       "market": "TWSE",
@@ -5399,97 +5411,97 @@
       "market": "TWSE",
       "code": "3605",
       "name": "宏致",
-      "price": 99.9
+      "price": 97.3
     },
     "3607": {
       "market": "TWSE",
       "code": "3607",
       "name": "谷崧",
-      "price": 11.25
+      "price": 11.3
     },
     "3617": {
       "market": "TWSE",
       "code": "3617",
       "name": "碩天",
-      "price": 212.5
+      "price": 210.5
     },
     "3622": {
       "market": "TWSE",
       "code": "3622",
       "name": "洋華",
-      "price": 42.0
+      "price": 42.6
     },
     "3645": {
       "market": "TWSE",
       "code": "3645",
       "name": "達邁",
-      "price": 47.8
+      "price": 49.5
     },
     "3652": {
       "market": "TWSE",
       "code": "3652",
       "name": "精聯",
-      "price": 30.05
+      "price": 30.1
     },
     "3653": {
       "market": "TWSE",
       "code": "3653",
       "name": "健策",
-      "price": 4480.0
+      "price": 4925.0
     },
     "3661": {
       "market": "TWSE",
       "code": "3661",
       "name": "世芯-KY",
-      "price": 4200.0
+      "price": 4125.0
     },
     "3665": {
       "market": "TWSE",
       "code": "3665",
       "name": "貿聯-KY",
-      "price": 1145.0
+      "price": 1150.0
     },
     "3669": {
       "market": "TWSE",
       "code": "3669",
       "name": "圓展",
-      "price": 26.7
+      "price": 27.1
     },
     "3673": {
       "market": "TWSE",
       "code": "3673",
       "name": "TPK-KY",
-      "price": 53.9
+      "price": 54.8
     },
     "3679": {
       "market": "TWSE",
       "code": "3679",
       "name": "新至陞",
-      "price": 103.5
+      "price": 103.0
     },
     "3686": {
       "market": "TWSE",
       "code": "3686",
       "name": "達能",
-      "price": 10.8
+      "price": 11.0
     },
     "3694": {
       "market": "TWSE",
       "code": "3694",
       "name": "海華",
-      "price": 44.55
+      "price": 42.0
     },
     "3701": {
       "market": "TWSE",
       "code": "3701",
       "name": "大眾控",
-      "price": 48.0
+      "price": 47.1
     },
     "3702": {
       "market": "TWSE",
       "code": "3702",
       "name": "大聯大",
-      "price": 87.5
+      "price": 94.7
     },
     "3703": {
       "market": "TWSE",
@@ -5501,7 +5513,7 @@
       "market": "TWSE",
       "code": "3704",
       "name": "合勤控",
-      "price": 55.9
+      "price": 54.7
     },
     "3705": {
       "market": "TWSE",
@@ -5513,37 +5525,37 @@
       "market": "TWSE",
       "code": "3706",
       "name": "神達",
-      "price": 73.0
+      "price": 75.1
     },
     "3708": {
       "market": "TWSE",
       "code": "3708",
       "name": "上緯控股",
-      "price": 92.3
+      "price": 93.9
     },
     "3711": {
       "market": "TWSE",
       "code": "3711",
       "name": "日月光投控",
-      "price": 496.5
+      "price": 508.0
     },
     "3712": {
       "market": "TWSE",
       "code": "3712",
       "name": "永崴投控",
-      "price": 16.35
+      "price": 16.25
     },
     "3714": {
       "market": "TWSE",
       "code": "3714",
       "name": "富采",
-      "price": 71.3
+      "price": 69.8
     },
     "3715": {
       "market": "TWSE",
       "code": "3715",
       "name": "定穎投控",
-      "price": 151.5
+      "price": 159.5
     },
     "3716": {
       "market": "TWSE",
@@ -5555,67 +5567,67 @@
       "market": "TWSE",
       "code": "3717",
       "name": "聯嘉投控",
-      "price": 18.15
+      "price": 18.05
     },
     "4104": {
       "market": "TWSE",
       "code": "4104",
       "name": "佳醫",
-      "price": 69.4
+      "price": 69.7
     },
     "4106": {
       "market": "TWSE",
       "code": "4106",
       "name": "雃博",
-      "price": 24.85
+      "price": 25.9
     },
     "4108": {
       "market": "TWSE",
       "code": "4108",
       "name": "懷特",
-      "price": 11.05
+      "price": 11.3
     },
     "4119": {
       "market": "TWSE",
       "code": "4119",
       "name": "旭富",
-      "price": 42.9
+      "price": 45.1
     },
     "4133": {
       "market": "TWSE",
       "code": "4133",
       "name": "亞諾法",
-      "price": 18.65
+      "price": 19.9
     },
     "4137": {
       "market": "TWSE",
       "code": "4137",
       "name": "麗豐-KY",
-      "price": 73.1
+      "price": 73.5
     },
     "4142": {
       "market": "TWSE",
       "code": "4142",
       "name": "國光生",
-      "price": 15.2
+      "price": 15.6
     },
     "4148": {
       "market": "TWSE",
       "code": "4148",
       "name": "全宇生技-KY",
-      "price": 32.9
+      "price": 33.2
     },
     "4155": {
       "market": "TWSE",
       "code": "4155",
       "name": "訊映",
-      "price": 19.25
+      "price": 19.7
     },
     "4164": {
       "market": "TWSE",
       "code": "4164",
       "name": "承業醫",
-      "price": 24.45
+      "price": 25.4
     },
     "4169": {
       "market": "TWSE",
@@ -5627,19 +5639,19 @@
       "market": "TWSE",
       "code": "4178",
       "name": "永笙-KY",
-      "price": 15.35
+      "price": 16.6
     },
     "4190": {
       "market": "TWSE",
       "code": "4190",
       "name": "佐登-KY",
-      "price": 21.45
+      "price": 21.95
     },
     "4195": {
       "market": "TWSE",
       "code": "4195",
       "name": "基米-創",
-      "price": 11.5
+      "price": 12.65
     },
     "4306": {
       "market": "TWSE",
@@ -5663,13 +5675,13 @@
       "market": "TWSE",
       "code": "4438",
       "name": "廣越",
-      "price": 48.2
+      "price": 47.65
     },
     "4439": {
       "market": "TWSE",
       "code": "4439",
       "name": "冠星-KY",
-      "price": 98.0
+      "price": 99.0
     },
     "4440": {
       "market": "TWSE",
@@ -5681,13 +5693,13 @@
       "market": "TWSE",
       "code": "4441",
       "name": "振大環球",
-      "price": 181.5
+      "price": 183.5
     },
     "4526": {
       "market": "TWSE",
       "code": "4526",
       "name": "東台",
-      "price": 32.2
+      "price": 32.85
     },
     "4532": {
       "market": "TWSE",
@@ -5699,115 +5711,115 @@
       "market": "TWSE",
       "code": "4536",
       "name": "拓凱",
-      "price": 143.5
+      "price": 142.5
     },
     "4540": {
       "market": "TWSE",
       "code": "4540",
       "name": "全球傳動",
-      "price": 66.0
+      "price": 68.1
     },
     "4545": {
       "market": "TWSE",
       "code": "4545",
       "name": "銘鈺",
-      "price": 30.2
+      "price": 30.15
     },
     "4551": {
       "market": "TWSE",
       "code": "4551",
       "name": "智伸科",
-      "price": 123.5
+      "price": 124.0
     },
     "4552": {
       "market": "TWSE",
       "code": "4552",
       "name": "力達-KY",
-      "price": 10.85
+      "price": 11.1
     },
     "4555": {
       "market": "TWSE",
       "code": "4555",
       "name": "氣立",
-      "price": 36.25
+      "price": 38.2
     },
     "4557": {
       "market": "TWSE",
       "code": "4557",
       "name": "永新-KY",
-      "price": 49.1
+      "price": 49.25
     },
     "4560": {
       "market": "TWSE",
       "code": "4560",
       "name": "強信-KY",
-      "price": 29.15
+      "price": 29.35
     },
     "4562": {
       "market": "TWSE",
       "code": "4562",
       "name": "穎漢",
-      "price": 26.05
+      "price": 27.15
     },
     "4564": {
       "market": "TWSE",
       "code": "4564",
       "name": "元翎",
-      "price": 9.87
+      "price": 9.58
     },
     "4566": {
       "market": "TWSE",
       "code": "4566",
       "name": "時碩工業",
-      "price": 72.1
+      "price": 73.6
     },
     "4569": {
       "market": "TWSE",
       "code": "4569",
       "name": "六方科-KY",
-      "price": 123.0
+      "price": 130.0
     },
     "4571": {
       "market": "TWSE",
       "code": "4571",
       "name": "鈞興-KY",
-      "price": 197.0
+      "price": 196.0
     },
     "4572": {
       "market": "TWSE",
       "code": "4572",
       "name": "駐龍",
-      "price": 114.5
+      "price": 112.0
     },
     "4576": {
       "market": "TWSE",
       "code": "4576",
       "name": "大銀微系統",
-      "price": 286.0
+      "price": 290.5
     },
     "4581": {
       "market": "TWSE",
       "code": "4581",
       "name": "光隆精密-KY",
-      "price": 46.5
+      "price": 46.7
     },
     "4582": {
       "market": "TWSE",
       "code": "4582",
       "name": "聚恆-創",
-      "price": 15.5
+      "price": 15.55
     },
     "4583": {
       "market": "TWSE",
       "code": "4583",
       "name": "台灣精銳",
-      "price": 391.5
+      "price": 361.5
     },
     "4585": {
       "market": "TWSE",
       "code": "4585",
       "name": "達明",
-      "price": 236.0
+      "price": 241.5
     },
     "4588": {
       "market": "TWSE",
@@ -5819,31 +5831,31 @@
       "market": "TWSE",
       "code": "4590",
       "name": "富田-創",
-      "price": 71.5
+      "price": 78.6
     },
     "4720": {
       "market": "TWSE",
       "code": "4720",
       "name": "德淵",
-      "price": 18.3
+      "price": 18.35
     },
     "4722": {
       "market": "TWSE",
       "code": "4722",
       "name": "國精化",
-      "price": 85.8
+      "price": 86.5
     },
     "4736": {
       "market": "TWSE",
       "code": "4736",
       "name": "泰博",
-      "price": 123.5
+      "price": 123.0
     },
     "4737": {
       "market": "TWSE",
       "code": "4737",
       "name": "華廣",
-      "price": 57.8
+      "price": 57.7
     },
     "4739": {
       "market": "TWSE",
@@ -5855,7 +5867,7 @@
       "market": "TWSE",
       "code": "4746",
       "name": "台耀",
-      "price": 46.2
+      "price": 46.0
     },
     "4755": {
       "market": "TWSE",
@@ -5867,301 +5879,301 @@
       "market": "TWSE",
       "code": "4763",
       "name": "材料*-KY",
-      "price": 33.45
+      "price": 35.0
     },
     "4764": {
       "market": "TWSE",
       "code": "4764",
       "name": "雙鍵",
-      "price": 70.5
+      "price": 70.2
     },
     "4766": {
       "market": "TWSE",
       "code": "4766",
       "name": "南寶",
-      "price": 288.5
+      "price": 291.0
     },
     "4770": {
       "market": "TWSE",
       "code": "4770",
       "name": "上品",
-      "price": 239.0
+      "price": 243.0
     },
     "4771": {
       "market": "TWSE",
       "code": "4771",
       "name": "望隼",
-      "price": 175.0
+      "price": 174.5
     },
     "4807": {
       "market": "TWSE",
       "code": "4807",
       "name": "日成-KY",
-      "price": 28.4
+      "price": 28.75
     },
     "4904": {
       "market": "TWSE",
       "code": "4904",
       "name": "遠傳",
-      "price": 102.0
+      "price": 101.0
     },
     "4906": {
       "market": "TWSE",
       "code": "4906",
       "name": "正文",
-      "price": 36.55
+      "price": 36.15
     },
     "4912": {
       "market": "TWSE",
       "code": "4912",
       "name": "聯德控股-KY",
-      "price": 81.5
+      "price": 80.3
     },
     "4915": {
       "market": "TWSE",
       "code": "4915",
       "name": "致伸",
-      "price": 45.55
+      "price": 45.4
     },
     "4916": {
       "market": "TWSE",
       "code": "4916",
       "name": "事欣科",
-      "price": 106.5
+      "price": 104.5
     },
     "4919": {
       "market": "TWSE",
       "code": "4919",
       "name": "新唐",
-      "price": 117.5
+      "price": 121.5
     },
     "4927": {
       "market": "TWSE",
       "code": "4927",
       "name": "泰鼎-KY",
-      "price": 31.8
+      "price": 33.4
     },
     "4930": {
       "market": "TWSE",
       "code": "4930",
       "name": "燦星網",
-      "price": 11.5
+      "price": 11.65
     },
     "4934": {
       "market": "TWSE",
       "code": "4934",
       "name": "太極",
-      "price": 11.55
+      "price": 11.4
     },
     "4935": {
       "market": "TWSE",
       "code": "4935",
       "name": "茂林-KY",
-      "price": 26.65
+      "price": 26.85
     },
     "4938": {
       "market": "TWSE",
       "code": "4938",
       "name": "和碩",
-      "price": 83.1
+      "price": 83.8
     },
     "4942": {
       "market": "TWSE",
       "code": "4942",
       "name": "嘉彰",
-      "price": 26.05
+      "price": 26.15
     },
     "4943": {
       "market": "TWSE",
       "code": "4943",
       "name": "康控-KY",
-      "price": 5.44
+      "price": 5.47
     },
     "4949": {
       "market": "TWSE",
       "code": "4949",
       "name": "有成精密",
-      "price": 55.6
+      "price": 54.7
     },
     "4952": {
       "market": "TWSE",
       "code": "4952",
       "name": "凌通",
-      "price": 40.6
+      "price": 40.25
     },
     "4956": {
       "market": "TWSE",
       "code": "4956",
       "name": "光鋐",
-      "price": 24.7
+      "price": 25.2
     },
     "4958": {
       "market": "TWSE",
       "code": "4958",
       "name": "臻鼎-KY",
-      "price": 260.5
+      "price": 262.5
     },
     "4960": {
       "market": "TWSE",
       "code": "4960",
       "name": "誠美材",
-      "price": 20.6
+      "price": 21.45
     },
     "4961": {
       "market": "TWSE",
       "code": "4961",
       "name": "天鈺",
-      "price": 189.0
+      "price": 182.5
     },
     "4967": {
       "market": "TWSE",
       "code": "4967",
       "name": "十銓",
-      "price": 209.0
+      "price": 210.5
     },
     "4968": {
       "market": "TWSE",
       "code": "4968",
       "name": "立積",
-      "price": 88.4
+      "price": 82.7
     },
     "4976": {
       "market": "TWSE",
       "code": "4976",
       "name": "佳凌",
-      "price": 27.05
+      "price": 27.6
     },
     "4977": {
       "market": "TWSE",
       "code": "4977",
       "name": "眾達-KY",
-      "price": 128.5
+      "price": 127.5
     },
     "4989": {
       "market": "TWSE",
       "code": "4989",
       "name": "榮科",
-      "price": 34.1
+      "price": 34.2
     },
     "4994": {
       "market": "TWSE",
       "code": "4994",
       "name": "傳奇",
-      "price": 80.0
+      "price": 81.9
     },
     "4999": {
       "market": "TWSE",
       "code": "4999",
       "name": "鑫禾",
-      "price": 13.2
+      "price": 13.1
     },
     "5007": {
       "market": "TWSE",
       "code": "5007",
       "name": "三星",
-      "price": 55.8
+      "price": 56.1
     },
     "5203": {
       "market": "TWSE",
       "code": "5203",
       "name": "訊連",
-      "price": 71.9
+      "price": 64.8
     },
     "5215": {
       "market": "TWSE",
       "code": "5215",
       "name": "科嘉-KY",
-      "price": 29.3
+      "price": 29.1
     },
     "5222": {
       "market": "TWSE",
       "code": "5222",
       "name": "全訊",
-      "price": 75.7
+      "price": 76.2
     },
     "5225": {
       "market": "TWSE",
       "code": "5225",
       "name": "東科-KY",
-      "price": 37.1
+      "price": 38.2
     },
     "5234": {
       "market": "TWSE",
       "code": "5234",
       "name": "達興材料",
-      "price": 209.0
+      "price": 213.0
     },
     "5236": {
       "market": "TWSE",
       "code": "5236",
       "name": "凌陽創新",
-      "price": 114.0
+      "price": 114.5
     },
     "5243": {
       "market": "TWSE",
       "code": "5243",
       "name": "乙盛-KY",
-      "price": 72.6
+      "price": 74.3
     },
     "5244": {
       "market": "TWSE",
       "code": "5244",
       "name": "弘凱",
-      "price": 25.2
+      "price": 25.35
     },
     "5258": {
       "market": "TWSE",
       "code": "5258",
       "name": "虹堡",
-      "price": 54.2
+      "price": 53.2
     },
     "5269": {
       "market": "TWSE",
       "code": "5269",
       "name": "祥碩",
-      "price": 1370.0
+      "price": 1345.0
     },
     "5283": {
       "market": "TWSE",
       "code": "5283",
       "name": "禾聯碩",
-      "price": 51.7
+      "price": 52.1
     },
     "5284": {
       "market": "TWSE",
       "code": "5284",
       "name": "jpp-KY",
-      "price": 147.5
+      "price": 150.5
     },
     "5285": {
       "market": "TWSE",
       "code": "5285",
       "name": "界霖",
-      "price": 61.6
+      "price": 61.4
     },
     "5288": {
       "market": "TWSE",
       "code": "5288",
       "name": "豐祥-KY",
-      "price": 184.0
+      "price": 184.5
     },
     "5292": {
       "market": "TWSE",
       "code": "5292",
       "name": "華懋",
-      "price": 201.5
+      "price": 203.0
     },
     "5306": {
       "market": "TWSE",
       "code": "5306",
       "name": "桂盟",
-      "price": 84.2
+      "price": 84.0
     },
     "5388": {
       "market": "TWSE",
       "code": "5388",
       "name": "中磊",
-      "price": 102.0
+      "price": 109.5
     },
     "5434": {
       "market": "TWSE",
@@ -6173,109 +6185,115 @@
       "market": "TWSE",
       "code": "5469",
       "name": "瀚宇博",
-      "price": 69.2
+      "price": 69.0
     },
     "5471": {
       "market": "TWSE",
       "code": "5471",
       "name": "松翰",
-      "price": 39.9
+      "price": 39.3
     },
     "5484": {
       "market": "TWSE",
       "code": "5484",
       "name": "慧友",
-      "price": 25.25
+      "price": 27.75
     },
     "5515": {
       "market": "TWSE",
       "code": "5515",
       "name": "建國",
-      "price": 42.05
+      "price": 42.35
     },
     "5519": {
       "market": "TWSE",
       "code": "5519",
       "name": "隆大",
-      "price": 18.6
+      "price": 18.85
     },
     "5521": {
       "market": "TWSE",
       "code": "5521",
       "name": "工信",
-      "price": 11.15
+      "price": 11.3
     },
     "5522": {
       "market": "TWSE",
       "code": "5522",
       "name": "遠雄",
-      "price": 65.7
+      "price": 65.5
     },
     "5525": {
       "market": "TWSE",
       "code": "5525",
       "name": "順天",
-      "price": 20.2
+      "price": 20.45
     },
     "5531": {
       "market": "TWSE",
       "code": "5531",
       "name": "鄉林",
-      "price": 6.06
+      "price": 5.96
+    },
+    "5533": {
+      "market": "TWSE",
+      "code": "5533",
+      "name": "皇鼎",
+      "price": 13.4
     },
     "5534": {
       "market": "TWSE",
       "code": "5534",
       "name": "長虹",
-      "price": 63.1
+      "price": 64.0
     },
     "5538": {
       "market": "TWSE",
       "code": "5538",
       "name": "東明-KY",
-      "price": 35.95
+      "price": 36.05
     },
     "5546": {
       "market": "TWSE",
       "code": "5546",
       "name": "永固-KY",
-      "price": 12.15
+      "price": 12.2
     },
     "5607": {
       "market": "TWSE",
       "code": "5607",
       "name": "遠雄港",
-      "price": 48.25
+      "price": 49.0
     },
     "5608": {
       "market": "TWSE",
       "code": "5608",
       "name": "四維航",
-      "price": 14.85
+      "price": 14.65
     },
     "5706": {
       "market": "TWSE",
       "code": "5706",
       "name": "鳳凰",
-      "price": 39.45
+      "price": 39.9
     },
     "5871": {
       "market": "TWSE",
       "code": "5871",
       "name": "中租-KY",
-      "price": 93.4
+      "price": 94.1
     },
     "5871A": {
       "market": "TWSE",
       "code": "5871A",
       "name": "中租-KY甲特",
-      "price": 98.4
+      "price": 98.5
     },
     "5876": {
       "market": "TWSE",
       "code": "5876",
       "name": "上海商銀",
-      "price": 49.95
+      "price": 49.55
     },
     "5880": {
       "market": "TWSE",
@@ -6293,121 +6311,121 @@
       "market": "TWSE",
       "code": "5907",
       "name": "大洋-KY",
-      "price": 3.51
+      "price": 3.43
     },
     "6005": {
       "market": "TWSE",
       "code": "6005",
       "name": "群益證",
-      "price": 23.55
+      "price": 23.8
     },
     "6024": {
       "market": "TWSE",
       "code": "6024",
       "name": "群益期",
-      "price": 56.0
+      "price": 56.2
     },
     "6108": {
       "market": "TWSE",
       "code": "6108",
       "name": "競國",
-      "price": 44.5
+      "price": 48.95
     },
     "6112": {
       "market": "TWSE",
       "code": "6112",
       "name": "邁達特",
-      "price": 48.05
+      "price": 46.15
     },
     "6115": {
       "market": "TWSE",
       "code": "6115",
       "name": "鎰勝",
-      "price": 41.15
+      "price": 41.2
     },
     "6116": {
       "market": "TWSE",
       "code": "6116",
       "name": "彩晶",
-      "price": 10.8
+      "price": 10.75
     },
     "6117": {
       "market": "TWSE",
       "code": "6117",
       "name": "迎廣",
-      "price": 55.0
+      "price": 57.0
     },
     "6120": {
       "market": "TWSE",
       "code": "6120",
       "name": "達運",
-      "price": 9.55
+      "price": 9.5
     },
     "6128": {
       "market": "TWSE",
       "code": "6128",
       "name": "上福",
-      "price": 15.1
+      "price": 15.2
     },
     "6133": {
       "market": "TWSE",
       "code": "6133",
       "name": "金橋",
-      "price": 17.05
+      "price": 16.95
     },
     "6136": {
       "market": "TWSE",
       "code": "6136",
       "name": "富爾特",
-      "price": 24.5
+      "price": 24.75
     },
     "6139": {
       "market": "TWSE",
       "code": "6139",
       "name": "亞翔",
-      "price": 578.0
+      "price": 592.0
     },
     "6141": {
       "market": "TWSE",
       "code": "6141",
       "name": "柏承",
-      "price": 28.2
+      "price": 28.6
     },
     "6142": {
       "market": "TWSE",
       "code": "6142",
       "name": "友勁",
-      "price": 8.12
+      "price": 8.93
     },
     "6152": {
       "market": "TWSE",
       "code": "6152",
       "name": "百一",
-      "price": 17.3
+      "price": 16.8
     },
     "6153": {
       "market": "TWSE",
       "code": "6153",
       "name": "嘉聯益",
-      "price": 12.4
+      "price": 12.25
     },
     "6155": {
       "market": "TWSE",
       "code": "6155",
       "name": "鈞寶",
-      "price": 37.8
+      "price": 37.6
     },
     "6164": {
       "market": "TWSE",
       "code": "6164",
       "name": "華興",
-      "price": 9.88
+      "price": 9.86
     },
     "6165": {
       "market": "TWSE",
       "code": "6165",
       "name": "浪凡",
-      "price": 34.5
+      "price": 35.0
     },
     "6166": {
       "market": "TWSE",
@@ -6419,25 +6437,25 @@
       "market": "TWSE",
       "code": "6168",
       "name": "宏齊",
-      "price": 21.9
+      "price": 22.0
     },
     "6176": {
       "market": "TWSE",
       "code": "6176",
       "name": "瑞儀",
-      "price": 76.5
+      "price": 77.2
     },
     "6177": {
       "market": "TWSE",
       "code": "6177",
       "name": "達麗",
-      "price": 41.25
+      "price": 41.05
     },
     "6183": {
       "market": "TWSE",
       "code": "6183",
       "name": "關貿",
-      "price": 128.0
+      "price": 119.0
     },
     "6184": {
       "market": "TWSE",
@@ -6449,7 +6467,7 @@
       "market": "TWSE",
       "code": "6189",
       "name": "豐藝",
-      "price": 39.1
+      "price": 39.2
     },
     "6191": {
       "market": "TWSE",
@@ -6461,85 +6479,85 @@
       "market": "TWSE",
       "code": "6192",
       "name": "巨路",
-      "price": 96.9
+      "price": 97.5
     },
     "6196": {
       "market": "TWSE",
       "code": "6196",
       "name": "帆宣",
-      "price": 285.5
+      "price": 294.5
     },
     "6197": {
       "market": "TWSE",
       "code": "6197",
       "name": "佳必琪",
-      "price": 191.0
+      "price": 193.5
     },
     "6201": {
       "market": "TWSE",
       "code": "6201",
       "name": "亞弘電",
-      "price": 47.4
+      "price": 47.5
     },
     "6202": {
       "market": "TWSE",
       "code": "6202",
       "name": "盛群",
-      "price": 42.15
+      "price": 41.85
     },
     "6205": {
       "market": "TWSE",
       "code": "6205",
       "name": "詮欣",
-      "price": 56.9
+      "price": 59.9
     },
     "6206": {
       "market": "TWSE",
       "code": "6206",
       "name": "飛捷",
-      "price": 124.5
+      "price": 123.0
     },
     "6209": {
       "market": "TWSE",
       "code": "6209",
       "name": "今國光",
-      "price": 45.1
+      "price": 47.35
     },
     "6213": {
       "market": "TWSE",
       "code": "6213",
       "name": "聯茂",
-      "price": 392.0
+      "price": 407.5
     },
     "6214": {
       "market": "TWSE",
       "code": "6214",
       "name": "精誠",
-      "price": 235.0
+      "price": 235.5
     },
     "6215": {
       "market": "TWSE",
       "code": "6215",
       "name": "和椿",
-      "price": 82.3
+      "price": 86.0
     },
     "6216": {
       "market": "TWSE",
       "code": "6216",
       "name": "居易",
-      "price": 19.3
+      "price": 18.95
     },
     "6224": {
       "market": "TWSE",
       "code": "6224",
       "name": "聚鼎",
-      "price": 51.8
+      "price": 51.2
     },
     "6225": {
       "market": "TWSE",
       "code": "6225",
       "name": "天瀚",
-      "price": 97.9
+      "price": 98.4
     },
     "6226": {
       "market": "TWSE",
@@ -6551,85 +6569,85 @@
       "market": "TWSE",
       "code": "6230",
       "name": "尼得科超眾",
-      "price": 76.5
+      "price": 75.6
     },
     "6235": {
       "market": "TWSE",
       "code": "6235",
       "name": "華孚",
-      "price": 27.85
+      "price": 27.9
     },
     "6239": {
       "market": "TWSE",
       "code": "6239",
       "name": "力成",
-      "price": 186.5
+      "price": 189.0
     },
     "6243": {
       "market": "TWSE",
       "code": "6243",
       "name": "迅杰",
-      "price": 29.5
+      "price": 29.3
     },
     "6257": {
       "market": "TWSE",
       "code": "6257",
       "name": "矽格",
-      "price": 130.0
+      "price": 130.5
     },
     "6269": {
       "market": "TWSE",
       "code": "6269",
       "name": "台郡",
-      "price": 51.4
+      "price": 52.0
     },
     "6271": {
       "market": "TWSE",
       "code": "6271",
       "name": "同欣電",
-      "price": 204.5
+      "price": 202.0
     },
     "6272": {
       "market": "TWSE",
       "code": "6272",
       "name": "驊陞",
-      "price": 22.75
+      "price": 23.05
     },
     "6277": {
       "market": "TWSE",
       "code": "6277",
       "name": "宏正",
-      "price": 85.0
+      "price": 81.2
     },
     "6278": {
       "market": "TWSE",
       "code": "6278",
       "name": "台表科",
-      "price": 161.0
+      "price": 159.5
     },
     "6281": {
       "market": "TWSE",
       "code": "6281",
       "name": "全國電",
-      "price": 48.9
+      "price": 48.8
     },
     "6282": {
       "market": "TWSE",
       "code": "6282",
       "name": "康舒",
-      "price": 32.75
+      "price": 33.45
     },
     "6283": {
       "market": "TWSE",
       "code": "6283",
       "name": "淳安",
-      "price": 13.55
+      "price": 13.25
     },
     "6285": {
       "market": "TWSE",
       "code": "6285",
       "name": "啟碁",
-      "price": 282.0
+      "price": 278.5
     },
     "6405": {
       "market": "TWSE",
@@ -6641,157 +6659,157 @@
       "market": "TWSE",
       "code": "6409",
       "name": "旭隼",
-      "price": 808.0
+      "price": 773.0
     },
     "6412": {
       "market": "TWSE",
       "code": "6412",
       "name": "群電",
-      "price": 54.2
+      "price": 54.1
     },
     "6414": {
       "market": "TWSE",
       "code": "6414",
       "name": "樺漢",
-      "price": 371.5
+      "price": 365.5
     },
     "6415": {
       "market": "TWSE",
       "code": "6415",
       "name": "矽力*-KY",
-      "price": 322.5
+      "price": 320.5
     },
     "6416": {
       "market": "TWSE",
       "code": "6416",
       "name": "瑞祺電通",
-      "price": 169.5
+      "price": 177.0
     },
     "6426": {
       "market": "TWSE",
       "code": "6426",
       "name": "統新",
-      "price": 240.5
+      "price": 248.5
     },
     "6431": {
       "market": "TWSE",
       "code": "6431",
       "name": "光麗-KY",
-      "price": 15.6
+      "price": 15.25
     },
     "6438": {
       "market": "TWSE",
       "code": "6438",
       "name": "迅得",
-      "price": 123.0
+      "price": 124.5
     },
     "6442": {
       "market": "TWSE",
       "code": "6442",
       "name": "光聖",
-      "price": 889.0
+      "price": 893.0
     },
     "6443": {
       "market": "TWSE",
       "code": "6443",
       "name": "元晶",
-      "price": 23.15
+      "price": 23.2
     },
     "6446": {
       "market": "TWSE",
       "code": "6446",
       "name": "藥華藥",
-      "price": 1445.0
+      "price": 1440.0
     },
     "6449": {
       "market": "TWSE",
       "code": "6449",
       "name": "鈺邦",
-      "price": 108.5
+      "price": 110.0
     },
     "6451": {
       "market": "TWSE",
       "code": "6451",
       "name": "訊芯-KY",
-      "price": 185.0
+      "price": 182.0
     },
     "6456": {
       "market": "TWSE",
       "code": "6456",
       "name": "GIS-KY",
-      "price": 57.2
+      "price": 58.4
     },
     "6464": {
       "market": "TWSE",
       "code": "6464",
       "name": "台數科",
-      "price": 74.6
+      "price": 75.0
     },
     "6467": {
       "market": "TWSE",
       "code": "6467",
       "name": "泰合",
-      "price": 225.0
+      "price": 220.5
     },
     "6472": {
       "market": "TWSE",
       "code": "6472",
       "name": "保瑞",
-      "price": 372.0
+      "price": 380.5
     },
     "6477": {
       "market": "TWSE",
       "code": "6477",
       "name": "安集",
-      "price": 24.6
+      "price": 24.4
     },
     "6491": {
       "market": "TWSE",
       "code": "6491",
       "name": "晶碩",
-      "price": 380.5
+      "price": 383.0
     },
     "6504": {
       "market": "TWSE",
       "code": "6504",
       "name": "南六",
-      "price": 38.9
+      "price": 41.0
     },
     "6505": {
       "market": "TWSE",
       "code": "6505",
       "name": "台塑化",
-      "price": 75.0
+      "price": 76.6
     },
     "6515": {
       "market": "TWSE",
       "code": "6515",
       "name": "穎崴",
-      "price": 2665.0
+      "price": 2640.0
     },
     "6525": {
       "market": "TWSE",
       "code": "6525",
       "name": "捷敏-KY",
-      "price": 94.4
+      "price": 94.9
     },
     "6526": {
       "market": "TWSE",
       "code": "6526",
       "name": "達發",
-      "price": 904.0
+      "price": 871.0
     },
     "6531": {
       "market": "TWSE",
       "code": "6531",
       "name": "愛普*",
-      "price": 422.0
+      "price": 422.5
     },
     "6533": {
       "market": "TWSE",
       "code": "6533",
       "name": "晶心科",
-      "price": 237.0
+      "price": 242.0
     },
     "6534": {
       "market": "TWSE",
@@ -6803,79 +6821,85 @@
       "market": "TWSE",
       "code": "6541",
       "name": "泰福-KY",
-      "price": 27.6
+      "price": 30.35
     },
     "6550": {
       "market": "TWSE",
       "code": "6550",
       "name": "北極星藥業-KY",
-      "price": 20.9
+      "price": 19.05
     },
     "6552": {
       "market": "TWSE",
       "code": "6552",
       "name": "易華電",
-      "price": 15.9
+      "price": 16.0
     },
     "6558": {
       "market": "TWSE",
       "code": "6558",
       "name": "興能高",
-      "price": 17.3
+      "price": 16.8
     },
     "6573": {
       "market": "TWSE",
       "code": "6573",
       "name": "虹揚-KY",
-      "price": 10.25
+      "price": 10.0
     },
     "6579": {
       "market": "TWSE",
       "code": "6579",
       "name": "研揚",
-      "price": 165.0
+      "price": 168.0
     },
     "6581": {
       "market": "TWSE",
       "code": "6581",
       "name": "鋼聯",
-      "price": 109.0
+      "price": 109.5
     },
     "6582": {
       "market": "TWSE",
       "code": "6582",
       "name": "申豐",
-      "price": 27.45
+      "price": 27.95
     },
     "6585": {
       "market": "TWSE",
       "code": "6585",
       "name": "鼎基",
-      "price": 96.5
+      "price": 97.1
     },
     "6589": {
       "market": "TWSE",
       "code": "6589",
       "name": "台康生技",
-      "price": 48.9
+      "price": 49.15
     },
     "6591": {
       "market": "TWSE",
       "code": "6591",
       "name": "動力-KY",
-      "price": 27.8
+      "price": 27.65
     },
     "6592": {
       "market": "TWSE",
       "code": "6592",
       "name": "和潤企業",
-      "price": 51.8
+      "price": 52.3
+    },
+    "6592B": {
+      "market": "TWSE",
+      "code": "6592B",
+      "name": "和潤企業乙特",
+      "price": 94.7
     },
     "6598": {
       "market": "TWSE",
       "code": "6598",
       "name": "ABC-KY",
-      "price": 24.4
+      "price": 24.65
     },
     "6605": {
       "market": "TWSE",
@@ -6887,301 +6911,307 @@
       "market": "TWSE",
       "code": "6606",
       "name": "建德工業",
-      "price": 21.8
+      "price": 21.9
     },
     "6614": {
       "market": "TWSE",
       "code": "6614",
       "name": "資拓宏宇",
-      "price": 85.4
+      "price": 81.2
     },
     "6625": {
       "market": "TWSE",
       "code": "6625",
       "name": "必應",
-      "price": 67.5
+      "price": 68.4
     },
     "6641": {
       "market": "TWSE",
       "code": "6641",
       "name": "基士德-KY",
-      "price": 15.65
+      "price": 15.85
     },
     "6645": {
       "market": "TWSE",
       "code": "6645",
       "name": "金萬林-創",
-      "price": 11.8
+      "price": 11.85
     },
     "6655": {
       "market": "TWSE",
       "code": "6655",
       "name": "科定",
-      "price": 134.5
+      "price": 139.0
     },
     "6657": {
       "market": "TWSE",
       "code": "6657",
       "name": "華安",
-      "price": 32.6
+      "price": 34.45
     },
     "6658": {
       "market": "TWSE",
       "code": "6658",
       "name": "聯策",
-      "price": 148.5
+      "price": 145.0
     },
     "6666": {
       "market": "TWSE",
       "code": "6666",
       "name": "羅麗芬-KY",
-      "price": 39.5
+      "price": 39.85
     },
     "6668": {
       "market": "TWSE",
       "code": "6668",
       "name": "中揚光",
-      "price": 33.0
+      "price": 33.6
     },
     "6669": {
       "market": "TWSE",
       "code": "6669",
       "name": "緯穎",
-      "price": 1545.0
+      "price": 1675.0
     },
     "6670": {
       "market": "TWSE",
       "code": "6670",
       "name": "復盛應用",
-      "price": 294.5
+      "price": 290.0
     },
     "6671": {
       "market": "TWSE",
       "code": "6671",
       "name": "三能-KY",
-      "price": 22.6
+      "price": 23.0
     },
     "6672": {
       "market": "TWSE",
       "code": "6672",
       "name": "騰輝電子-KY",
-      "price": 302.0
+      "price": 312.5
     },
     "6689": {
       "market": "TWSE",
       "code": "6689",
       "name": "伊雲谷",
-      "price": 64.2
+      "price": 63.5
     },
     "6691": {
       "market": "TWSE",
       "code": "6691",
       "name": "洋基工程",
-      "price": 571.0
+      "price": 575.0
     },
     "6695": {
       "market": "TWSE",
       "code": "6695",
       "name": "芯鼎",
-      "price": 44.25
+      "price": 44.15
     },
     "6698": {
       "market": "TWSE",
       "code": "6698",
       "name": "旭暉應材",
-      "price": 26.5
+      "price": 26.65
     },
     "6706": {
       "market": "TWSE",
       "code": "6706",
       "name": "惠特",
-      "price": 82.5
+      "price": 84.4
     },
     "6715": {
       "market": "TWSE",
       "code": "6715",
       "name": "嘉基",
-      "price": 177.5
+      "price": 186.0
     },
     "6719": {
       "market": "TWSE",
       "code": "6719",
       "name": "力智",
-      "price": 177.5
+      "price": 174.5
+    },
+    "6722": {
+      "market": "TWSE",
+      "code": "6722",
+      "name": "輝創",
+      "price": 28.45
     },
     "6742": {
       "market": "TWSE",
       "code": "6742",
       "name": "澤米",
-      "price": 43.05
+      "price": 43.55
     },
     "6743": {
       "market": "TWSE",
       "code": "6743",
       "name": "安普新",
-      "price": 31.85
+      "price": 31.3
     },
     "6753": {
       "market": "TWSE",
       "code": "6753",
       "name": "龍德造船",
-      "price": 122.0
+      "price": 127.0
     },
     "6754": {
       "market": "TWSE",
       "code": "6754",
       "name": "匯僑設計",
-      "price": 40.65
+      "price": 40.75
     },
     "6756": {
       "market": "TWSE",
       "code": "6756",
       "name": "威鋒電子",
-      "price": 73.2
+      "price": 72.6
     },
     "6757": {
       "market": "TWSE",
       "code": "6757",
       "name": "台灣虎航",
-      "price": 52.5
+      "price": 52.9
     },
     "6768": {
       "market": "TWSE",
       "code": "6768",
       "name": "志強-KY",
-      "price": 59.6
+      "price": 59.9
     },
     "6770": {
       "market": "TWSE",
       "code": "6770",
       "name": "力積電",
-      "price": 47.25
+      "price": 46.65
     },
     "6771": {
       "market": "TWSE",
       "code": "6771",
       "name": "平和環保-創",
-      "price": 33.45
+      "price": 33.55
     },
     "6776": {
       "market": "TWSE",
       "code": "6776",
       "name": "展碁國際",
-      "price": 50.5
+      "price": 50.7
     },
     "6781": {
       "market": "TWSE",
       "code": "6781",
       "name": "AES-KY",
-      "price": 654.0
+      "price": 659.0
     },
     "6782": {
       "market": "TWSE",
       "code": "6782",
       "name": "視陽",
-      "price": 359.0
+      "price": 361.0
     },
     "6789": {
       "market": "TWSE",
       "code": "6789",
       "name": "采鈺",
-      "price": 288.0
+      "price": 291.0
     },
     "6790": {
       "market": "TWSE",
       "code": "6790",
       "name": "永豐實",
-      "price": 35.65
+      "price": 35.6
     },
     "6792": {
       "market": "TWSE",
       "code": "6792",
       "name": "詠業",
-      "price": 45.9
+      "price": 45.65
     },
     "6794": {
       "market": "TWSE",
       "code": "6794",
       "name": "向榮生技",
-      "price": 81.5
+      "price": 84.5
     },
     "6796": {
       "market": "TWSE",
       "code": "6796",
       "name": "晉弘",
-      "price": 41.0
+      "price": 42.0
     },
     "6799": {
       "market": "TWSE",
       "code": "6799",
       "name": "來頡",
-      "price": 60.5
+      "price": 61.0
     },
     "6805": {
       "market": "TWSE",
       "code": "6805",
       "name": "富世達",
-      "price": 1125.0
+      "price": 1200.0
     },
     "6807": {
       "market": "TWSE",
       "code": "6807",
       "name": "峰源-KY",
-      "price": 33.1
+      "price": 33.45
     },
     "6830": {
       "market": "TWSE",
       "code": "6830",
       "name": "汎銓",
-      "price": 292.0
+      "price": 293.0
     },
     "6831": {
       "market": "TWSE",
       "code": "6831",
       "name": "邁科",
-      "price": 200.0
+      "price": 202.0
     },
     "6834": {
       "market": "TWSE",
       "code": "6834",
       "name": "天二科技",
-      "price": 96.7
+      "price": 92.2
     },
     "6835": {
       "market": "TWSE",
       "code": "6835",
       "name": "圓裕",
-      "price": 28.35
+      "price": 28.2
     },
     "6838": {
       "market": "TWSE",
       "code": "6838",
       "name": "台新藥",
-      "price": 19.15
+      "price": 21.05
     },
     "6854": {
       "market": "TWSE",
       "code": "6854",
       "name": "錼創科技-KY創",
-      "price": 52.0
+      "price": 53.3
     },
     "6861": {
       "market": "TWSE",
       "code": "6861",
       "name": "睿生光電",
-      "price": 137.0
+      "price": 136.5
     },
     "6862": {
       "market": "TWSE",
       "code": "6862",
       "name": "三集瑞-KY",
-      "price": 95.5
+      "price": 95.3
     },
     "6863": {
       "market": "TWSE",
       "code": "6863",
       "name": "永道-KY",
-      "price": 97.4
+      "price": 93.3
     },
     "6869": {
       "market": "TWSE",
@@ -7193,85 +7223,85 @@
       "market": "TWSE",
       "code": "6873",
       "name": "泓德能源",
-      "price": 35.85
+      "price": 36.3
     },
     "6885": {
       "market": "TWSE",
       "code": "6885",
       "name": "全福生技",
-      "price": 24.3
+      "price": 23.55
     },
     "6887": {
       "market": "TWSE",
       "code": "6887",
       "name": "寶綠特-KY",
-      "price": 27.8
+      "price": 28.6
     },
     "6890": {
       "market": "TWSE",
       "code": "6890",
       "name": "來億-KY",
-      "price": 112.5
+      "price": 120.0
     },
     "6901": {
       "market": "TWSE",
       "code": "6901",
       "name": "鑽石投資",
-      "price": 14.35
+      "price": 13.45
     },
     "6902": {
       "market": "TWSE",
       "code": "6902",
       "name": "GOGOLOOK",
-      "price": 136.0
+      "price": 133.5
     },
     "6906": {
       "market": "TWSE",
       "code": "6906",
       "name": "現觀科",
-      "price": 66.6
+      "price": 66.9
     },
     "6908": {
       "market": "TWSE",
       "code": "6908",
       "name": "宏碁遊戲-創",
-      "price": 24.2
+      "price": 24.1
     },
     "6909": {
       "market": "TWSE",
       "code": "6909",
       "name": "創控",
-      "price": 37.5
+      "price": 37.95
     },
     "6914": {
       "market": "TWSE",
       "code": "6914",
       "name": "阜爾運通",
-      "price": 110.5
+      "price": 110.0
     },
     "6916": {
       "market": "TWSE",
       "code": "6916",
       "name": "華凌",
-      "price": 17.0
+      "price": 16.85
     },
     "6918": {
       "market": "TWSE",
       "code": "6918",
       "name": "愛派司",
-      "price": 75.5
+      "price": 76.5
     },
     "6919": {
       "market": "TWSE",
       "code": "6919",
       "name": "康霈*",
-      "price": 80.6
+      "price": 80.7
     },
     "6921": {
       "market": "TWSE",
       "code": "6921",
       "name": "嘉雨思-創",
-      "price": 58.5
+      "price": 57.5
     },
     "6923": {
       "market": "TWSE",
@@ -7283,67 +7313,67 @@
       "market": "TWSE",
       "code": "6924",
       "name": "榮惠-KY創",
-      "price": 111.0
+      "price": 108.0
     },
     "6928": {
       "market": "TWSE",
       "code": "6928",
       "name": "攸泰科技",
-      "price": 41.1
+      "price": 41.0
     },
     "6931": {
       "market": "TWSE",
       "code": "6931",
       "name": "青松健康",
-      "price": 34.0
+      "price": 34.25
     },
     "6933": {
       "market": "TWSE",
       "code": "6933",
       "name": "AMAX-KY",
-      "price": 247.0
+      "price": 257.0
     },
     "6934": {
       "market": "TWSE",
       "code": "6934",
       "name": "心誠鎂",
-      "price": 72.0
+      "price": 74.4
     },
     "6936": {
       "market": "TWSE",
       "code": "6936",
       "name": "永鴻生技",
-      "price": 31.65
+      "price": 31.8
     },
     "6937": {
       "market": "TWSE",
       "code": "6937",
       "name": "天虹",
-      "price": 159.0
+      "price": 159.5
     },
     "6944": {
       "market": "TWSE",
       "code": "6944",
       "name": "兆聯實業",
-      "price": 571.0
+      "price": 592.0
     },
     "6947": {
       "market": "TWSE",
       "code": "6947",
       "name": "台鎔科技",
-      "price": 50.3
+      "price": 50.6
     },
     "6949": {
       "market": "TWSE",
       "code": "6949",
       "name": "沛爾*-創",
-      "price": 36.6
+      "price": 37.25
     },
     "6951": {
       "market": "TWSE",
       "code": "6951",
       "name": "青新-創",
-      "price": 55.2
+      "price": 55.3
     },
     "6952": {
       "market": "TWSE",
@@ -7361,37 +7391,37 @@
       "market": "TWSE",
       "code": "6957",
       "name": "裕慶-KY",
-      "price": 441.0
+      "price": 461.0
     },
     "6958": {
       "market": "TWSE",
       "code": "6958",
       "name": "日盛台駿",
-      "price": 14.3
+      "price": 14.15
     },
     "6958A": {
       "market": "TWSE",
       "code": "6958A",
       "name": "日盛台駿甲特",
-      "price": 20.3
+      "price": 20.0
     },
     "6962": {
       "market": "TWSE",
       "code": "6962",
       "name": "奕力-KY",
-      "price": 27.05
+      "price": 26.9
     },
     "6965": {
       "market": "TWSE",
       "code": "6965",
       "name": "中傑-KY",
-      "price": 56.2
+      "price": 59.8
     },
     "6969": {
       "market": "TWSE",
       "code": "6969",
       "name": "成信實業*-創",
-      "price": 19.2
+      "price": 19.4
     },
     "6988": {
       "market": "TWSE",
@@ -7403,25 +7433,25 @@
       "market": "TWSE",
       "code": "6994",
       "name": "富威電力",
-      "price": 13.65
+      "price": 13.7
     },
     "7610": {
       "market": "TWSE",
       "code": "7610",
       "name": "聯友金屬-創",
-      "price": 766.0
+      "price": 774.0
     },
     "7631": {
       "market": "TWSE",
       "code": "7631",
       "name": "聚賢研發-創",
-      "price": 99.4
+      "price": 98.2
     },
     "7689": {
       "market": "TWSE",
       "code": "7689",
       "name": "大鵬科CLMX",
-      "price": 138.0
+      "price": 137.5
     },
     "7705": {
       "market": "TWSE",
@@ -7433,37 +7463,37 @@
       "market": "TWSE",
       "code": "7710",
       "name": "東擎科技",
-      "price": 131.0
+      "price": 139.0
     },
     "7711": {
       "market": "TWSE",
       "code": "7711",
       "name": "永擎",
-      "price": 333.0
+      "price": 341.0
     },
     "7721": {
       "market": "TWSE",
       "code": "7721",
       "name": "微程式",
-      "price": 56.5
+      "price": 56.6
     },
     "7722": {
       "market": "TWSE",
       "code": "7722",
       "name": "LINEPAY",
-      "price": 200.0
+      "price": 202.0
     },
     "7730": {
       "market": "TWSE",
       "code": "7730",
       "name": "暉盛-創",
-      "price": 160.0
+      "price": 155.5
     },
     "7732": {
       "market": "TWSE",
       "code": "7732",
       "name": "金興精密",
-      "price": 30.65
+      "price": 32.2
     },
     "7736": {
       "market": "TWSE",
@@ -7475,247 +7505,247 @@
       "market": "TWSE",
       "code": "7740",
       "name": "熙特爾-創",
-      "price": 59.8
+      "price": 59.0
     },
     "7749": {
       "market": "TWSE",
       "code": "7749",
       "name": "意騰-KY",
-      "price": 253.5
+      "price": 250.5
     },
     "7750": {
       "market": "TWSE",
       "code": "7750",
       "name": "新代",
-      "price": 1615.0
+      "price": 1590.0
     },
     "7765": {
       "market": "TWSE",
       "code": "7765",
       "name": "中華資安",
-      "price": 675.0
+      "price": 688.0
     },
     "7768": {
       "market": "TWSE",
       "code": "7768",
       "name": "頌勝科技",
-      "price": 213.5
+      "price": 215.0
     },
     "7769": {
       "market": "TWSE",
       "code": "7769",
       "name": "鴻勁",
-      "price": 2445.0
+      "price": 2450.0
     },
     "7780": {
       "market": "TWSE",
       "code": "7780",
       "name": "大研生醫*",
-      "price": 13.4
+      "price": 13.55
     },
     "7786": {
       "market": "TWSE",
       "code": "7786",
       "name": "東方風能",
-      "price": 109.0
+      "price": 104.0
     },
     "7788": {
       "market": "TWSE",
       "code": "7788",
       "name": "松川精密",
-      "price": 176.5
+      "price": 181.0
     },
     "7791": {
       "market": "TWSE",
       "code": "7791",
       "name": "皇家可口",
-      "price": 45.8
+      "price": 45.25
     },
     "7795": {
       "market": "TWSE",
       "code": "7795",
       "name": "長廣",
-      "price": 207.5
+      "price": 208.0
     },
     "7799": {
       "market": "TWSE",
       "code": "7799",
       "name": "禾榮科",
-      "price": 509.0
+      "price": 499.5
     },
     "7803": {
       "market": "TWSE",
       "code": "7803",
       "name": "雲象科技-創",
-      "price": 12.3
+      "price": 11.9
     },
     "7812": {
       "market": "TWSE",
       "code": "7812",
       "name": "稜研科技*-創",
-      "price": 40.55
+      "price": 40.75
     },
     "7818": {
       "market": "TWSE",
       "code": "7818",
       "name": "溢泰實業",
-      "price": 52.8
+      "price": 53.5
     },
     "7821": {
       "market": "TWSE",
       "code": "7821",
       "name": "神數",
-      "price": 32.45
+      "price": 33.0
     },
     "7822": {
       "market": "TWSE",
       "code": "7822",
       "name": "倍利科",
-      "price": 400.0
+      "price": 420.0
     },
     "7823": {
       "market": "TWSE",
       "code": "7823",
       "name": "奧義賽博-KY創",
-      "price": 133.0
+      "price": 146.0
     },
     "7827": {
       "market": "TWSE",
       "code": "7827",
       "name": "漢康-KY創",
-      "price": 81.6
+      "price": 85.0
     },
     "7835": {
       "market": "TWSE",
       "code": "7835",
       "name": "永悅健康-創",
-      "price": 8.87
+      "price": 9.18
     },
     "7843": {
       "market": "TWSE",
       "code": "7843",
       "name": "英柏得",
-      "price": 43.1
+      "price": 43.5
     },
     "7855": {
       "market": "TWSE",
       "code": "7855",
       "name": "和運租車",
-      "price": 38.95
+      "price": 39.2
     },
     "7861": {
       "market": "TWSE",
       "code": "7861",
       "name": "貝爾威勒",
-      "price": 416.0
+      "price": 440.0
     },
     "7867": {
       "market": "TWSE",
       "code": "7867",
       "name": "特力屋",
-      "price": 49.05
+      "price": 50.0
     },
     "7874": {
       "market": "TWSE",
       "code": "7874",
       "name": "禾碩康-KY",
-      "price": 81.8
+      "price": 78.6
     },
     "7901": {
       "market": "TWSE",
       "code": "7901",
       "name": "大大寬頻",
-      "price": 55.0
+      "price": 55.3
     },
     "8011": {
       "market": "TWSE",
       "code": "8011",
       "name": "台通",
-      "price": 14.55
+      "price": 14.45
     },
     "8016": {
       "market": "TWSE",
       "code": "8016",
       "name": "矽創",
-      "price": 259.5
+      "price": 256.5
     },
     "8021": {
       "market": "TWSE",
       "code": "8021",
       "name": "尖點",
-      "price": 192.0
+      "price": 197.0
     },
     "8028": {
       "market": "TWSE",
       "code": "8028",
       "name": "昇陽半導體",
-      "price": 127.5
+      "price": 128.5
     },
     "8033": {
       "market": "TWSE",
       "code": "8033",
       "name": "雷虎",
-      "price": 136.5
+      "price": 134.0
     },
     "8039": {
       "market": "TWSE",
       "code": "8039",
       "name": "台虹",
-      "price": 116.5
+      "price": 120.5
     },
     "8045": {
       "market": "TWSE",
       "code": "8045",
       "name": "達運光電",
-      "price": 42.0
+      "price": 41.1
     },
     "8046": {
       "market": "TWSE",
       "code": "8046",
       "name": "南電",
-      "price": 445.0
+      "price": 459.5
     },
     "8058": {
       "market": "TWSE",
       "code": "8058",
       "name": "耐特",
-      "price": 61.6
+      "price": 63.3
     },
     "8070": {
       "market": "TWSE",
       "code": "8070",
       "name": "長華*",
-      "price": 38.5
+      "price": 38.55
     },
     "8072": {
       "market": "TWSE",
       "code": "8072",
       "name": "陞泰",
-      "price": 22.6
+      "price": 22.85
     },
     "8081": {
       "market": "TWSE",
       "code": "8081",
       "name": "致新",
-      "price": 225.0
+      "price": 222.5
     },
     "8101": {
       "market": "TWSE",
       "code": "8101",
       "name": "華冠",
-      "price": 10.05
+      "price": 9.99
     },
     "8103": {
       "market": "TWSE",
       "code": "8103",
       "name": "瀚荃",
-      "price": 69.6
+      "price": 69.2
     },
     "8104": {
       "market": "TWSE",
       "code": "8104",
       "name": "錸寶",
-      "price": 21.55
+      "price": 21.15
     },
     "8105": {
       "market": "TWSE",
@@ -7733,85 +7763,85 @@
       "market": "TWSE",
       "code": "8112",
       "name": "至上",
-      "price": 78.1
+      "price": 79.2
     },
     "8112A": {
       "market": "TWSE",
       "code": "8112A",
       "name": "至上甲特",
-      "price": 45.6
+      "price": 45.65
     },
     "8114": {
       "market": "TWSE",
       "code": "8114",
       "name": "振樺電",
-      "price": 167.5
+      "price": 168.0
     },
     "8131": {
       "market": "TWSE",
       "code": "8131",
       "name": "福懋科",
-      "price": 45.1
+      "price": 45.0
     },
     "8150": {
       "market": "TWSE",
       "code": "8150",
       "name": "南茂",
-      "price": 59.0
+      "price": 59.5
     },
     "8162": {
       "market": "TWSE",
       "code": "8162",
       "name": "微矽電子-創",
-      "price": 39.65
+      "price": 39.9
     },
     "8163": {
       "market": "TWSE",
       "code": "8163",
       "name": "達方",
-      "price": 22.25
+      "price": 22.4
     },
     "8201": {
       "market": "TWSE",
       "code": "8201",
       "name": "無敵",
-      "price": 11.8
+      "price": 11.95
     },
     "8210": {
       "market": "TWSE",
       "code": "8210",
       "name": "勤誠",
-      "price": 420.0
+      "price": 428.0
     },
     "8213": {
       "market": "TWSE",
       "code": "8213",
       "name": "志超",
-      "price": 32.2
+      "price": 32.5
     },
     "8215": {
       "market": "TWSE",
       "code": "8215",
       "name": "明基材",
-      "price": 20.2
+      "price": 20.4
     },
     "8222": {
       "market": "TWSE",
       "code": "8222",
       "name": "寶一",
-      "price": 32.35
+      "price": 31.65
     },
     "8249": {
       "market": "TWSE",
       "code": "8249",
       "name": "菱光",
-      "price": 30.25
+      "price": 32.75
     },
     "8261": {
       "market": "TWSE",
       "code": "8261",
       "name": "富鼎",
-      "price": 97.5
+      "price": 96.8
     },
     "8271": {
       "market": "TWSE",
@@ -7823,19 +7853,19 @@
       "market": "TWSE",
       "code": "8341",
       "name": "日友",
-      "price": 71.5
+      "price": 71.3
     },
     "8367": {
       "market": "TWSE",
       "code": "8367",
       "name": "建新國際",
-      "price": 38.2
+      "price": 39.0
     },
     "8374": {
       "market": "TWSE",
       "code": "8374",
       "name": "羅昇",
-      "price": 66.9
+      "price": 68.3
     },
     "8404": {
       "market": "TWSE",
@@ -7847,19 +7877,19 @@
       "market": "TWSE",
       "code": "8411",
       "name": "福貞-KY",
-      "price": 10.15
+      "price": 10.4
     },
     "8422": {
       "market": "TWSE",
       "code": "8422",
       "name": "可寧衛*",
-      "price": 22.7
+      "price": 22.5
     },
     "8429": {
       "market": "TWSE",
       "code": "8429",
       "name": "金麗-KY",
-      "price": 4.64
+      "price": 4.68
     },
     "8438": {
       "market": "TWSE",
@@ -7871,19 +7901,13 @@
       "market": "TWSE",
       "code": "8442",
       "name": "威宏-KY",
-      "price": 40.6
-    },
-    "8443": {
-      "market": "TWSE",
-      "code": "8443",
-      "name": "阿瘦",
-      "price": 9.5
+      "price": 40.85
     },
     "8454": {
       "market": "TWSE",
       "code": "8454",
       "name": "富邦媒",
-      "price": 222.5
+      "price": 218.5
     },
     "8462": {
       "market": "TWSE",
@@ -7895,13 +7919,13 @@
       "market": "TWSE",
       "code": "8463",
       "name": "潤泰材",
-      "price": 21.25
+      "price": 20.9
     },
     "8464": {
       "market": "TWSE",
       "code": "8464",
       "name": "億豐",
-      "price": 347.5
+      "price": 356.0
     },
     "8466": {
       "market": "TWSE",
@@ -7913,85 +7937,91 @@
       "market": "TWSE",
       "code": "8467",
       "name": "波力-KY",
-      "price": 85.5
+      "price": 87.0
     },
     "8473": {
       "market": "TWSE",
       "code": "8473",
       "name": "山林水",
-      "price": 35.6
+      "price": 36.0
     },
     "8476": {
       "market": "TWSE",
       "code": "8476",
       "name": "台境*",
-      "price": 17.7
+      "price": 17.25
     },
     "8478": {
       "market": "TWSE",
       "code": "8478",
       "name": "東哥遊艇",
-      "price": 125.5
+      "price": 119.0
     },
     "8481": {
       "market": "TWSE",
       "code": "8481",
       "name": "政伸",
-      "price": 40.0
+      "price": 40.5
     },
     "8487": {
       "market": "TWSE",
       "code": "8487",
       "name": "愛爾達-創",
-      "price": 56.5
+      "price": 57.2
     },
     "8488": {
       "market": "TWSE",
       "code": "8488",
       "name": "吉源-KY",
-      "price": 7.64
+      "price": 7.23
+    },
+    "8499": {
+      "market": "TWSE",
+      "code": "8499",
+      "name": "鼎炫-KY",
+      "price": 149.0
     },
     "8908": {
       "market": "TWSE",
       "code": "8908",
       "name": "欣雄",
-      "price": 38.85
+      "price": 38.5
     },
     "8926": {
       "market": "TWSE",
       "code": "8926",
       "name": "台汽電",
-      "price": 56.3
+      "price": 57.6
     },
     "8940": {
       "market": "TWSE",
       "code": "8940",
       "name": "新天地",
-      "price": 13.3
+      "price": 13.4
     },
     "8996": {
       "market": "TWSE",
       "code": "8996",
       "name": "高力",
-      "price": 1135.0
+      "price": 1215.0
     },
     "9103": {
       "market": "TWSE",
       "code": "9103",
       "name": "美德醫療-DR",
-      "price": 4.81
+      "price": 5.29
     },
     "910322": {
       "market": "TWSE",
       "code": "910322",
       "name": "康師傅-DR",
-      "price": 28.2
+      "price": 27.9
     },
     "9105": {
       "market": "TWSE",
       "code": "9105",
       "name": "泰金寶-DR",
-      "price": 5.9
+      "price": 6.04
     },
     "910861": {
       "market": "TWSE",
@@ -8005,47 +8035,41 @@
       "name": "明輝-DR",
       "price": 2.55
     },
-    "911622": {
-      "market": "TWSE",
-      "code": "911622",
-      "name": "泰聚亨-DR",
-      "price": 3.53
-    },
     "911868": {
       "market": "TWSE",
       "code": "911868",
       "name": "同方友友-DR",
-      "price": 0.71
+      "price": 0.78
     },
     "912000": {
       "market": "TWSE",
       "code": "912000",
       "name": "晨訊科-DR",
-      "price": 2.15
+      "price": 2.17
     },
     "9136": {
       "market": "TWSE",
       "code": "9136",
       "name": "巨騰-DR",
-      "price": 9.98
+      "price": 9.96
     },
     "9802": {
       "market": "TWSE",
       "code": "9802",
       "name": "鈺齊-KY",
-      "price": 64.8
+      "price": 69.0
     },
     "9902": {
       "market": "TWSE",
       "code": "9902",
       "name": "台火",
-      "price": 12.4
+      "price": 12.35
     },
     "9904": {
       "market": "TWSE",
       "code": "9904",
       "name": "寶成",
-      "price": 23.95
+      "price": 24.05
     },
     "9905": {
       "market": "TWSE",
@@ -8057,31 +8081,31 @@
       "market": "TWSE",
       "code": "9906",
       "name": "欣巴巴",
-      "price": 26.7
+      "price": 26.15
     },
     "9907": {
       "market": "TWSE",
       "code": "9907",
       "name": "統一實",
-      "price": 12.75
+      "price": 12.8
     },
     "9908": {
       "market": "TWSE",
       "code": "9908",
       "name": "大台北",
-      "price": 28.5
+      "price": 28.45
     },
     "9910": {
       "market": "TWSE",
       "code": "9910",
       "name": "豐泰",
-      "price": 53.8
+      "price": 54.3
     },
     "9911": {
       "market": "TWSE",
       "code": "9911",
       "name": "櫻花",
-      "price": 79.6
+      "price": 79.8
     },
     "9912": {
       "market": "TWSE",
@@ -8093,97 +8117,91 @@
       "market": "TWSE",
       "code": "9914",
       "name": "美利達",
-      "price": 64.1
+      "price": 63.7
     },
     "9917": {
       "market": "TWSE",
       "code": "9917",
       "name": "中保科",
-      "price": 104.5
+      "price": 105.0
     },
     "9918": {
       "market": "TWSE",
       "code": "9918",
       "name": "欣天然",
-      "price": 41.1
+      "price": 41.0
     },
     "9919": {
       "market": "TWSE",
       "code": "9919",
       "name": "康那香",
-      "price": 11.1
+      "price": 12.2
     },
     "9921": {
       "market": "TWSE",
       "code": "9921",
       "name": "巨大",
-      "price": 94.7
+      "price": 92.5
     },
     "9924": {
       "market": "TWSE",
       "code": "9924",
       "name": "福興",
-      "price": 37.7
+      "price": 37.8
     },
     "9925": {
       "market": "TWSE",
       "code": "9925",
       "name": "新保",
-      "price": 39.5
-    },
-    "9926": {
-      "market": "TWSE",
-      "code": "9926",
-      "name": "新海",
-      "price": 48.9
+      "price": 39.45
     },
     "9927": {
       "market": "TWSE",
       "code": "9927",
       "name": "泰銘",
-      "price": 51.0
+      "price": 52.2
     },
     "9928": {
       "market": "TWSE",
       "code": "9928",
       "name": "中視",
-      "price": 11.75
+      "price": 12.0
     },
     "9929": {
       "market": "TWSE",
       "code": "9929",
       "name": "秋雨",
-      "price": 10.6
+      "price": 10.45
     },
     "9930": {
       "market": "TWSE",
       "code": "9930",
       "name": "中聯資源",
-      "price": 58.7
+      "price": 59.6
     },
     "9931": {
       "market": "TWSE",
       "code": "9931",
       "name": "欣高",
-      "price": 34.85
+      "price": 34.95
     },
     "9933": {
       "market": "TWSE",
       "code": "9933",
       "name": "中鼎",
-      "price": 59.0
+      "price": 58.4
     },
     "9934": {
       "market": "TWSE",
       "code": "9934",
       "name": "成霖",
-      "price": 8.3
+      "price": 8.38
     },
     "9935": {
       "market": "TWSE",
       "code": "9935",
       "name": "慶豐富",
-      "price": 20.0
+      "price": 20.25
     },
     "9937": {
       "market": "TWSE",
@@ -8195,13 +8213,13 @@
       "market": "TWSE",
       "code": "9938",
       "name": "百和",
-      "price": 30.65
+      "price": 30.85
     },
     "9939": {
       "market": "TWSE",
       "code": "9939",
       "name": "宏全",
-      "price": 136.5
+      "price": 138.0
     },
     "9940": {
       "market": "TWSE",
@@ -8215,17 +8233,23 @@
       "name": "裕融",
       "price": 67.4
     },
+    "9941A": {
+      "market": "TWSE",
+      "code": "9941A",
+      "name": "裕融甲特",
+      "price": 47.6
+    },
     "9942": {
       "market": "TWSE",
       "code": "9942",
       "name": "茂順",
-      "price": 109.0
+      "price": 109.5
     },
     "9943": {
       "market": "TWSE",
       "code": "9943",
       "name": "好樂迪",
-      "price": 44.6
+      "price": 44.7
     },
     "9944": {
       "market": "TWSE",
@@ -8237,7 +8261,7 @@
       "market": "TWSE",
       "code": "9945",
       "name": "潤泰新",
-      "price": 25.75
+      "price": 26.25
     },
     "9946": {
       "market": "TWSE",
@@ -8249,13 +8273,13 @@
       "market": "TWSE",
       "code": "9955",
       "name": "佳龍",
-      "price": 17.2
+      "price": 17.15
     },
     "9958": {
       "market": "TWSE",
       "code": "9958",
       "name": "世紀鋼",
-      "price": 64.4
+      "price": 64.6
     },
     "00411A": {
       "market": "TPEX",
